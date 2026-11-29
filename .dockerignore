@@ -1,0 +1,10 @@
+.git
+.github
+.Rproj.user
+outputs
+tmp
+reports/*.html
+src/*.o
+src/*.dll
+src/*.so
+

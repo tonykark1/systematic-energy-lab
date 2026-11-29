@@ -1,0 +1,13 @@
+market_availability_lag_days: 1
+energy_publication_lags:
+  load_mwh: 2
+  gas_price: 1
+  temperature_forecast: 0
+multi_asset:
+  trend_windows: [20, 60, 120]
+  volatility_window: 20
+  value_window: 252
+energy:
+  load_lags: [2, 7, 14]
+  rolling_window: 28
+

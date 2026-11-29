@@ -1,0 +1,6 @@
+services:
+  research:
+    build: .
+    volumes:
+      - ./outputs:/project/outputs
+

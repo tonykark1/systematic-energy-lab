@@ -1,0 +1,14 @@
+snapshot_version: "2026-08-01-synthetic-v1"
+licence: CC0-1.0
+generator: scripts/generate_sample_data.R
+files:
+  - path: data/raw/sample/multi_asset_daily.csv
+    sha256: 48d4c021b087e605869335a7743e334de5fedbaa267488d280933a24f863b8a5
+    rows: 4800
+  - path: data/raw/sample/energy_daily.csv
+    sha256: 2512aac6302a5008b886d3b13ecba7a77eba5be42bd4d3d5d7a095378fd12c7c
+    rows: 1461
+limitations: >-
+  Deterministic synthetic snapshot for reproducible engineering and research-method
+  demonstration only; it must not be presented as evidence of live profitability.
+

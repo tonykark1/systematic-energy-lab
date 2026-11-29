@@ -1,0 +1,192 @@
+# Systematic Multi-Asset and Energy Research & Execution Lab (R/C++20)
+
+> I took a market hypothesis from raw data to a leakage-controlled, cost-aware
+> out-of-sample strategy, then tested how execution and model choices changed the result.
+
+This is an R-first, dependency-light research package with two connected tracks:
+
+1. **Liquid multi-asset signals** — trend, carry proxy, value, and defensive signals
+   for equity, duration, FX, and commodity proxies under one evaluation protocol.
+2. **Energy-market forecasting** — next-day load forecasting from lagged load,
+   weather, calendar, and gas-price information, followed by an economic peak-risk
+   decision rule.
+
+The repository now supports a frozen **real-data snapshot** for EDA: NESO national
+demand and timestamped day-ahead forecasts, Open-Meteo archived forecast weather,
+and FRED public market proxies. The deterministic synthetic snapshot remains only as
+an offline test fixture; no synthetic output is presented as real performance.
+
+## Results at a glance (real data, frozen 2022–2025 snapshot)
+
+Full write-up: [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf) ·
+[reports/REAL_RESEARCH_REPORT.md](reports/REAL_RESEARCH_REPORT.md)
+
+**Energy: next-day GB peak demand (untouched final holdout, n = 285 days)**
+
+| Model | Validation RMSE (MW) | Holdout RMSE (MW) | DM test vs linear, p (two-sided) |
+|---|---:|---:|---:|
+| **Linear correction of NESO (selected on validation)** | **710** | **687** | n/a |
+| NESO official day-ahead forecast | 743 | 712 | 0.27 |
+| Boosted decision stumps (rejected) | 1,564 | 1,238 | < 0.001 |
+| Technical rule | 4,693 | 4,198 | < 0.001 |
+| Naive training mean | 5,777 | 5,356 | < 0.001 |
+
+- The linear model beats NESO's own forecast on both validation and holdout, but the 25 MW
+  holdout gain is **not statistically significant** (Diebold–Mariano with HAC variance,
+  `scripts/holdout_significance.R`). It is reported as a consistent, not a proven, edge.
+- Under a disclosed reserve-procurement scenario, the selected forecast lowers modeled
+  holdout cost by GBP 217k versus never procuring reserve and GBP 25k versus raw NESO.
+
+**Multi-asset signals (cost-aware, one-bar delay, 10% vol target)**
+
+| Signal | Development Sharpe | Holdout Sharpe | Holdout max drawdown |
+|---|---:|---:|---:|
+| Trend | -0.41 | -0.32 | -5.95% |
+| Carry proxy | -0.47 | 0.30 | -2.25% |
+| Value proxy | 0.15 | 1.02 | -5.72% |
+| Defensive | -0.05 | 0.39 | -7.88% |
+| Composite | -0.38 | 0.40 | -4.09% |
+
+This is an honest negative result: **no registered multi-asset hypothesis survives
+Benjamini–Hochberg correction**, and trend loses money in both samples.
+
+<p>
+  <img src="reports/figures/real_research/03-energy-models.png" width="49%" alt="Energy model comparison">
+  <img src="reports/figures/real_research/01-composite-growth.png" width="49%" alt="Composite growth">
+</p>
+
+### What this project demonstrates
+
+- **Systematic research discipline:** point-in-time joins with row-level publication-lag
+  assertions, a frozen protocol, a one-shot holdout guard, walk-forward preprocessing
+  fitted inside each training window, and multiple-testing control with rejected ideas logged.
+- **Energy and commodities:** working with real NESO demand, timestamped day-ahead forecasts
+  and archived weather forecasts, then turning forecast error into a reserve-cost decision.
+- **Cost-aware portfolios:** spread, fees, square-root impact, participation caps, vol
+  scaling, risk parity, constrained mean-variance, expected shortfall and stress scenarios.
+- **Execution engineering:** a C++20 market/limit/TWAP/VWAP simulator exposed to R via
+  registered `.Call` and to Python via a JSON subprocess, with differential tests.
+- **Engineering hygiene:** a dependency-free R package that passes `R CMD check` with no
+  errors, warnings or notes, plus CI.
+
+## Why R
+
+The full research layer is implemented as a standard R package. The interpretable ML
+challenger is gradient boosting over decision stumps implemented in base R, so the
+model and its feature contributions remain inspectable. The execution engine is pure
+C++20 and is exposed to R through a registered native `.Call` interface.
+
+## Reproduce
+
+Requires R >= 4.3 and a C++20-capable compiler (Rtools on Windows).
+
+```sh
+R CMD INSTALL .
+Rscript scripts/download_real_data.R
+Rscript scripts/reproduce_real.R
+Rscript tests/run_all.R
+Rscript tests/real_acceptance.R
+```
+
+Windows PowerShell (finds R and Rtools itself; reuses the frozen snapshot unless
+`-Download` is passed):
+
+```powershell
+./scripts/reproduce.ps1
+```
+
+Linux/macOS:
+
+```bash
+./scripts/reproduce.sh
+```
+
+The pipeline verifies data hashes, builds point-in-time features, freezes the research
+protocol before touching the holdout, compares naive/technical/linear/boosted models,
+runs cost-aware portfolios, passes a sample parent order through the execution engine,
+and writes CSV/Markdown artifacts to `outputs/`.
+
+The recruiter-facing, visually verified real-data paper is
+[reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf).
+Its charts and tables are regenerated with `scripts/build_real_charts.R` and
+`scripts/build_real_research_paper.py`; the latter only lays out the PDF, while all research
+calculations remain in R.
+
+The synthetic-fixture EDA (offline test data only) runs with:
+
+```sh
+Rscript scripts/run_eda.R
+```
+
+It produces the [synthetic EDA report](reports/synthetic/EDA_REPORT.md), nine diagnostic figures, and
+versioned CSV evidence under `outputs/eda/`. The EDA is explicitly treated as a
+post-freeze descriptive audit so it cannot silently reopen the final holdout.
+
+For the complete real-data lab, run:
+
+```sh
+Rscript scripts/download_real_data.R
+Rscript scripts/reproduce_real.R
+Rscript scripts/run_real_eda.R
+```
+
+This creates the two complete research tracks, [the real research report](reports/REAL_RESEARCH_REPORT.md),
+[the EDA report](reports/REAL_DATA_EDA_REPORT.md), execution evidence, source/licence
+metadata, and normalized frozen panels for 2022–2025. Raw upstream files are downloaded
+locally and are not required to be redistributed with the repository. `scripts/reproduce.R`
+and the synthetic EDA remain only as deterministic offline fixtures.
+
+Run the dependency-free R acceptance suite from source with:
+
+```r
+source("tests/run_all.R")
+```
+
+For a manually linked DLL, `tests/native_manual.R` performs exact native/reference
+differential checks when `SEL_NATIVE_DLL` points to the compiled library. Normal package
+checks exercise the installed native symbol through `tests/run_all.R`.
+
+## Research clock and leakage controls
+
+- Daily decisions are formed after the close on day *t* and executed on day *t+1*.
+- Market features have a one-observation availability lag.
+- Weather forecasts are assumed available at 18:00 local time for next-day delivery.
+- Gas settlement has a one-day publication lag; load actuals have a two-day lag.
+- Every walk-forward window fits imputation, scaling, and feature screening only on
+  its own training sample.
+- The final 20% chronological holdout is evaluated by a one-shot function that writes
+  a protocol fingerprint and refuses a second evaluation unless explicitly reset.
+
+## Strategy and risk accounting
+
+Net returns include half-spread, fees, nonlinear market impact, a participation/capacity
+limit, turnover, and delayed execution. Portfolio choices include volatility scaling,
+inverse-volatility risk parity, and box-constrained projected mean-variance. Outputs
+include exposure, drawdown, historical expected shortfall, factor attribution, stress
+scenarios, subperiod dispersion, and Benjamini-Hochberg adjusted research results.
+
+## Repository map
+
+```text
+R/                    research, models, backtest, portfolio and analytics modules
+src/                  C++20 engine and native R interface
+execution_engine/     standalone CMake target and CLI example
+config/               universe, features, costs and frozen experiment protocol
+data/raw/sample/      immutable synthetic test fixture
+data/raw/real/        locally downloaded authoritative source snapshots
+reports/              real-data paper/report, protocol, cards and limitations
+reports/synthetic/    synthetic-fixture paper, EDA and audit (not performance claims)
+outputs/real*/        committed real-data evidence tables (CSV)
+tests/                base-R unit and acceptance tests, including deliberate leakage
+scripts/              data download, reproduction, charts, paper and significance test
+python/               dependency-free Python interface to the C++ execution engine
+app/                  optional Shiny dashboard over the synthetic fixture
+```
+
+## Honest limitations
+
+This is a research/portfolio artifact, not a production trading system. FRED inputs
+are market proxies rather than executable total-return instruments; borrow, queue
+position, venue fragmentation, partial exchange outages, tax, and derivatives margin
+are not modeled. See `reports/LIMITATIONS.md` and
+`reports/MODEL_CARD.md` before interpreting any result.

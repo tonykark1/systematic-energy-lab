@@ -1,0 +1,12 @@
+seed: 20260801
+initial_train: 504
+validation_size: 126
+step_size: 63
+holdout_fraction: 0.20
+selection_metric: validation_rmse
+models: [naive, technical, linear, boosted_stumps]
+boosting:
+  rounds: 40
+  learning_rate: 0.05
+protocol_status: frozen_before_holdout
+

@@ -1,0 +1,12 @@
+decision_timezone: UTC
+decision_time: "21:00"
+execution_delay_days: 1
+assets:
+  - {symbol: EQ, class: equity, proxy: synthetic_total_return}
+  - {symbol: RATES, class: rates, proxy: synthetic_duration_return}
+  - {symbol: FX, class: fx, proxy: synthetic_usd_basket_return}
+  - {symbol: CMDTY, class: commodity, proxy: synthetic_commodity_return}
+energy:
+  market: synthetic_day_ahead
+  target: next_day_load_mwh
+

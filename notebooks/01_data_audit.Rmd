@@ -1,0 +1,40 @@
+---
+title: "01 — Exploratory data analysis and timing audit"
+output: html_document
+---
+
+```{r}
+old <- setwd("..")
+source("scripts/run_eda.R")
+setwd(old)
+```
+
+This is a post-freeze descriptive audit. It does not authorize model or threshold
+changes based on the final holdout.
+
+## Data quality
+
+```{r}
+knitr::kable(read.csv("../outputs/eda/data_quality.csv"))
+```
+
+## Multi-asset summary
+
+```{r}
+knitr::kable(read.csv("../outputs/eda/multi_asset_summary.csv"), digits = 3)
+```
+
+![Cumulative proxy returns](../reports/figures/eda/01-multi-asset-cumulative.png)
+
+![Return correlation](../reports/figures/eda/03-multi-asset-correlation.png)
+
+## Energy summary
+
+```{r}
+knitr::kable(read.csv("../outputs/eda/energy_summary.csv"), digits = 2)
+```
+
+![Energy seasonality](../reports/figures/eda/07-energy-seasonality.png)
+
+![Physical-driver relationships](../reports/figures/eda/08-energy-relationships.png)
+

@@ -1,0 +1,217 @@
+#!/usr/bin/env Rscript
+
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args, value = TRUE)
+script_path <- if (length(file_arg)) sub("^--file=", "", file_arg[[1L]]) else "tests/run_all.R"
+root <- normalizePath(file.path(dirname(script_path), ".."), mustWork = FALSE)
+if (!file.exists(file.path(root, "DESCRIPTION"))) root <- normalizePath(".", mustWork = TRUE)
+old <- setwd(root)
+on.exit(setwd(old), add = TRUE)
+
+installed <- requireNamespace("systematicenergylab", quietly = TRUE)
+if (installed) {
+  suppressPackageStartupMessages(library(systematicenergylab))
+} else {
+  preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
+                       "models.R", "walk_forward.R", "portfolio.R", "risk.R",
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R")
+  for (f in file.path("R", preferred_order)) source(f)
+}
+
+tests_run <- 0L
+failures <- character()
+
+test_that <- function(label, code) {
+  tests_run <<- tests_run + 1L
+  error <- tryCatch({ force(code); NULL }, error = function(e) e)
+  if (is.null(error)) {
+    cat(sprintf("PASS %s\n", label))
+  } else {
+    failures <<- c(failures, sprintf("%s: %s", label, conditionMessage(error)))
+    cat(sprintf("FAIL %s\n", label))
+  }
+}
+
+expect_true <- function(x, message = "expect_true failed") if (!isTRUE(x)) stop(message)
+expect_equal <- function(x, y, tolerance = 1e-8) {
+  if (!isTRUE(all.equal(x, y, tolerance = tolerance, check.attributes = FALSE))) {
+    stop(sprintf("not equal: %s vs %s", paste(x, collapse = ","), paste(y, collapse = ",")))
+  }
+}
+expect_error <- function(code, pattern = NULL) {
+  error <- tryCatch({ force(code); NULL }, error = function(e) e)
+  if (is.null(error)) stop("expected an error")
+  if (!is.null(pattern) && !grepl(pattern, conditionMessage(error), ignore.case = TRUE)) {
+    stop(sprintf("error did not match '%s': %s", pattern, conditionMessage(error)))
+  }
+}
+
+test_that("deliberately leaky feature fails the point-in-time gate", {
+  leaky <- data.frame(
+    decision_at = as.POSIXct("2026-01-01 18:00:00", tz = "UTC"),
+    feature_published_at = as.POSIXct("2026-01-01 19:00:00", tz = "UTC")
+  )
+  expect_error(assert_point_in_time(leaky), "Point-in-time violation")
+})
+
+test_that("as-of join selects only observations published by decision time", {
+  decisions <- data.frame(asset = "EQ", decision_at = as.POSIXct("2026-01-03 12:00:00", tz = "UTC"))
+  observations <- data.frame(
+    asset = c("EQ", "EQ"),
+    observed_at = as.POSIXct(c("2026-01-01", "2026-01-02"), tz = "UTC"),
+    published_at = as.POSIXct(c("2026-01-01 12:00:00", "2026-01-03 13:00:00"), tz = "UTC"),
+    value = c(1, 999)
+  )
+  joined <- pit_asof_join(decisions, observations)
+  expect_equal(joined$value, 1)
+})
+
+test_that("preprocessing statistics come from training data only", {
+  train <- data.frame(x = 1:4, constant = 2)
+  validation <- data.frame(x = c(100, 200), constant = 999)
+  prep <- fit_preprocessor(train)
+  expect_equal(prep$columns, "x")
+  transformed <- apply_preprocessor(prep, validation)
+  expect_true(abs(mean(transformed)) > 10, "validation was incorrectly recentered on itself")
+})
+
+test_that("signal normalization is expanding and unchanged by future observations", {
+  base <- data.frame(asset = "EQ", carry = seq_len(40))
+  extended <- rbind(base, data.frame(asset = "EQ", carry = rep(1e9, 10)))
+  first <- multi_asset_signal(base, "carry", min_history = 5)
+  second <- multi_asset_signal(extended, "carry", min_history = 5)
+  expect_equal(first, head(second, nrow(base)))
+})
+
+test_that("walk-forward folds are chronological and non-overlapping", {
+  splits <- walk_forward_splits(30, initial_train = 12, validation_size = 5, step_size = 5)
+  expect_true(all(vapply(splits, function(s) max(s$train) < min(s$validation), logical(1))))
+  expect_equal(splits[[1]]$train, 1:12)
+})
+
+test_that("all baseline and challenger models produce finite forecasts", {
+  set.seed(1)
+  d <- data.frame(x1 = rnorm(90), x2 = rnorm(90))
+  d$y <- 2 + d$x1 - 0.5 * d$x2 + rnorm(90, sd = 0.2)
+  wf <- walk_forward_predict(d, c("x1", "x2"), "y", 50, 20, 20,
+                             c("naive", "technical", "linear", "boosted_stumps"),
+                             boosting_rounds = 10)
+  expect_equal(sort(unique(wf$predictions$model)),
+               sort(c("naive", "technical", "linear", "boosted_stumps")))
+  expect_true(all(is.finite(wf$predictions$prediction)))
+  expect_true(wf$comparison$rmse[wf$comparison$model == "linear"] <
+              wf$comparison$rmse[wf$comparison$model == "naive"])
+})
+
+test_that("portfolio constructors respect constraints", {
+  sigma <- matrix(c(0.04, 0.01, 0.01, 0.09), 2)
+  rp <- risk_parity_weights(sigma)
+  mv <- projected_mean_variance(c(0.05, 0.07), sigma, lower = 0, upper = 0.60, gross_limit = 1)
+  expect_equal(sum(rp), 1, tolerance = 1e-6)
+  expect_true(all(rp >= 0))
+  expect_true(sum(abs(mv)) <= 1 + 1e-8 && all(mv <= 0.60 + 1e-8))
+})
+
+test_that("cost-aware backtest delays positions and subtracts costs", {
+  d <- data.frame(date = as.Date("2026-01-01") + 0:4, asset = "EQ",
+                  signal = rep(0.5, 5), realized_return = rep(0.01, 5), adv = rep(1e9, 5))
+  bt <- cost_aware_backtest(d, return_col = "realized_return", execution_delay = 1,
+                            capital = 1e6)
+  expect_equal(bt$position[[1]], 0)
+  expect_equal(bt$position[[2]], 0.5)
+  expect_true(all(bt$net_return <= bt$gross_return + 1e-15))
+  expect_true(sum(bt$cost) > 0)
+})
+
+test_that("missing warm-up signals do not poison later executable positions", {
+  d <- data.frame(date = as.Date("2026-01-01") + 0:3, asset = "EQ",
+                  signal = c(NA, 0.4, 0.4, 0.4), realized_return = rep(0.01, 4), adv = rep(1e9, 4))
+  bt <- cost_aware_backtest(d, return_col = "realized_return", execution_delay = 1, capital = 1e6)
+  expect_true(all(is.finite(bt$position)))
+  expect_true(bt$position[[3]] > 0)
+})
+
+test_that("holdout requires a frozen protocol and refuses a second look", {
+  guard <- tempfile()
+  on.exit(unlink(guard), add = TRUE)
+  expect_error(evaluate_holdout_once(list(frozen = FALSE), function() 1, guard), "frozen")
+  value <- evaluate_holdout_once(list(frozen = TRUE, model = "linear"), function() 42, guard)
+  expect_equal(value, 42)
+  expect_error(evaluate_holdout_once(list(frozen = TRUE, model = "linear"), function() 43, guard),
+               "already evaluated")
+})
+
+test_that("multiple testing uses Benjamini-Hochberg adjustment", {
+  adjusted <- adjust_research_tests(data.frame(id = letters[1:3], p_value = c(0.01, 0.04, 0.5)))
+  expect_equal(adjusted$adjusted_p_value, stats::p.adjust(c(0.01, 0.04, 0.5), "BH"))
+})
+
+test_that("drift and risk monitoring surface material breaches", {
+  reference <- data.frame(x = rnorm(100, 0, 1))
+  current <- data.frame(x = rnorm(100, 2, 1))
+  drift <- feature_drift_report(reference, current, "x", alert_threshold = 0.5)
+  expect_true(drift$alert[[1L]])
+  limits <- risk_limit_monitor(c(-0.20, 0), c(2.1, 1), c(0.11, 0.05))
+  expect_true(all(limits$breached))
+})
+
+test_that("the versioned data snapshot matches its manifest", {
+  if (file.exists("data/raw/sample/multi_asset_daily.csv")) {
+    verified <- verify_data_manifest(".")
+    expect_true(all(verified$verified))
+  } else {
+    expect_true(TRUE)
+  }
+})
+
+test_that("real normalized panels are complete and point-in-time safe when present", {
+  paths <- c("data/interim/real_energy_daily.csv", "data/interim/real_multi_asset_daily.csv")
+  if (all(file.exists(paths))) {
+    energy <- read.csv(paths[[1L]], stringsAsFactors = FALSE)
+    market <- read.csv(paths[[2L]], stringsAsFactors = FALSE)
+    energy$date <- as.Date(energy$date)
+    issued <- as.Date(energy$neso_forecast_issued_at)
+    expect_equal(nrow(energy), 1461)
+    expect_true(all(diff(energy$date) == 1))
+    expect_true(all(issued < energy$date), "a forecast was issued on/after its target day")
+    expect_true(all(energy$settlement_periods >= 46 & energy$settlement_periods <= 50))
+    expect_equal(sort(unique(market$asset)), sort(c("EQ", "RATES", "FX", "CMDTY")))
+    expect_equal(sum(duplicated(market[c("date", "asset")])), 0)
+  } else expect_true(TRUE)
+})
+
+test_that("reference execution supports market, limit, TWAP, and VWAP-style orders", {
+  prices <- c(100, 100.02, 99.99, 100.04, 100.01)
+  volumes <- c(10000, 12000, 11000, 13000, 14000)
+  for (kind in c("market", "limit", "twap", "vwap")) {
+    result <- simulate_execution_reference(prices, volumes, kind, side = 1, quantity = 2000,
+                                           limit_price = if (kind == "limit") 100.03 else NA_real_,
+                                           params = list(latency_bars = 1, max_participation = 0.10))
+    expect_true(result$summary$filled_quantity > 0)
+    expect_true(all(result$fills$participation <= 0.10 + 1e-12))
+    expect_true(is.finite(result$summary$shortfall_bps))
+  }
+})
+
+if (installed) {
+  test_that("native C++20 engine supports all order styles and fill accounting", {
+    prices <- c(100, 100.02, 99.99, 100.04, 100.01)
+    volumes <- c(10000, 12000, 11000, 13000, 14000)
+    for (kind in c("market", "limit", "twap", "vwap")) {
+      result <- simulate_execution(prices, volumes, kind, side = 1, quantity = 2000,
+                                   limit_price = if (kind == "limit") 100.03 else NA_real_,
+                                   params = list(latency_bars = 1, max_participation = 0.10))
+      expect_true(is.data.frame(result$fills))
+      expect_true(result$summary$filled_quantity > 0)
+      expect_true(result$summary$filled_quantity + result$summary$unfilled_quantity <= 2000 + 1e-8)
+      expect_true(all(result$fills$participation <= 0.10 + 1e-12))
+    }
+  })
+}
+
+if (length(failures)) {
+  cat("\nFailures:\n", paste0("- ", failures, collapse = "\n"), "\n", sep = "")
+  quit(status = 1)
+}
+cat(sprintf("\nAll %d tests passed%s.\n", tests_run,
+            if (installed) ", including native execution" else " (R source mode)"))

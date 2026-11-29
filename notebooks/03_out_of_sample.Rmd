@@ -1,0 +1,15 @@
+---
+title: "03 — Walk-forward and final holdout"
+output: html_document
+---
+
+```{r}
+comparison <- read.csv("../outputs/model_comparison.csv")
+holdout <- read.csv("../outputs/holdout_model_comparison.csv")
+comparison
+holdout
+```
+
+Model choice uses `comparison`, never `holdout`. Dispersion is stored in
+`outputs/subperiod_metrics.csv` rather than compressed into one headline Sharpe ratio.
+

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+# Byte-exact: hashed data, evidence tables and binaries
+*.csv -text
+*.pdf binary
+*.png binary
+*.json -text
+data/** -text
+outputs/** -text

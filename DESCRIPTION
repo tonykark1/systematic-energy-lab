@@ -1,0 +1,16 @@
+Package: systematicenergylab
+Type: Package
+Title: Leakage-Controlled Multi-Asset and Energy Research Lab
+Version: 0.1.0
+Authors@R: person("Tony", "Karkantzelis", role = c("aut", "cre"), email = "tonykark2003@hotmail.com")
+Description: A dependency-light research platform for point-in-time signal
+    construction, walk-forward model comparison, cost-aware portfolio simulation,
+    energy forecasting, risk attribution, and executable-order analysis through a
+    native C++20 simulator.
+Depends: R (>= 4.3)
+Imports: stats, utils
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.3.2
+SystemRequirements: C++20
+

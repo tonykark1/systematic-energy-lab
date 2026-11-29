@@ -1,0 +1,5 @@
+"id","hypothesis","effect","p_value","adjusted_p_value","discovery_5pct"
+"MA-01","trend net return > 0",-0.000155035338755402,0.82,1,FALSE
+"MA-02","composite improves on trend",8.53493714688418e-05,0.169,0.338,FALSE
+"EN-01","linear squared error < official NESO",47262.2633169717,0.002,0.008,TRUE
+"EN-02","boosting squared error < linear",-1942734.26784075,1,1,FALSE

@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(systematic_execution_engine LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_library(execution_engine STATIC ../src/execution_engine.cpp)
+target_include_directories(execution_engine PUBLIC ../src)
+add_executable(execution_demo cli.cpp)
+target_link_libraries(execution_demo PRIVATE execution_engine)
+enable_testing()
+add_test(NAME execution_demo_smoke COMMAND execution_demo)
+

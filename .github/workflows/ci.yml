@@ -1,0 +1,53 @@
+name: R-CMD-check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      reproduce_real:
+        description: "Also re-download live public data and rerun the real-data pipeline"
+        type: boolean
+        default: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+      - name: Generate immutable sample and run source tests
+        run: |
+          Rscript scripts/generate_sample_data.R
+          Rscript tests/run_all.R
+      - name: Real-data acceptance on committed evidence tables
+        run: Rscript tests/real_acceptance.R
+      - name: Build and check package
+        run: |
+          R CMD build .
+          R CMD check --no-manual systematicenergylab_*.tar.gz
+
+  reproduce-real:
+    # Live upstream data can be revised, so this runs only on manual request.
+    if: github.event_name == 'workflow_dispatch' && inputs.reproduce_real
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce research outputs from live data
+        run: |
+          R CMD INSTALL .
+          Rscript scripts/download_real_data.R
+          Rscript scripts/reproduce_real.R
+          Rscript scripts/holdout_significance.R
+          Rscript scripts/run_real_eda.R
+          Rscript tests/real_acceptance.R
+          pip install -r requirements-report.txt
+          Rscript scripts/build_real_charts.R
+          python scripts/build_real_research_paper.py

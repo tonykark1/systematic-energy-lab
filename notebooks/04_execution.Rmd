@@ -1,0 +1,12 @@
+---
+title: "04 — Theoretical versus executable results"
+output: html_document
+---
+
+```{r}
+fills <- read.csv("../outputs/fill_log.csv")
+shortfall <- read.csv("../outputs/implementation_shortfall.csv")
+head(fills, 20)
+shortfall
+```
+

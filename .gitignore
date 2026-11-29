@@ -1,0 +1,23 @@
+/.Rproj.user/
+/.Rhistory
+/.RData
+/.Ruserdata
+/data/interim/*
+/data/raw/real/*
+/data/features/*
+/outputs/*
+!/outputs/.gitkeep
+# Real-data evidence tables are committed; synthetic outputs are regenerated locally.
+!/outputs/real/
+!/outputs/real_eda/
+/reports/*.html
+*.Rcheck/
+*.tar.gz
+src/*.o
+src/*.dll
+src/*.so
+/tmp/
+__pycache__/
+*.pyc
+/output/
+*.exe

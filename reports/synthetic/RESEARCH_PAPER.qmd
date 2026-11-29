@@ -1,0 +1,40 @@
+---
+title: "Systematic Multi-Asset and Energy Research & Execution Lab"
+format:
+  html: default
+  pdf: default
+execute:
+  echo: true
+  warning: false
+---
+
+## Research question
+
+This paper is generated from the frozen protocol and deterministic snapshot. It reports
+both negative and positive results and separates model selection from final evaluation.
+
+```{r}
+source("scripts/reproduce.R")
+summary <- read.csv("outputs/model_comparison.csv")
+knitr::kable(summary)
+```
+
+## Economic results
+
+```{r}
+economics <- read.csv("outputs/strategy_metrics.csv")
+knitr::kable(economics)
+```
+
+## Execution gap
+
+```{r}
+fills <- read.csv("outputs/fill_log.csv")
+knitr::kable(head(fills, 20))
+```
+
+## Limitations
+
+The input is synthetic. These results validate the workflow and controls, not a claim
+that the estimated returns or forecast improvements exist in a real market.
+

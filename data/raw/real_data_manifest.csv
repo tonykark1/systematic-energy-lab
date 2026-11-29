@@ -1,0 +1,8 @@
+"dataset","source","license","retrieved_at","snapshot_start","snapshot_end"
+"NESO historic demand","https://api.neso.energy/api/3/action/datapackage_show?id=historic-demand-data","NESO Open Data Licence","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"
+"NESO day-ahead forecast","https://api.neso.energy/dataset/8fbc8a09-06af-4c90-886f-d3025d38a349/resource/9847e7bb-986e-49be-8138-717b25933fbb/download/archive_1dayahead.csv","NESO Open Data Licence","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"
+"Open-Meteo previous-runs day-1 forecast","https://previous-runs-api.open-meteo.com/v1/forecast","CC BY 4.0","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"
+"FRED SP500","https://fred.stlouisfed.org/series/SP500","Source-specific; citation retained","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"
+"FRED DGS10","https://fred.stlouisfed.org/series/DGS10","Source-specific; citation retained","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"
+"FRED DTWEXBGS","https://fred.stlouisfed.org/series/DTWEXBGS","Source-specific; citation retained","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"
+"FRED DCOILWTICO","https://fred.stlouisfed.org/series/DCOILWTICO","Source-specific; citation retained","2026-08-01 17:29:46 UTC","2022-01-01","2025-12-31"

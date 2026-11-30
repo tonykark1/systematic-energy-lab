@@ -1,13 +1,20 @@
 #!/usr/bin/env sh
+# Usage: ./scripts/reproduce.sh [--download]
+# Reuses the frozen, hash-verified snapshot unless --download is given.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 R CMD INSTALL .
-Rscript scripts/download_real_data.R
+if [ "${1:-}" = "--download" ] || [ ! -f data/interim/real_energy_daily.csv ]; then
+  Rscript scripts/download_real_data.R
+else
+  echo ">> Reusing frozen snapshot in data/raw/real (pass --download to refresh)"
+fi
 Rscript scripts/reproduce_real.R
 Rscript scripts/holdout_significance.R
 Rscript scripts/run_real_eda.R
 Rscript tests/run_all.R
 Rscript tests/real_acceptance.R
 Rscript scripts/build_real_charts.R
+python3 -m pip install --quiet -r requirements-report.txt
 python3 scripts/build_real_research_paper.py

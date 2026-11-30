@@ -5,28 +5,30 @@ fig <- "reports/figures/real_research"; dir.create(fig, recursive=TRUE, showWarn
 navy <- "#16324F"; blue <- "#246BCE"; teal <- "#17A398"; orange <- "#F59E0B"; red <- "#D64550"; gray <- "#8993A4"
 
 p <- read.csv("outputs/real/multi_asset_daily_returns.csv"); p$date <- as.Date(p$date)
-png(file.path(fig,"01-composite-growth.png"),1600,900,res=160); par(mar=c(4,5,3,1))
+png(file.path(fig,"01-composite-growth.png"),1600,900,res=160); par(mar=c(4,5,3,1), las=1)
 plot(p$date, cumprod(1+p$net_return),type="l",lwd=2,col=blue,xlab="",ylab="Growth of 1",main="Real multi-asset composite after costs")
-abline(v=as.Date("2025-03-11"),lty=2,col=gray); grid(); dev.off()
+abline(v=as.Date("2025-03-11"),lty=2,col=gray); text(as.Date("2025-03-11"), par("usr")[4], "final holdout ", adj=c(1.05,1.5), col=gray, cex=.85); grid(); dev.off()
 
 s <- read.csv("outputs/real/multi_asset_signal_metrics.csv"); h <- s[s$sample=="final_holdout",]
-png(file.path(fig,"02-signal-holdout.png"),1500,900,res=160); par(mar=c(7,5,3,1))
-cols <- ifelse(h$annual_return>=0,teal,red); barplot(h$annual_return*100,names.arg=h$signal,las=2,col=cols,border=NA,ylab="Annualized net return (%)",main="Final holdout signal comparison"); abline(h=0); grid(nx=NA); dev.off()
+sig_label <- function(x) { m <- c(trend="Trend", carry_proxy="Carry proxy", value_proxy="Value proxy", defensive="Defensive", composite="Composite"); ifelse(x %in% names(m), m[x], x) }
+png(file.path(fig,"02-signal-holdout.png"),1500,900,res=160); par(mar=c(4,5,3,1))
+cols <- ifelse(h$annual_return>=0,teal,red); barplot(h$annual_return*100,names.arg=sig_label(h$signal),las=1,ylim=range(pretty(c(0,1.05*h$annual_return*100),n=8)),axes=FALSE,col=cols,border=NA,ylab="Annualized net return (%)",main="Final holdout signal comparison"); axis(2,at=pretty(c(0,1.05*h$annual_return*100),n=8),las=1); abline(h=0); grid(nx=NA); dev.off()
 
 v <- read.csv("outputs/real/energy_validation_model_comparison.csv"); ho <- read.csv("outputs/real/energy_holdout_model_comparison.csv")
 x <- merge(v[,c("model","rmse")],ho[,c("model","rmse")],by="model",suffixes=c("_validation","_holdout")); x <- x[order(x$rmse_validation),]
-png(file.path(fig,"03-energy-models.png"),1600,900,res=160); par(mar=c(7,5,3,1))
-bp <- barplot(t(as.matrix(x[,c("rmse_validation","rmse_holdout")])),beside=TRUE,names.arg=x$model,las=2,col=c(blue,orange),border=NA,ylab="RMSE (MW)",main="Walk-forward validation and untouched holdout"); legend("topright",c("Validation","Holdout"),fill=c(blue,orange),bty="n"); grid(nx=NA); dev.off()
+model_label <- function(x) { m <- c(linear="Linear", neso_official="NESO official", boosted_stumps="Boosted stumps", technical="Technical", naive="Naive"); ifelse(x %in% names(m), m[x], x) }
+png(file.path(fig,"03-energy-models.png"),1600,900,res=160); par(mar=c(4,6,3,1), mgp=c(4,1,0))
+bp <- barplot(t(as.matrix(x[,c("rmse_validation","rmse_holdout")])),beside=TRUE,names.arg=model_label(x$model),las=1,col=c(blue,orange),border=NA,ylim=c(0,1.08*max(x$rmse_validation,x$rmse_holdout)),ylab="RMSE (MW)",main="Walk-forward validation and untouched holdout"); legend("topleft",c("Validation","Holdout"),fill=c(blue,orange),bty="n"); grid(nx=NA); dev.off()
 
 e <- read.csv("outputs/real/energy_economic_value.csv"); e <- e[order(e$total_cost_gbp),]
-png(file.path(fig,"04-reserve-cost.png"),1500,900,res=160); par(mar=c(7,6,3,1))
-barplot(e$total_cost_gbp/1000,names.arg=e$model,las=2,col=ifelse(e$selected_on_validation,teal,gray),border=NA,ylab="Holdout decision cost (GBP thousands)",main="Economic peak-risk decision under disclosed assumptions"); grid(nx=NA); dev.off()
+png(file.path(fig,"04-reserve-cost.png"),1500,900,res=160); par(mar=c(4,6,3,1))
+barplot(e$total_cost_gbp/1000,names.arg=model_label(e$model),las=1,col=ifelse(e$selected_on_validation,teal,gray),border=NA,ylim=range(0, pretty(c(0, 1.05*max(e$total_cost_gbp/1000)))),ylab="Holdout decision cost (GBP thousands)",main="Economic peak-risk decision under disclosed assumptions"); grid(nx=NA); dev.off()
 
 dd <- cumprod(1+p$net_return); dd <- dd/cummax(dd)-1
-png(file.path(fig,"05-drawdown.png"),1600,850,res=160); par(mar=c(4,5,3,1))
-plot(p$date,dd*100,type="l",lwd=2,col=red,xlab="",ylab="Drawdown (%)",main="Composite drawdown and regime dispersion"); polygon(c(p$date,rev(p$date)),c(dd*100,rep(0,nrow(p))),col=adjustcolor(red,.2),border=NA); lines(p$date,dd*100,col=red,lwd=2); grid(); dev.off()
+png(file.path(fig,"05-drawdown.png"),1600,850,res=160); par(mar=c(4,5,3,1), las=1)
+plot(p$date,dd*100,type="l",lwd=2,col=red,xlab="",ylab="Drawdown (%)",main="Composite drawdown and regime dispersion"); polygon(c(p$date,rev(p$date)),c(dd*100,rep(0,nrow(p))),col=adjustcolor(red,.2),border=NA); lines(p$date,dd*100,col=red,lwd=2); abline(v=as.Date("2025-03-11"),lty=2,col=gray); text(as.Date("2025-03-11"), par("usr")[3], "final holdout ", adj=c(1.05,-0.6), col=gray, cex=.85); grid(); dev.off()
 
 ex <- read.csv("outputs/real/execution_shortfall.csv")
-png(file.path(fig,"06-execution-shortfall.png"),1500,850,res=160); par(mar=c(6,5,3,1))
-barplot(ex$shortfall_bps,names.arg=ex$order_type,las=2,col=ifelse(ex$shortfall_bps<=0,teal,orange),border=NA,ylab="Implementation shortfall (bps)",main="C++20 executable outcomes on real price bars"); abline(h=0); grid(nx=NA); dev.off()
+png(file.path(fig,"06-execution-shortfall.png"),1500,850,res=160); par(mar=c(4,5,3,1))
+barplot(ex$shortfall_bps,names.arg=toupper(ex$order_type),las=1,ylim=range(pretty(c(0,1.05*ex$shortfall_bps),n=8)),axes=FALSE,col=ifelse(ex$shortfall_bps<=0,teal,orange),border=NA,ylab="Implementation shortfall (bps)",main="C++20 executable outcomes on real price bars"); axis(2,at=pretty(c(0,1.05*ex$shortfall_bps),n=8),las=1); abline(h=0); grid(nx=NA); dev.off()
 cat("Real research charts complete.\n")

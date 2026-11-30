@@ -78,7 +78,8 @@ story += [Paragraph("2. Multi-asset strategy", styles["H1P2"]),
 
 val = {r["model"]:r for r in rows("energy_validation_model_comparison.csv")}; ho = {r["model"]:r for r in rows("energy_holdout_model_comparison.csv")}
 order = ["linear","neso_official","boosted_stumps","technical","naive"]
-model_table = [["Model","Validation RMSE","Holdout RMSE","Holdout MAE","DM p vs linear"]] + [[m.replace("_"," ").title(),f'{float(val[m]["rmse"]):,.0f}',f'{float(ho[m]["rmse"]):,.0f}',f'{float(ho[m]["mae"]):,.0f}',"-" if m == "linear" else fmt_p(float(dm[m]["p_two_sided"]))] for m in order]
+LABELS = {"linear":"Linear (selected)","neso_official":"NESO official","boosted_stumps":"Boosted stumps","technical":"Technical","naive":"Naive"}
+model_table = [["Model","Validation RMSE","Holdout RMSE","Holdout MAE","DM p vs linear"]] + [[LABELS[m],f'{float(val[m]["rmse"]):,.0f}',f'{float(ho[m]["rmse"]):,.0f}',f'{float(ho[m]["mae"]):,.0f}',"-" if m == "linear" else fmt_p(float(dm[m]["p_two_sided"]))] for m in order]
 story += [Paragraph("3. Energy forecasting and economic signal", styles["H1P2"]),
           Paragraph("The target is next-day GB peak National Demand. Naive, technical, official NESO, and linear baselines precede the single ML challenger: boosted decision stumps. Linear is selected solely on walk-forward validation.", styles["BodyP2"]),
           table(model_table,[42*mm,33*mm,33*mm,33*mm,33*mm]),

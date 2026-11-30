@@ -1,5 +1,7 @@
 # Systematic Multi-Asset and Energy Research & Execution Lab (R/C++20)
 
+[![R-CMD-check](https://github.com/tonykark1/systematic-energy-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tonykark1/systematic-energy-lab/actions/workflows/ci.yml)
+
 > I took a market hypothesis from raw data to a leakage-controlled, cost-aware
 > out-of-sample strategy, then tested how execution and model choices changed the result.
 

@@ -26,6 +26,12 @@ def rows(name):
     with open(ROOT / "outputs" / "real" / name, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
+dm = {r["benchmark"]:r for r in rows("energy_holdout_dm_test.csv")}
+dm_neso_p = float(dm["neso_official"]["p_two_sided"])
+
+def fmt_p(p):
+    return "< 0.001" if p < 0.001 else f"{p:.2f}"
+
 def chart(name, width=175*mm, height=98*mm):
     return Image(str(ROOT / "reports" / "figures" / "real_research" / name), width=width, height=height)
 
@@ -51,7 +57,7 @@ story = [Spacer(1,20*mm), Paragraph("Systematic Multi-Asset and Energy<br/>Resea
          Paragraph("Real-data research paper | Frozen 2022-2025 snapshot | R + C++20 + Python", styles["Sub"]),
          Spacer(1,8*mm), Paragraph("I took a market hypothesis from raw data to a leakage-controlled, cost-aware out-of-sample strategy, then tested how execution and model choices changed the result.", styles["Callout"]),
          Spacer(1,6*mm), Paragraph("Executive result", styles["H1P2"]),
-         Paragraph("The multi-asset study is an honest mixed/negative result: the composite final-holdout Sharpe is 0.40, but no registered multi-asset hypothesis survives correction. The energy study is stronger: a linear correction selected in walk-forward validation improves NESO peak-demand RMSE from 712 MW to 687 MW on the untouched holdout. The boosted-tree challenger is rejected.", styles["BodyP2"]),
+         Paragraph(f"The multi-asset study is an honest mixed/negative result: the composite final-holdout Sharpe is 0.40, but no registered multi-asset hypothesis survives correction. The energy study is stronger: a linear correction selected in walk-forward validation improves NESO peak-demand RMSE from 712 MW to 687 MW on the untouched holdout, although this 25 MW gain is not statistically significant (Diebold-Mariano p = {dm_neso_p:.2f}). The boosted-tree challenger is rejected.", styles["BodyP2"]),
          Paragraph("Under a disclosed reserve-risk scenario, the selected forecast reduces modeled holdout cost by GBP 217,000 versus no reserve and GBP 25,000 versus the uncorrected NESO forecast.", styles["BodyP2"]),
          Spacer(1,10*mm), Paragraph("Evidence, not a performance claim", styles["H2P2"]),
          Paragraph("This paper demonstrates point-in-time data engineering, model discipline, economic translation, portfolio risk, native execution, and post-trade analysis. Public proxy limitations and scenario assumptions are explicit.", styles["BodyP2"]), PageBreak()]
@@ -72,10 +78,11 @@ story += [Paragraph("2. Multi-asset strategy", styles["H1P2"]),
 
 val = {r["model"]:r for r in rows("energy_validation_model_comparison.csv")}; ho = {r["model"]:r for r in rows("energy_holdout_model_comparison.csv")}
 order = ["linear","neso_official","boosted_stumps","technical","naive"]
-model_table = [["Model","Validation RMSE","Holdout RMSE","Holdout MAE"]] + [[m.replace("_"," ").title(),f'{float(val[m]["rmse"]):,.0f}',f'{float(ho[m]["rmse"]):,.0f}',f'{float(ho[m]["mae"]):,.0f}'] for m in order]
+model_table = [["Model","Validation RMSE","Holdout RMSE","Holdout MAE","DM p vs linear"]] + [[m.replace("_"," ").title(),f'{float(val[m]["rmse"]):,.0f}',f'{float(ho[m]["rmse"]):,.0f}',f'{float(ho[m]["mae"]):,.0f}',"-" if m == "linear" else fmt_p(float(dm[m]["p_two_sided"]))] for m in order]
 story += [Paragraph("3. Energy forecasting and economic signal", styles["H1P2"]),
           Paragraph("The target is next-day GB peak National Demand. Naive, technical, official NESO, and linear baselines precede the single ML challenger: boosted decision stumps. Linear is selected solely on walk-forward validation.", styles["BodyP2"]),
-          table(model_table,[48*mm,42*mm,42*mm,42*mm]), Spacer(1,5*mm), chart("04-reserve-cost.png",170*mm,91*mm),
+          table(model_table,[42*mm,33*mm,33*mm,33*mm,33*mm]),
+          Paragraph("DM: two-sided Diebold-Mariano test on squared holdout errors with Newey-West variance and the Harvey-Leybourne-Newbold correction (scripts/holdout_significance.R). The linear-vs-NESO gap is consistent across validation and holdout but not significant on 285 holdout days.", styles["BodyP2"]), Spacer(1,3*mm), chart("04-reserve-cost.png",170*mm,91*mm),
           Paragraph("Economic usefulness is tested as a peak-risk reserve decision, not a fabricated price trade. A 500 MW block costs GBP 50/MW-day; shortages cost GBP 50,000/day and action changes GBP 1,000. The selected model costs GBP 333,000 on holdout versus GBP 358,000 for NESO and GBP 550,000 for no reserve.", styles["BodyP2"]), PageBreak()]
 
 ex = rows("execution_shortfall.csv")

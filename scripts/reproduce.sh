@@ -15,6 +15,8 @@ Rscript scripts/holdout_significance.R
 Rscript scripts/energy_robustness.R
 Rscript scripts/energy_probabilistic_dev.R
 Rscript scripts/research_tests.R
+# The fresh 2026 test needs the local 2026 snapshot; it reuses the one-shot score.
+if [ -f data/interim/real_2026_energy_daily.csv ]; then Rscript scripts/energy_fresh_2026.R; fi
 Rscript scripts/run_real_eda.R
 Rscript tests/run_all.R
 Rscript tests/real_acceptance.R

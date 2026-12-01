@@ -16,7 +16,9 @@ required <- c(
   "outputs/real/energy_interval_coverage.csv", "outputs/real/ENERGY_ADDENDUM_PROTOCOL.txt",
   "outputs/real/v2_gate_b.csv", "outputs/real/energy_giacomini_white.csv",
   "outputs/real/energy_model_confidence_set.csv", "outputs/real/multi_asset_deflated_sharpe.csv",
-  "outputs/real/multi_asset_pbo.csv",
+  "outputs/real/multi_asset_pbo.csv", "outputs/real/FRESH_2026_EVALUATED.txt",
+  "outputs/real/fresh_2026_predictions.csv", "outputs/real/fresh_2026_point_scores.csv",
+  "outputs/real/fresh_2026_intervals.csv", "outputs/real/fresh_2026_reserve_decisions.csv",
   "outputs/real/REAL_HOLDOUT_EVALUATED.txt", "outputs/real/MULTI_ASSET_HOLDOUT_EVALUATED.txt",
   "reports/REAL_RESEARCH_REPORT.md", "reports/REAL_RESEARCH_PAPER.pdf",
   "python/systematic_energy_execution.py"

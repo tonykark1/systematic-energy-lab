@@ -57,3 +57,22 @@ multi-asset snapshot. Nothing was refitted and no 2026 data was read.
   development data. The in-sample winner loses money out of sample in 75% of splits.
 - These results strengthen the existing negative multi-asset finding and change nothing
   in the frozen 2026 plan.
+
+## 2026-12-01: the one-shot fresh 2026 evaluation (Gate C)
+
+Before scoring, the script was debugged in `--dry-run` mode on the already-seen second half of
+2025 (results not reported). 2026 was then scored once, with models refitted on all of
+2022-2025 as frozen. 302 days were scored, not the 303 expected at Gate A: 2026-09-24 also
+drops out, because its 23-day forecast-bias feature falls on the 2026-09-01 forecast gap.
+
+- **Point forecast:** linear 745.5 vs NESO 754.2 MW RMSE (DM p = 0.67). The v1 edge has shrunk
+  to about 1% and is not significant. NESO is again slightly better on peak days.
+- **Intervals:** split conformal under-covered (87.1%, worst rolling 90-day window 78.9%).
+  The pre-registered adaptive conformal intervals reached 90.4% with a better Winkler score
+  (3,298 vs 3,453 MW).
+- **Reserve decisions:** the newsvendor rule on conformal-linear quantiles was cheaper than the
+  point-forecast rule in 51 of 60 scenarios and dearer in none (48/0 with QRA quantiles).
+  In 24 scenarios reserve costs at least as much as the penalty, so never procuring is trivially
+  right. Excluding them, the rule is cheaper in 27 of 36 and dearer in none. At the baseline
+  costs all rules make identical decisions.
+- Gate C: written up and stopped. No further 2026 evaluation will be run.

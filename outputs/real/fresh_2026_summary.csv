@@ -1,0 +1,7 @@
+"item","value"
+"window","2026-01-01 to 2026-10-31"
+"scored_days","302"
+"excluded_days","2026-09-01 2026-09-24"
+"train_rows","1405"
+"train_end","2025-12-31"
+"threshold_p90_mw","40848"

@@ -59,6 +59,7 @@ story = [Spacer(1,20*mm), Paragraph("Systematic Multi-Asset and Energy<br/>Resea
          Spacer(1,6*mm), Paragraph("Executive result", styles["H1P2"]),
          Paragraph(f"The multi-asset study is an honest mixed/negative result: the composite final-holdout Sharpe is 0.40, but no registered multi-asset hypothesis survives correction. The energy study is stronger: a linear correction selected in walk-forward validation improves NESO peak-demand RMSE from 712 MW to 687 MW on the untouched holdout, although this 25 MW gain is not statistically significant (Diebold-Mariano p = {dm_neso_p:.2f}). The boosted-tree challenger is rejected.", styles["BodyP2"]),
          Paragraph("Under a disclosed reserve-risk scenario, the selected forecast reduces modeled holdout cost by GBP 217,000 versus no reserve and GBP 25,000 versus the uncorrected NESO forecast.", styles["BodyP2"]),
+         Paragraph("A pre-registered, one-shot test on fresh 2026 data (section 5) found that the point-forecast edge does not persist (p = 0.67). However, adaptive conformal intervals held 90% coverage, and a newsvendor reserve rule was cheaper than the point-forecast rule in 51 of 60 cost scenarios and dearer in none.", styles["BodyP2"]),
          Spacer(1,10*mm), Paragraph("Evidence, not a performance claim", styles["H2P2"]),
          Paragraph("This paper demonstrates point-in-time data engineering, model discipline, economic translation, portfolio risk, native execution, and post-trade analysis. Public proxy limitations and scenario assumptions are explicit.", styles["BodyP2"]), PageBreak()]
 
@@ -100,14 +101,27 @@ story += [Paragraph("4. Robustness addendum (no refitting)", styles["H1P2"]),
           chart("08-reserve-sensitivity.png",170*mm,90*mm),
           Paragraph(f"Across 60 cost scenarios (peak threshold, shortage penalty, reserve price), the linear model is at least as cheap as NESO in {wins}. It loses only when reserves target the most extreme peaks (P95, 4 holdout days), which matches the regime result above. A risk-aware rule that adds a walk-forward residual quantile to the forecast was tuned on walk-forward data only (median selected) and did not change any holdout decision. Practical reading: the correction is useful for routine and winter planning; tail reserves need a quantile model.", styles["BodyP2"]), PageBreak()]
 
+fp = {r["model"]: r for r in rows("fresh_2026_point_scores.csv")}
+fi = {r["method"]: r for r in rows("fresh_2026_intervals.csv")}
+fr = {r["rule"]: r for r in rows("fresh_2026_reserve_decisions.csv")}
+fresh_table = [["Pre-registered question", "2026 result", "Verdict"],
+    ["Linear correction beats NESO?", f'RMSE {float(fp["linear"]["rmse_mw"]):,.0f} vs {float(fp["neso_official"]["rmse_mw"]):,.0f} MW, DM p = {fmt_p(float(fp["neso_official"]["dm_p_two_sided"]))}', "Not significant"],
+    ["Adaptive intervals fix coverage?", f'{100*float(fi["adaptive_conformal_linear_gamma_0.01"]["coverage_90"]):.1f}% vs {100*float(fi["split_conformal_linear"]["coverage_90"]):.1f}% coverage (90% target)', "Yes"],
+    ["Newsvendor beats point rule?", f'Cheaper in {fr["newsvendor_conformal_linear"]["scenarios_cheaper_than_point_linear"]} of 60 scenarios, dearer in {fr["newsvendor_conformal_linear"]["scenarios_dearer_than_point_linear"]}', "Yes"]]
+story += [Paragraph("5. Fresh 2026 test: probabilistic and decision-aware forecasting", styles["H1P2"]),
+          Paragraph("Protocol v2 froze every model, quantile level, interval rule, threshold and cost assumption on 2022-2025 walk-forward data, with stop gates. Quantile regression averaging failed the development gate and is used only inside the newsvendor rule. The 302 scorable days from 1 January to 31 October 2026 were then evaluated once, behind a guard file.", styles["BodyP2"]),
+          table(fresh_table, [52*mm, 88*mm, 34*mm]), Spacer(1,4*mm),
+          chart("09-fresh-2026.png", 172*mm, 78*mm),
+          Paragraph("The point-forecast edge over NESO largely disappeared out of sample, and NESO stayed slightly better on peak days. The probabilistic layer held up. Adaptive conformal intervals stayed close to nominal coverage while split conformal drifted down to 79% over the summer. The newsvendor rule (procure when P(peak above threshold) exceeds reserve cost / penalty) matched the point rule at the baseline cost ratio of 0.5, and was never dearer elsewhere. In 24 scenarios reserve costs at least as much as the penalty, so never procuring is trivially right. Excluding those, the rule was cheaper in 27 of 36. In this project, deciding with the cost ratio was worth more than a better point forecast.", styles["BodyP2"]), PageBreak()]
+
 ex = rows("execution_shortfall.csv")
 ex_table = [["Order","Filled","Unfilled","Shortfall (bps)"]] + [[r["order_type"].upper(),f'{float(r["filled_quantity"]):,.0f}',f'{float(r["unfilled_quantity"]):,.0f}',f'{float(r["shortfall_bps"]):.1f}'] for r in ex]
-story += [Paragraph("5. Execution and post-trade analysis", styles["H1P2"]),
+story += [Paragraph("6. Execution and post-trade analysis", styles["H1P2"]),
           Paragraph("The C++20 simulator covers market, limit, TWAP, and VWAP-style orders with spread, fees, participation, latency, square-root impact, partial fills, fill logs, and implementation shortfall. It is callable from both registered R native code and a dependency-free Python JSON wrapper.", styles["BodyP2"]),
           table(ex_table,[45*mm]*4), Spacer(1,5*mm), chart("06-execution-shortfall.png",170*mm,91*mm),
           Paragraph("Real S&P 500 proxy price bars are used, while volume is explicitly an assumed capacity scenario because FRED provides no executable volume. Favorable market movement can produce negative implementation shortfall; the limit order's better price comes with 25% unfilled quantity.", styles["BodyP2"]), PageBreak()]
 
-story += [Paragraph("6. Risk, statistical discipline, and conclusion", styles["H1P2"]),
+story += [Paragraph("7. Risk, statistical discipline, and conclusion", styles["H1P2"]),
           chart("05-drawdown.png",170*mm,88*mm),
           Paragraph("Risk outputs include gross/net exposure, drawdown, 97.5% expected shortfall, factor attribution, capacity, inverse-volatility and risk-parity weights, constrained mean-variance, and four scenarios. Results are dispersed by calendar year and walk-forward fold.", styles["BodyP2"]),
           Paragraph("Only the registered energy linear-versus-NESO hypothesis survives Benjamini-Hochberg correction (adjusted p = 0.008). Trend, composite improvement, and boosted-stump improvement are rejected and retained in the research log.", styles["Callout"]),

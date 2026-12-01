@@ -49,6 +49,8 @@ try {
   Invoke-Step "Rscript.exe" @("scripts/energy_robustness.R")
   Invoke-Step "Rscript.exe" @("scripts/energy_probabilistic_dev.R")
   Invoke-Step "Rscript.exe" @("scripts/research_tests.R")
+  # The fresh 2026 test needs the local 2026 snapshot (download_real_data.R --tag 2026); it reuses the one-shot score.
+  if (Test-Path "data/interim/real_2026_energy_daily.csv") { Invoke-Step "Rscript.exe" @("scripts/energy_fresh_2026.R") }
   Invoke-Step "Rscript.exe" @("scripts/run_real_eda.R")
   Invoke-Step "Rscript.exe" @("tests/run_all.R")
   Invoke-Step "Rscript.exe" @("tests/real_acceptance.R")

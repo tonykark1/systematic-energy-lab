@@ -87,3 +87,20 @@ phase_4_5_result:
     best_holdout_signal_deflated_sharpe: 0.66 # value_proxy, chosen after the fact
     pbo_development_cscv: 0.56                # 15 strategies, S = 10, 252 splits
   effect_on_2026_plan: none (no model, threshold or selection was changed)
+
+# ---- Gate C record: the single fresh 2026 evaluation (2026-12-01) ----
+gate_C_result:
+  script: scripts/energy_fresh_2026.R
+  guard: outputs/real/FRESH_2026_EVALUATED.txt
+  scored_days: 302   # 2026-01-01..2026-10-31 minus 2026-09-01 (no NESO forecast) and 2026-09-24
+                     # (its 23-day forecast-bias lag falls on 2026-09-01); 303 were expected at Gate A
+  point: {linear_rmse_mw: 745.5, neso_rmse_mw: 754.2, dm_p: 0.67}
+  intervals_90:
+    split_conformal_linear: {coverage: 0.871, winkler_mw: 3453}
+    adaptive_conformal_linear_gamma_0.01: {coverage: 0.904, winkler_mw: 3298}
+  decisions_vs_point_linear_over_60_scenarios:
+    newsvendor_conformal_linear: {cheaper: 51, dearer: 0}
+    newsvendor_qra: {cheaper: 48, dearer: 0}
+    point_neso: {cheaper: 18, dearer: 25}
+  baseline_scenario_cost_gbp: {all_four_rules: 718000, no_reserve: 1150000}
+  status: final. No re-tuning, re-selection or further 2026 evaluation (gate C).

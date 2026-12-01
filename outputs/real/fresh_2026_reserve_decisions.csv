@@ -1,0 +1,6 @@
+"rule","cost_gbp","reserve_days","missed_peaks","peak_days","scenarios_cheaper_than_point_linear","scenarios_dearer_than_point_linear","grid_total_vs_point_linear_gbp"
+"point_linear",718000,22,3,23,0,0,0
+"point_neso",718000,22,3,23,18,25,-3807500
+"newsvendor_qra",718000,22,3,23,48,0,-17650000
+"newsvendor_conformal_linear",718000,22,3,23,51,0,-17831500
+"no_reserve",1150000,0,23,23,NA,NA,NA

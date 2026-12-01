@@ -19,8 +19,8 @@
 | Robustness addendum | Pooled DM, regime errors, 60-scenario cost sensitivity, conformal coverage, walk-forward-only rule selection frozen in `ENERGY_ADDENDUM_PROTOCOL.txt` |
 | R and Python interfaces | Registered `.Call`; `python/systematic_energy_execution.py` |
 
-Verification gates: 16 R source tests, native R/reference differential tests, Python/C++ four-order test, real panel completeness/PIT checks, and visual PDF inspection.
+Verification gates: 24 R source tests, native R/reference differential tests, Python/C++ four-order test, real panel completeness/PIT checks, and visual PDF inspection.
 
-Last verified 2026-11-29 on R 4.6.1 / Rtools 4.5 (Windows 11): `R CMD check --no-manual` Status OK
+Last verified 2026-12-01 on R 4.6.1 / Rtools 4.5 (Windows 11): `R CMD check --no-manual` Status OK
 (0 errors, 0 warnings, 0 notes); `scripts/reproduce.ps1` reproduced every `outputs/real/` table byte-for-byte
-from the frozen snapshot; `tests/run_all.R` 16/16 and `tests/real_acceptance.R` pass.
+from the frozen snapshot; `tests/run_all.R` 24/24 and `tests/real_acceptance.R` pass.

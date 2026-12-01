@@ -23,6 +23,34 @@ an offline test fixture; no synthetic output is presented as real performance.
 Full write-up: [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf) ·
 [reports/REAL_RESEARCH_REPORT.md](reports/REAL_RESEARCH_REPORT.md)
 
+**Fresh 2026 test: scored once, on data no model or choice had seen**
+
+All models, quantiles, thresholds and cost rules were frozen on 2022–2025 data
+([config/protocol_v2.yml](config/protocol_v2.yml)) before any 2026 outcome was examined. The
+302 days from 1 January to 31 October 2026 were then scored once (`scripts/energy_fresh_2026.R`,
+guarded by `outputs/real/FRESH_2026_EVALUATED.txt`). Two days are excluded because NESO
+published no forecast for 1 September, which also removes a lag feature on 24 September.
+
+| Pre-registered question | 2026 result | Verdict |
+|---|---|---|
+| Does the linear correction still beat NESO? | RMSE 746 vs 754 MW, DM p = 0.67 | Edge shrank to ~1%; **not significant** |
+| Do adaptive intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal; Winkler 3,298 vs 3,453 | **Yes** |
+| Does the newsvendor reserve rule beat the point-forecast rule? | Cheaper in **51 of 60** cost scenarios, dearer in **0** | **Yes** |
+
+- **Reserve decisions:** at the baseline costs (where the cost ratio is exactly 0.5), all four
+  rules make the same 22 reserve calls (GBP 718k vs GBP 1.15m with no reserve). The gains come
+  from scenarios where the cost ratio is far from 0.5. In 24 of the 60 scenarios, reserve costs
+  at least as much as the penalty, so "never procure" is obviously right. Excluding those, the
+  newsvendor rule is still cheaper in 27 of the remaining 36 and dearer in none.
+- **Honest negatives:** the point-forecast gain over NESO has largely disappeared out of
+  sample. NESO is again slightly better on the 23 peak days (RMSE 810 vs 825 MW). Quantile
+  regression averaging failed at the development gate, so it is used only inside the
+  newsvendor rule, not as a probabilistic forecast.
+- **The takeaway:** in this project, deciding with the cost ratio was worth more than a better
+  point forecast.
+
+<p><img src="reports/figures/real_research/09-fresh-2026.png" width="98%" alt="Fresh 2026 coverage and reserve-rule savings"></p>
+
 **Energy: next-day GB peak demand (untouched final holdout, n = 285 days)**
 
 | Model | Validation RMSE (MW) | Holdout RMSE (MW) | DM test vs linear, p (two-sided) |

@@ -62,4 +62,22 @@ if (file.exists("outputs/real/energy_regime_errors.csv")) {
          sapply(thr, function(t) sv$peak_days[sv$threshold_pct==t][1])), col=cols, lwd=2.5, pch=19, bty="n", cex=.85)
   dev.off()
 }
+# Fresh 2026 one-shot evaluation (inputs from scripts/energy_fresh_2026.R)
+if (file.exists("outputs/real/fresh_2026_daily.csv")) {
+  fd <- read.csv("outputs/real/fresh_2026_daily.csv"); fd$date <- as.Date(fd$date)
+  roll <- function(lo, hi) as.numeric(stats::filter(as.numeric(fd$actual >= lo & fd$actual <= hi), rep(1/90, 90), sides = 1))
+  fg <- read.csv("outputs/real/fresh_2026_reserve_grid.csv")
+  png(file.path(fig,"09-fresh-2026.png"),1800,820,res=160); par(mfrow=c(1,2), mar=c(5,5.5,3,1), las=1, mgp=c(3.8,1,0))
+  plot(fd$date, 100*roll(fd$split_lower, fd$split_upper), type="l", lwd=2.5, col=gray, ylim=c(70,100), xlab="",
+       ylab="Rolling 90-day coverage (%)", main="2026: 90% interval coverage")
+  lines(fd$date, 100*roll(fd$aci_lower, fd$aci_upper), lwd=2.5, col=teal); abline(h=90, lty=2); grid()
+  legend("bottomleft", c("Split conformal (baseline)", "Adaptive conformal (gamma 0.01)"), col=c(gray,teal), lwd=2.5, bty="n", cex=.85)
+  cf <- 500*fg$reserve_gbp_per_mw_day/fg$penalty_gbp; sv <- (fg$point_linear - fg$newsvendor_conformal_linear)/1000
+  plot(log10(pmin(cf, 1)), sv, pch=19, col=adjustcolor(ifelse(sv>0,teal,ifelse(sv<0,red,gray)),.8), xaxt="n",
+       xlab="Cost ratio reserve / penalty (log scale)", ylab="Saving vs point rule (GBP k)",
+       main="2026: newsvendor rule across 60 cost scenarios")
+  ax <- c(.0625,.125,.25,.5,1); axis(1, at=log10(ax), labels=ax); abline(h=0); abline(v=log10(.5), lty=2, col=gray); grid()
+  text(log10(.5), max(sv), "  fractile 0.5", adj=c(0,1), col=gray, cex=.8)
+  dev.off()
+}
 cat("Real research charts complete.\n")

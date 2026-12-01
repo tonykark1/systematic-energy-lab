@@ -14,7 +14,7 @@ if (installed) {
 } else {
   preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
                        "models.R", "walk_forward.R", "portfolio.R", "risk.R",
-                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R")
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R")
   for (f in file.path("R", preferred_order)) source(f)
 }
 
@@ -230,6 +230,39 @@ test_that("newsvendor rule matches brute-force cost minimisation", {
   expect_true(all(act == 1))
   expect_true(reserve_decision_cost(act, actual, thr, reserve_mw = 1, gbp_per_mw_day = ratio * 50000, switch_cost = 0) <
               reserve_decision_cost(0 * act, actual, thr, reserve_mw = 1, gbp_per_mw_day = ratio * 50000, switch_cost = 0))
+})
+
+test_that("Giacomini-White detects a conditional edge that averages out unconditionally", {
+  set.seed(21); n <- 1500; winter <- rbinom(n, 1, .5)
+  d <- ifelse(winter == 1, -1, 1) + rnorm(n)             # A wins in winter, B otherwise
+  gw <- giacomini_white(d, cbind(const = 1, winter = winter))
+  expect_true(gw$p_value < .001)
+  expect_true(gw$coefficients[["winter"]] < -1.5)
+  null <- giacomini_white(rnorm(n), cbind(const = 1, winter = winter))
+  expect_true(null$p_value > .01)
+})
+
+test_that("model confidence set rejects a planted inferior model and keeps equal ones", {
+  set.seed(22); n <- 600; base <- rnorm(n)^2
+  L <- cbind(a = base + rnorm(n, 0, .2)^2, b = base + rnorm(n, 0, .2)^2, bad = base + 1 + rnorm(n, 0, .2)^2)
+  mcs <- model_confidence_set(L, alpha = .10, B = 500, block = 5, seed = 3)
+  expect_true(!mcs$in_mcs[mcs$model == "bad"])
+  expect_true(all(mcs$in_mcs[mcs$model %in% c("a", "b")]))
+})
+
+test_that("deflated Sharpe penalises the best of many noise strategies", {
+  set.seed(23); R <- matrix(rnorm(500 * 50, 0, .01), 500)
+  sr <- apply(R, 2, function(x) mean(x) / sd(x)); best <- R[, which.max(sr)]
+  ds <- deflated_sharpe(best, n_trials = 50, trial_sharpes = sr)
+  expect_true(ds$psr_vs_zero > .9)        # naive test is fooled
+  expect_true(ds$deflated_sharpe < .9)    # deflated test is not
+})
+
+test_that("PBO is high for pure noise and low for a genuinely better strategy", {
+  set.seed(24); noise <- matrix(rnorm(1000 * 10, 0, .01), 1000)
+  expect_true(pbo_cscv(noise, S = 8)$pbo > .25)
+  good <- noise; good[, 1] <- good[, 1] + .002
+  expect_true(pbo_cscv(good, S = 8)$pbo < .05)
 })
 
 if (installed) {

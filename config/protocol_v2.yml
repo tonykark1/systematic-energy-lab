@@ -72,3 +72,18 @@ frozen_for_2026:
     decisions: [point_linear (baseline), point_neso, newsvendor_qra, newsvendor_conformal_linear]
     point: [linear, neso_official]
 evidence: outputs/real/v2_gate_b.csv and outputs/real/v2_dev_*.csv (scripts/energy_probabilistic_dev.R)
+
+# ---- Phases 4-5 record (2026-12-01; existing 2022-2025 out-of-sample data only) ----
+phase_4_5_result:
+  script: scripts/research_tests.R
+  model_confidence_set_90: {pooled_1005_days: [linear], final_holdout_285_days: [linear, neso_official]}
+  giacomini_white_linear_vs_neso:
+    pooled_constant_only_p: 0.0018
+    pooled_with_instruments_p: 0.015   # instruments: winter, NESO forecast > P90, loss gap lagged 23 days
+    final_holdout_with_instruments_p: 0.61
+    note: peak-day coefficient changes sign between walk-forward and holdout; no stable regime effect
+  multi_asset:
+    composite_holdout_deflated_sharpe: 0.44   # 5 trials; PSR vs zero 0.64
+    best_holdout_signal_deflated_sharpe: 0.66 # value_proxy, chosen after the fact
+    pbo_development_cscv: 0.56                # 15 strategies, S = 10, 252 splits
+  effect_on_2026_plan: none (no model, threshold or selection was changed)

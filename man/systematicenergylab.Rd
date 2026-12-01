@@ -40,13 +40,19 @@
 \alias{qra_predict}
 \alias{reserve_decision_cost}
 \alias{predict.sel_quantile_linear}
+\alias{giacomini_white}
+\alias{model_confidence_set}
+\alias{deflated_sharpe}
+\alias{pbo_cscv}
 \title{Systematic Multi-Asset and Energy Research Lab}
 \description{
 Public functions for point-in-time feature construction, fold-local preprocessing,
 walk-forward baseline and boosted-stump comparison, cost-aware portfolio analysis,
 risk reporting, data-integrity checks, native C++20 execution simulation, and
 probabilistic forecasting utilities (quantile regression averaging, split and adaptive
-conformal intervals, pinball and interval scores, and a newsvendor reserve rule).
+conformal intervals, pinball and interval scores, and a newsvendor reserve rule), and
+forecast-comparison and overfitting tests (Giacomini-White, model confidence set,
+deflated Sharpe ratio, probability of backtest overfitting).
 }
 \details{
 The package is intentionally dependency-light. See the repository README and frozen

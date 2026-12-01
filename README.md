@@ -57,6 +57,14 @@ Full write-up: [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf
   is 6% narrower than the equivalent NESO interval.
 - **What didn't work:** a risk-aware reserve rule tuned on walk-forward data changed no holdout
   decision. Tail reserves need a quantile model, which is the natural next step.
+- **Formal follow-up tests** (`scripts/research_tests.R`, same predictions):
+  - The **model confidence set** (Hansen–Lunde–Nason, 90%, block bootstrap) keeps only the
+    linear model on all 1,005 out-of-sample days. On the 285-day holdout alone it cannot
+    separate linear from NESO.
+  - A **Giacomini–White** test with ex-ante instruments (winter, NESO forecast above P90, the
+    loss gap 23 days earlier) finds **no stable conditional pattern**: the "NESO is better on
+    peak days" effect seen in the holdout has the opposite sign in walk-forward data. It is a
+    small-sample observation, not an established regime effect.
 
 <p>
   <img src="reports/figures/real_research/07-energy-regimes.png" width="49%" alt="Error by regime">
@@ -74,7 +82,14 @@ Full write-up: [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf
 | Composite | -0.38 | 0.40 | -4.09% |
 
 This is an honest negative result: **no registered multi-asset hypothesis survives
-Benjamini–Hochberg correction**, and trend loses money in both samples.
+Benjamini–Hochberg correction**, and trend loses money in both samples. Two overfitting
+checks (`scripts/research_tests.R`) confirm it:
+- **Deflated Sharpe ratio:** the composite's 0.40 holdout Sharpe has a deflated Sharpe of
+  0.44, so it is not distinguishable from the best of 5 random signals. Even the best holdout
+  signal (value, 1.02) only reaches 0.66, below the usual 0.95 bar.
+- **Probability of backtest overfitting** (CSCV, 5 signals × 3 scalings, 252 splits): **56%**
+  on development data. The in-sample winner loses money out of sample in 75% of splits, so
+  choosing a signal on 2022–2024 performance would have been worse than a coin flip.
 
 <p>
   <img src="reports/figures/real_research/03-energy-models.png" width="49%" alt="Energy model comparison">

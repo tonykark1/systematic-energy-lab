@@ -12,6 +12,7 @@ else
 fi
 Rscript scripts/reproduce_real.R
 Rscript scripts/holdout_significance.R
+Rscript scripts/energy_robustness.R
 Rscript scripts/run_real_eda.R
 Rscript tests/run_all.R
 Rscript tests/real_acceptance.R

@@ -31,4 +31,35 @@ plot(p$date,dd*100,type="l",lwd=2,col=red,xlab="",ylab="Drawdown (%)",main="Comp
 ex <- read.csv("outputs/real/execution_shortfall.csv")
 png(file.path(fig,"06-execution-shortfall.png"),1500,850,res=160); par(mar=c(4,5,3,1))
 barplot(ex$shortfall_bps,names.arg=toupper(ex$order_type),las=1,ylim=range(pretty(c(0,1.05*ex$shortfall_bps),n=8)),axes=FALSE,col=ifelse(ex$shortfall_bps<=0,teal,orange),border=NA,ylab="Implementation shortfall (bps)",main="C++20 executable outcomes on real price bars"); axis(2,at=pretty(c(0,1.05*ex$shortfall_bps),n=8),las=1); abline(h=0); grid(nx=NA); dev.off()
+# Robustness addendum charts (inputs from scripts/energy_robustness.R)
+if (file.exists("outputs/real/energy_regime_errors.csv")) {
+  rg <- read.csv("outputs/real/energy_regime_errors.csv")
+  ord <- c("all_days","winter_nov_mar","summer_apr_oct","weekdays","weekends","top_decile_peak_days")
+  nice <- c(all_days="All days", winter_nov_mar="Winter (Nov-Mar)", summer_apr_oct="Summer (Apr-Oct)",
+            weekdays="Weekdays", weekends="Weekends", top_decile_peak_days="Top-decile peaks")
+  m <- sapply(ord, function(r) c(rg$rmse_mw[rg$regime==r & rg$model=="linear"], rg$rmse_mw[rg$regime==r & rg$model=="neso_official"]))
+  n <- sapply(ord, function(r) rg$n_days[rg$regime==r & rg$model=="linear"])
+  png(file.path(fig,"07-energy-regimes.png"),1600,900,res=160); par(mar=c(5,6,3,1), las=1, mgp=c(4,1,0))
+  yl <- range(0, pretty(c(0, 1.15*max(m))))
+  bp <- barplot(m, beside=TRUE, names.arg=paste0(nice[ord], "\n(n=", n, ")"), col=c(teal,gray), border=NA, ylim=yl, axes=FALSE,
+                ylab="Holdout RMSE (MW)", main="Where the linear correction beats NESO (final holdout)", cex.names=.85)
+  axis(2, at=pretty(yl)); grid(nx=NA)
+  gain <- 100*(m[1,]/m[2,]-1)
+  text(colMeans(bp), apply(m,2,max), sprintf("%+.0f%%", gain), pos=3, cex=.9, col=ifelse(gain<0,teal,red), font=2)
+  legend("topleft", c("Linear (selected)","NESO official"), fill=c(teal,gray), border=NA, bty="n")
+  dev.off()
+
+  sv <- read.csv("outputs/real/energy_reserve_sensitivity.csv"); sv <- sv[sv$reserve_gbp_per_mw_day==50,]
+  png(file.path(fig,"08-reserve-sensitivity.png"),1600,850,res=160); par(mar=c(5,6,3,1), las=1, mgp=c(3.5,1,0))
+  pens <- sort(unique(sv$penalty_gbp)); thr <- sort(unique(sv$threshold_pct)); cols <- c(blue,teal,orange,red)
+  yl <- range(pretty(c(0, sv$linear_saving_gbp/1000)))
+  plot(NA, xlim=range(log10(pens)), ylim=yl, xaxt="n", xlab="Shortage penalty per missed peak day (GBP, log scale)",
+       ylab="Linear saving vs NESO (GBP k)", main="Reserve-cost saving across assumptions (reserve at GBP 50/MW-day)")
+  axis(1, at=log10(pens), labels=paste0(pens/1000,"k")); abline(h=0); grid()
+  for (i in seq_along(thr)) { z <- sv[sv$threshold_pct==thr[i],]; z <- z[order(z$penalty_gbp),]
+    lines(log10(z$penalty_gbp), z$linear_saving_gbp/1000, col=cols[i], lwd=2.5, type="b", pch=19) }
+  legend("bottomleft", sprintf("Peak threshold P%.0f (%d holdout peak days)", 100*thr,
+         sapply(thr, function(t) sv$peak_days[sv$threshold_pct==t][1])), col=cols, lwd=2.5, pch=19, bty="n", cex=.85)
+  dev.off()
+}
 cat("Real research charts complete.\n")

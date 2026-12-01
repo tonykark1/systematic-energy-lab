@@ -11,7 +11,9 @@ required <- c(
   "outputs/real/energy_boosting_importance.csv",
   "outputs/real/energy_economic_value.csv", "outputs/real/multiple_testing.csv",
   "outputs/real/execution_fill_log.csv", "outputs/real/execution_shortfall.csv",
-  "outputs/real/energy_holdout_dm_test.csv",
+  "outputs/real/energy_holdout_dm_test.csv", "outputs/real/energy_pooled_dm_test.csv",
+  "outputs/real/energy_regime_errors.csv", "outputs/real/energy_reserve_sensitivity.csv",
+  "outputs/real/energy_interval_coverage.csv", "outputs/real/ENERGY_ADDENDUM_PROTOCOL.txt",
   "outputs/real/REAL_HOLDOUT_EVALUATED.txt", "outputs/real/MULTI_ASSET_HOLDOUT_EVALUATED.txt",
   "reports/REAL_RESEARCH_REPORT.md", "reports/REAL_RESEARCH_PAPER.pdf",
   "python/systematic_energy_execution.py"

@@ -1,0 +1,4 @@
+"sample","n","rmse_linear","rmse_neso","dm_stat","p_two_sided","note"
+"walk_forward_validation",720,710.188597224339,742.718053466081,-3.15566074520263,0.00166813026105852,"linear was selected on these folds (selection-biased upward)"
+"final_holdout",285,687.092901278524,712.106467498106,-1.10878034005273,0.268463011770978,"one-shot holdout"
+"walk_forward_plus_holdout",1005,703.716073797217,734.166823261654,-3.11798424497434,0.00187276281053046,"all out-of-sample days"

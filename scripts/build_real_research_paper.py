@@ -86,14 +86,28 @@ story += [Paragraph("3. Energy forecasting and economic signal", styles["H1P2"])
           Paragraph("DM: two-sided Diebold-Mariano test on squared holdout errors with Newey-West variance and the Harvey-Leybourne-Newbold correction (scripts/holdout_significance.R). The linear-vs-NESO gap is consistent across validation and holdout but not significant on 285 holdout days.", styles["BodyP2"]), Spacer(1,3*mm), chart("04-reserve-cost.png",170*mm,91*mm),
           Paragraph("Economic usefulness is tested as a peak-risk reserve decision, not a fabricated price trade. A 500 MW block costs GBP 50/MW-day; shortages cost GBP 50,000/day and action changes GBP 1,000. The selected model costs GBP 333,000 on holdout versus GBP 358,000 for NESO and GBP 550,000 for no reserve.", styles["BodyP2"]), PageBreak()]
 
+pdm = {r["sample"]:r for r in rows("energy_pooled_dm_test.csv")}
+pooled_table = [["Out-of-sample set","Days","Linear RMSE","NESO RMSE","DM p"]] + [[lab, f'{float(pdm[k]["n"]):.0f}', f'{float(pdm[k]["rmse_linear"]):,.0f}', f'{float(pdm[k]["rmse_neso"]):,.0f}', fmt_p(float(pdm[k]["p_two_sided"]))] for k, lab in [("walk_forward_validation","Walk-forward validation*"),("final_holdout","Final holdout"),("walk_forward_plus_holdout","All out-of-sample days")]]
+sens = rows("energy_reserve_sensitivity.csv"); wins = sum(float(r["linear_saving_gbp"]) >= 0 for r in sens)
+cov = {(r["model"], r["nominal"]): r for r in rows("energy_interval_coverage.csv")}
+c90l, c90n = cov[("linear","0.9")], cov[("neso_official","0.9")]
+story += [Paragraph("4. Robustness addendum (no refitting)", styles["H1P2"]),
+          Paragraph("Added after the frozen evaluation, this section reuses existing out-of-sample predictions only. No model is refitted and no choice uses holdout outcomes.", styles["BodyP2"]),
+          table(pooled_table,[52*mm,22*mm,32*mm,32*mm,36*mm]),
+          Paragraph("*Linear was selected on these folds, so this row is selection-biased in its favour. Pooled over all 1,005 out-of-sample days, the correction is significant; the 285-day holdout alone is underpowered.", styles["BodyP2"]),
+          chart("07-energy-regimes.png",170*mm,90*mm),
+          Paragraph(f"The gain is concentrated in winter and at weekends, when NESO's error is largest. On the 11 highest-demand holdout days NESO is better, because the linear correction under-forecasts extreme peaks. The selected model's 90% split-conformal interval covers {100*float(c90l['holdout_coverage']):.1f}% of holdout days and is {100*(1-float(c90l['width_mw'])/float(c90n['width_mw'])):.0f}% narrower than the equivalent NESO interval.", styles["BodyP2"]), PageBreak(),
+          chart("08-reserve-sensitivity.png",170*mm,90*mm),
+          Paragraph(f"Across 60 cost scenarios (peak threshold, shortage penalty, reserve price), the linear model is at least as cheap as NESO in {wins}. It loses only when reserves target the most extreme peaks (P95, 4 holdout days), which matches the regime result above. A risk-aware rule that adds a walk-forward residual quantile to the forecast was tuned on walk-forward data only (median selected) and did not change any holdout decision. Practical reading: the correction is useful for routine and winter planning; tail reserves need a quantile model.", styles["BodyP2"]), PageBreak()]
+
 ex = rows("execution_shortfall.csv")
 ex_table = [["Order","Filled","Unfilled","Shortfall (bps)"]] + [[r["order_type"].upper(),f'{float(r["filled_quantity"]):,.0f}',f'{float(r["unfilled_quantity"]):,.0f}',f'{float(r["shortfall_bps"]):.1f}'] for r in ex]
-story += [Paragraph("4. Execution and post-trade analysis", styles["H1P2"]),
+story += [Paragraph("5. Execution and post-trade analysis", styles["H1P2"]),
           Paragraph("The C++20 simulator covers market, limit, TWAP, and VWAP-style orders with spread, fees, participation, latency, square-root impact, partial fills, fill logs, and implementation shortfall. It is callable from both registered R native code and a dependency-free Python JSON wrapper.", styles["BodyP2"]),
           table(ex_table,[45*mm]*4), Spacer(1,5*mm), chart("06-execution-shortfall.png",170*mm,91*mm),
           Paragraph("Real S&P 500 proxy price bars are used, while volume is explicitly an assumed capacity scenario because FRED provides no executable volume. Favorable market movement can produce negative implementation shortfall; the limit order's better price comes with 25% unfilled quantity.", styles["BodyP2"]), PageBreak()]
 
-story += [Paragraph("5. Risk, statistical discipline, and conclusion", styles["H1P2"]),
+story += [Paragraph("6. Risk, statistical discipline, and conclusion", styles["H1P2"]),
           chart("05-drawdown.png",170*mm,88*mm),
           Paragraph("Risk outputs include gross/net exposure, drawdown, 97.5% expected shortfall, factor attribution, capacity, inverse-volatility and risk-parity weights, constrained mean-variance, and four scenarios. Results are dispersed by calendar year and walk-forward fold.", styles["BodyP2"]),
           Paragraph("Only the registered energy linear-versus-NESO hypothesis survives Benjamini-Hochberg correction (adjusted p = 0.008). Trend, composite improvement, and boosted-stump improvement are rejected and retained in the research log.", styles["Callout"]),

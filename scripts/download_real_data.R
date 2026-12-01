@@ -7,11 +7,22 @@ root <- normalizePath(file.path(dirname(script_path), ".."), mustWork = FALSE)
 if (!file.exists(file.path(root, "DESCRIPTION"))) root <- normalizePath(".", mustWork = TRUE)
 old <- setwd(root); on.exit(setwd(old), add = TRUE)
 
-dir.create("data/raw/real", recursive = TRUE, showWarnings = FALSE)
+# Usage: Rscript scripts/download_real_data.R [--start=YYYY-MM-DD --end=YYYY-MM-DD --tag=NAME]
+# With no arguments this rebuilds the frozen v1 snapshot (2022-2025) exactly as before.
+# With --tag (e.g. --tag=2026) raw files go to data/raw/real_<tag>/ and panels to
+# data/interim/real_<tag>_*.csv, so the frozen v1 snapshot is never touched.
+opt <- function(name, default) {
+  hit <- grep(paste0("^--", name, "="), commandArgs(trailingOnly = TRUE), value = TRUE)
+  if (length(hit)) sub(paste0("^--", name, "="), "", hit[[1L]]) else default
+}
+cutoff_start <- as.Date(opt("start", "2022-01-01"))
+cutoff_end <- as.Date(opt("end", "2025-12-31"))
+tag <- opt("tag", "")
+raw_dir <- if (nzchar(tag)) file.path("data/raw", paste0("real_", tag)) else "data/raw/real"
+interim_prefix <- if (nzchar(tag)) paste0("real_", tag, "_") else "real_"
+manifest_path <- if (nzchar(tag)) file.path(raw_dir, "real_data_manifest.csv") else "data/raw/real_data_manifest.csv"
+dir.create(raw_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create("data/interim", recursive = TRUE, showWarnings = FALSE)
-
-cutoff_start <- as.Date("2022-01-01")
-cutoff_end <- as.Date("2025-12-31")
 retrieved_at <- format(Sys.time(), tz = "UTC", usetz = TRUE)
 
 download <- function(url, destination) {
@@ -24,7 +35,7 @@ download <- function(url, destination) {
 
 # NESO: package metadata is queried so annual resource URLs are not hard-coded.
 package_url <- "https://api.neso.energy/api/3/action/datapackage_show?id=historic-demand-data"
-metadata_file <- download(package_url, "data/raw/real/neso_historic_demand_package.json")
+metadata_file <- download(package_url, file.path(raw_dir, "neso_historic_demand_package.json"))
 metadata_text <- paste(readLines(metadata_file, warn = FALSE), collapse = "")
 resource_url <- function(year) {
   name <- paste0("historic_demand_data_", year)
@@ -38,15 +49,16 @@ resource_url <- function(year) {
   hits[[1L]]
 }
 
-actual_files <- vapply(2022:2025, function(year) {
-  download(resource_url(year), file.path("data/raw/real", paste0("neso_demand_", year, ".csv")))
+years <- as.integer(format(cutoff_start, "%Y")):as.integer(format(cutoff_end, "%Y"))
+actual_files <- vapply(years, function(year) {
+  download(resource_url(year), file.path(raw_dir, paste0("neso_demand_", year, ".csv")))
 }, character(1))
 
 forecast_url <- paste0(
   "https://api.neso.energy/dataset/8fbc8a09-06af-4c90-886f-d3025d38a349/",
   "resource/9847e7bb-986e-49be-8138-717b25933fbb/download/archive_1dayahead.csv"
 )
-forecast_file <- download(forecast_url, "data/raw/real/neso_day_ahead_forecast.csv")
+forecast_file <- download(forecast_url, file.path(raw_dir, "neso_day_ahead_forecast.csv"))
 
 # Open-Meteo Previous Runs returns the value actually predicted 24 hours before
 # valid time. GFS is explicit because its temperature archive spans 2022-2025.
@@ -62,7 +74,7 @@ for (i in seq_len(nrow(locations))) {
     "&start_date=", cutoff_start, "&end_date=", cutoff_end,
     "&hourly=temperature_2m_previous_day1&models=gfs_global&timezone=Europe%2FLondon&format=csv"
   )
-  weather_files[i] <- download(url, file.path("data/raw/real", paste0("open_meteo_day1_", tolower(locations$location[i]), ".csv")))
+  weather_files[i] <- download(url, file.path(raw_dir, paste0("open_meteo_day1_", tolower(locations$location[i]), ".csv")))
 }
 
 # FRED public market/macro proxies. The fixed end date makes the snapshot reproducible.
@@ -70,7 +82,7 @@ fred <- c(EQ = "SP500", RATES = "DGS10", FX = "DTWEXBGS", CMDTY = "DCOILWTICO")
 fred_files <- vapply(names(fred), function(asset) {
   url <- paste0("https://fred.stlouisfed.org/graph/fredgraph.csv?id=", fred[[asset]],
                 "&cosd=", cutoff_start, "&coed=", cutoff_end)
-  download(url, file.path("data/raw/real", paste0("fred_", fred[[asset]], ".csv")))
+  download(url, file.path(raw_dir, paste0("fred_", fred[[asset]], ".csv")))
 }, character(1))
 
 # Normalize half-hourly actual demand into daily mean and peak MW.
@@ -151,7 +163,7 @@ energy <- energy[order(energy$date), ]
 energy$actual_published_at <- format(as.POSIXct(energy$date, tz = "UTC") + 22 * 86400, tz = "UTC", usetz = TRUE)
 energy$weather_available_at <- format(as.POSIXct(energy$date, tz = "UTC") - 3600,
                                       tz = "UTC", usetz = TRUE)
-write.csv(energy, "data/interim/real_energy_daily.csv", row.names = FALSE)
+write.csv(energy, file.path("data/interim", paste0(interim_prefix, "energy_daily.csv")), row.names = FALSE)
 
 read_fred <- function(path, asset, series) {
   x <- read.csv(path, na.strings = c(".", "NA"), stringsAsFactors = FALSE)
@@ -166,13 +178,13 @@ market <- do.call(rbind, lapply(split(market, market$asset), function(x) {
   x <- x[order(x$date), ]
   x$return <- if (x$asset[1] == "RATES") c(NA, -7 * diff(x$level) / 100) else c(NA, diff(log(x$level)))
   x$carry_proxy <- if (x$asset[1] == "RATES") x$level / 100 else c(NA, rep(NA, nrow(x) - 1L))
-  x$valuation_proxy <- as.numeric(x$level / stats::filter(x$level, rep(1 / 252, 252), sides = 1) - 1)
+  x$valuation_proxy <- if (nrow(x) >= 252) as.numeric(x$level / stats::filter(x$level, rep(1 / 252, 252), sides = 1) - 1) else NA_real_
   x$published_at <- format(as.POSIXct(x$date, tz = "UTC") + 23 * 3600, tz = "UTC", usetz = TRUE)
   x$adv <- c(EQ = 1e9, RATES = 5e8, FX = 5e8, CMDTY = 2e8)[x$asset[1]]
   x
 }))
 rownames(market) <- NULL
-write.csv(market, "data/interim/real_multi_asset_daily.csv", row.names = FALSE)
+write.csv(market, file.path("data/interim", paste0(interim_prefix, "multi_asset_daily.csv")), row.names = FALSE)
 
 manifest <- data.frame(
   dataset = c("NESO historic demand", "NESO day-ahead forecast", "Open-Meteo previous-runs day-1 forecast", paste("FRED", unname(fred))),
@@ -183,5 +195,14 @@ manifest <- data.frame(
   snapshot_start = as.character(cutoff_start), snapshot_end = as.character(cutoff_end),
   stringsAsFactors = FALSE
 )
-write.csv(manifest, "data/raw/real_data_manifest.csv", row.names = FALSE)
+if (nzchar(tag)) {
+  files <- list.files(raw_dir, pattern = "[.](csv|json)$", full.names = TRUE)
+  files <- files[basename(files) != "real_data_manifest.csv" & basename(files) != "file_hashes_md5.csv"]
+  write.csv(data.frame(file = basename(files), md5 = unname(tools::md5sum(files)), bytes = file.size(files)),
+            file.path(raw_dir, "file_hashes_md5.csv"), row.names = FALSE)
+} else {
+  # v1 behaviour unchanged: the frozen manifest keeps its original retrieval timestamp.
+  if (!file.exists(manifest_path)) write.csv(manifest, manifest_path, row.names = FALSE)
+}
+if (nzchar(tag)) write.csv(manifest, manifest_path, row.names = FALSE)
 cat(sprintf("Real snapshot ready: %d energy days and %d market observations.\n", nrow(energy), nrow(market)))

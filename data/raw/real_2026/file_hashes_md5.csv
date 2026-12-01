@@ -1,0 +1,11 @@
+"file","md5","bytes"
+"fred_DCOILWTICO.csv","96e184ed61edca7e988f6942b514e4a0",3998
+"fred_DGS10.csv","4c23d2dc5380655d335cfa7dc5f2b0c5",3763
+"fred_DTWEXBGS.csv","41b56d9d45bcbf65eba92212b31f295b",4674
+"fred_SP500.csv","b695fc2a279b7d8fda1f9c1eebdb2beb",4470
+"neso_day_ahead_forecast.csv","6bb664e255c2fe075d0f892f16a4ec4e",3929383
+"neso_demand_2026.csv","a09379708fbfa2cbd374f760666dc90e",1601006
+"neso_historic_demand_package.json","b34ae88cc401f0fea11965c2ba75f489",42802
+"open_meteo_day1_edinburgh.csv","2efc39f1156c83cb2c94e678e592e213",172689
+"open_meteo_day1_london.csv","777be5d8edd9edc2c5323d5310343e8f",173837
+"open_meteo_day1_manchester.csv","32bc64dd080c4929d91acb02e9893f91",173204

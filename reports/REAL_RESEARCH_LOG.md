@@ -38,3 +38,22 @@ fitted only on earlier folds; no 2026 or final-holdout data is read.
   in 37 of 60 cost scenarios (dearer in 8); using QRA quantiles, in 43 (dearer in 8). The NESO
   point rule is cheaper in only 12.
 - These choices are frozen in `config/protocol_v2.yml` before any 2026 outcome is examined.
+
+## 2026-12-01: phases 4-5, conditional tests and overfitting checks
+
+Run with `scripts/research_tests.R` on existing out-of-sample predictions and the v1
+multi-asset snapshot. Nothing was refitted and no 2026 data was read.
+
+- **Model confidence set** (90%, T_max, circular block bootstrap with block 10): only linear
+  remains on the 1,005 pooled out-of-sample days. On the 285-day holdout, linear and NESO
+  both remain.
+- **Giacomini-White** (linear vs NESO, squared error): significant unconditionally on pooled
+  data (p = 0.002), but the instruments add nothing stable. The peak-day coefficient favours
+  linear in walk-forward data and NESO in the holdout. The earlier "NESO wins on extreme peaks"
+  observation is therefore reported as a small-sample result, not a regime effect.
+- **Deflated Sharpe ratio:** the composite holdout Sharpe (0.40) deflates to 0.44; the best
+  holdout signal (value, 1.02) to 0.66. Neither is distinguishable from selection luck.
+- **Probability of backtest overfitting** (CSCV over 5 signals x 3 scalings): 0.56 on
+  development data. The in-sample winner loses money out of sample in 75% of splits.
+- These results strengthen the existing negative multi-asset finding and change nothing
+  in the frozen 2026 plan.

@@ -39,6 +39,30 @@ Full write-up: [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf
 - Under a disclosed reserve-procurement scenario, the selected forecast lowers modeled
   holdout cost by GBP 217k versus never procuring reserve and GBP 25k versus raw NESO.
 
+**Robustness addendum (existing predictions only, no refitting; `scripts/energy_robustness.R`)**
+
+| Out-of-sample set | Days | Linear RMSE | NESO RMSE | DM p |
+|---|---:|---:|---:|---:|
+| Walk-forward validation (selection-biased) | 720 | 710 | 743 | 0.002 |
+| Final holdout | 285 | 687 | 712 | 0.27 |
+| **All out-of-sample days** | **1,005** | **704** | **734** | **0.002** |
+
+- **Where the gain comes from:** −7% RMSE in winter (Nov–Mar) and −7% at weekends, when
+  NESO's error is largest. On the 11 highest-demand holdout days NESO is better (+6%), because
+  the linear correction under-forecasts extreme peaks.
+- **Economic robustness:** across 60 cost scenarios (peak threshold × shortage penalty ×
+  reserve price), the linear model is at least as cheap as NESO in **49**. It loses only when
+  reserves target the most extreme peaks (P95), which matches the point above.
+- **Calibrated uncertainty:** the 90% split-conformal interval covers 91.6% of holdout days and
+  is 6% narrower than the equivalent NESO interval.
+- **What didn't work:** a risk-aware reserve rule tuned on walk-forward data changed no holdout
+  decision. Tail reserves need a quantile model, which is the natural next step.
+
+<p>
+  <img src="reports/figures/real_research/07-energy-regimes.png" width="49%" alt="Error by regime">
+  <img src="reports/figures/real_research/08-reserve-sensitivity.png" width="49%" alt="Reserve-cost sensitivity">
+</p>
+
 **Multi-asset signals (cost-aware, one-bar delay, 10% vol target)**
 
 | Signal | Development Sharpe | Holdout Sharpe | Holdout max drawdown |

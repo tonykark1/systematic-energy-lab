@@ -16,6 +16,7 @@
 | C++20 market/limit/TWAP/VWAP | Native simulator and four-style tests |
 | Spread, fees, participation, latency, impact | `ExecutionParams`, fill log, shortfall table |
 | Holdout significance | Diebold-Mariano (HAC, HLN-corrected) in `energy_holdout_dm_test.csv` |
+| Robustness addendum | Pooled DM, regime errors, 60-scenario cost sensitivity, conformal coverage, walk-forward-only rule selection frozen in `ENERGY_ADDENDUM_PROTOCOL.txt` |
 | R and Python interfaces | Registered `.Call`; `python/systematic_energy_execution.py` |
 
 Verification gates: 16 R source tests, native R/reference differential tests, Python/C++ four-order test, real panel completeness/PIT checks, and visual PDF inspection.

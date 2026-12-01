@@ -46,6 +46,7 @@ jobs:
           Rscript scripts/download_real_data.R
           Rscript scripts/reproduce_real.R
           Rscript scripts/holdout_significance.R
+          Rscript scripts/energy_robustness.R
           Rscript scripts/run_real_eda.R
           Rscript tests/real_acceptance.R
           pip install -r requirements-report.txt

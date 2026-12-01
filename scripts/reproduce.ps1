@@ -46,6 +46,7 @@ try {
   }
   Invoke-Step "Rscript.exe" @("scripts/reproduce_real.R")
   Invoke-Step "Rscript.exe" @("scripts/holdout_significance.R")
+  Invoke-Step "Rscript.exe" @("scripts/energy_robustness.R")
   Invoke-Step "Rscript.exe" @("scripts/run_real_eda.R")
   Invoke-Step "Rscript.exe" @("tests/run_all.R")
   Invoke-Step "Rscript.exe" @("tests/real_acceptance.R")

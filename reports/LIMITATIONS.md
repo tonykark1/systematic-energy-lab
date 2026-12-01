@@ -12,6 +12,12 @@
 - Statistical power is limited: the energy holdout is 285 days and the 25 MW RMSE gain
   over NESO is not significant (Diebold-Mariano p = 0.27, `outputs/real/energy_holdout_dm_test.csv`).
   The multi-asset holdout is similarly short; no registered signal survives correction.
+- Pooling walk-forward and holdout days (n = 1,005) makes the gain over NESO significant
+  (p = 0.002), but linear was selected on the walk-forward folds, so that pooled test is
+  optimistic. The robustness addendum was added after the frozen evaluation and reuses
+  existing predictions only.
+- The linear correction under-forecasts the most extreme peaks: on the 11 highest-demand
+  holdout days NESO is more accurate, and NESO is cheaper for P95 reserve rules.
 - The snapshot covers a single 2022-2025 regime (post-2021 energy-price shock, rate hikes);
   results may not transfer to other regimes.
 - The energy track forecasts physical peak demand and a reserve decision; it does not

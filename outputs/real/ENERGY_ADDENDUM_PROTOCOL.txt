@@ -1,0 +1,5 @@
+Energy robustness addendum protocol
+frozen_at=2026-12-01
+selection_data=walk_forward_validation_only
+reserve_quantile=0.50
+rule=procure reserve when point forecast + walk-forward residual quantile exceeds development P90

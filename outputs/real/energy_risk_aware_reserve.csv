@@ -1,0 +1,4 @@
+"rule","walk_forward_cost_gbp","holdout_cost_gbp","holdout_missed_peaks","holdout_reserve_days"
+"point_forecast_linear",1807000,333000,1,11
+"point_forecast_neso",1834000,358000,1,12
+"risk_aware_linear_q50",1807000,333000,1,11

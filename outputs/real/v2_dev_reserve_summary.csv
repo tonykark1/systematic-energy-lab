@@ -1,0 +1,4 @@
+"method","scenarios_cheaper_than_point_linear","scenarios_dearer_than_point_linear","total_cost_vs_point_linear_gbp"
+"point_neso",12,33,-1870000
+"newsvendor_qra",43,8,-33031500
+"newsvendor_conformal_linear",37,8,-33876000

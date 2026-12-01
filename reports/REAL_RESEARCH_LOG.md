@@ -22,3 +22,19 @@ No rejected idea was deleted or relabeled after holdout inspection. New hypothes
   MD5 hashes committed). Only completeness was checked. The test window is 2026-01-01 to
   2026-10-31 (303 scorable days). NESO has no day-ahead forecast for 2026-09-01.
 - Gate A passed. No 2026 outcomes have been inspected.
+
+## 2026-12-01: phases 1-3 on development data (Gate B)
+
+Run with `scripts/energy_probabilistic_dev.R` on walk-forward folds 2-8 (630 days). Each fold is
+fitted only on earlier folds; no 2026 or final-holdout data is read.
+
+- **Rejected:** quantile regression averaging on the four sister forecasts. Its mean pinball
+  loss (210.9 MW) is worse than simple split-conformal intervals around the linear forecast
+  (200.8 MW). The sisters are highly collinear and the early folds are short.
+- **Passed:** adaptive conformal intervals (gamma 0.01, chosen on development data). Coverage
+  is 89.5% vs 91.8% for split conformal at 90% nominal, with intervals 7% narrower.
+- **Passed:** the newsvendor reserve rule (procure if P(peak > threshold) > reserve cost /
+  shortage penalty). Using conformal-linear quantiles it is cheaper than the point-forecast rule
+  in 37 of 60 cost scenarios (dearer in 8); using QRA quantiles, in 43 (dearer in 8). The NESO
+  point rule is cheaper in only 12.
+- These choices are frozen in `config/protocol_v2.yml` before any 2026 outcome is examined.

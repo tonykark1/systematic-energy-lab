@@ -30,11 +30,23 @@
 \alias{volatility_scaled_weights}
 \alias{walk_forward_predict}
 \alias{walk_forward_splits}
+\alias{adaptive_conformal}
+\alias{conformal_quantiles}
+\alias{fit_quantile_linear}
+\alias{interval_score}
+\alias{newsvendor_action}
+\alias{pinball_loss}
+\alias{prob_exceed}
+\alias{qra_predict}
+\alias{reserve_decision_cost}
+\alias{predict.sel_quantile_linear}
 \title{Systematic Multi-Asset and Energy Research Lab}
 \description{
 Public functions for point-in-time feature construction, fold-local preprocessing,
 walk-forward baseline and boosted-stump comparison, cost-aware portfolio analysis,
-risk reporting, data-integrity checks, and native C++20 execution simulation.
+risk reporting, data-integrity checks, native C++20 execution simulation, and
+probabilistic forecasting utilities (quantile regression averaging, split and adaptive
+conformal intervals, pinball and interval scores, and a newsvendor reserve rule).
 }
 \details{
 The package is intentionally dependency-light. See the repository README and frozen

@@ -57,3 +57,18 @@ gate_A_findings:
   checks: 0 settlement-period anomalies, 0 non-finite values, 0 forecasts issued on/after target day,
     column schema identical to v1
   hashes: data/raw/real_2026/file_hashes_md5.csv (raw files not redistributed)
+
+# ---- Gate B record (2026-12-01; development walk-forward folds 2-8 only, 630 days) ----
+gate_B_result:
+  qra_probabilistic_forecast: failed   # mean pinball 210.9 vs 200.8 MW for split-conformal linear; not scored on 2026
+  adaptive_conformal_linear: passed    # coverage 0.895 vs 0.918, Winkler 3049 vs 3072
+  newsvendor_qra: passed               # cheaper than point-linear rule in 43/60 scenarios, dearer in 8
+  newsvendor_conformal_linear: passed  # cheaper in 37/60, dearer in 8
+frozen_for_2026:
+  aci_gamma: 0.01                      # best Winkler score on development folds
+  quantile_models_fitted_on: all 2022-2025 walk-forward folds (QRA, conformal residuals)
+  scored_on_2026_once:
+    intervals: [split_conformal_linear (baseline), adaptive_conformal_linear_gamma_0.01]
+    decisions: [point_linear (baseline), point_neso, newsvendor_qra, newsvendor_conformal_linear]
+    point: [linear, neso_official]
+evidence: outputs/real/v2_gate_b.csv and outputs/real/v2_dev_*.csv (scripts/energy_probabilistic_dev.R)

@@ -1,0 +1,5 @@
+"method","criterion","passed"
+"qra","mean pinball < conformal_linear",FALSE
+"aci_linear (best gamma)","coverage nearer 0.90 and Winkler <= split conformal",TRUE
+"newsvendor_qra","cheaper than point_linear in more scenarios than dearer",TRUE
+"newsvendor_conformal_linear","cheaper than point_linear in more scenarios than dearer",TRUE

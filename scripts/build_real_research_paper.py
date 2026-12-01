@@ -30,7 +30,7 @@ dm = {r["benchmark"]:r for r in rows("energy_holdout_dm_test.csv")}
 dm_neso_p = float(dm["neso_official"]["p_two_sided"])
 
 def fmt_p(p):
-    return "< 0.001" if p < 0.001 else f"{p:.2f}"
+    return "< 0.001" if p < 0.001 else (f"{p:.3f}" if p < 0.01 else f"{p:.2f}")
 
 def chart(name, width=175*mm, height=98*mm):
     return Image(str(ROOT / "reports" / "figures" / "real_research" / name), width=width, height=height)

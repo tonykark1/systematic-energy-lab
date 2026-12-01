@@ -4,6 +4,9 @@
 /.Ruserdata
 /data/interim/*
 /data/raw/real/*
+/data/raw/real_2026/*
+!/data/raw/real_2026/real_data_manifest.csv
+!/data/raw/real_2026/file_hashes_md5.csv
 /data/features/*
 /outputs/*
 !/outputs/.gitkeep

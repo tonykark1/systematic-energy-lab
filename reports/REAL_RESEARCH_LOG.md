@@ -11,3 +11,14 @@
 | EX-01 | Limit execution always improves outcomes | Same real bars and cost assumptions | Better price but 25% unfilled | Rejected as universal claim |
 
 No rejected idea was deleted or relabeled after holdout inspection. New hypotheses require a new frozen protocol and future data.
+
+## 2026-12-01: protocol v2 and fresh 2026 snapshot (Gate A)
+
+- Froze `config/protocol_v2.yml` (probabilistic and decision-aware forecasting, stop gates A/B/C)
+  before downloading any 2026 data.
+- `scripts/download_real_data.R` now takes `--start/--end/--tag`. The default run was verified
+  byte-identical to the frozen v1 panels in a scratch copy.
+- Downloaded 2026 NESO, Open-Meteo and FRED data to `data/raw/real_2026/` (not redistributed;
+  MD5 hashes committed). Only completeness was checked. The test window is 2026-01-01 to
+  2026-10-31 (303 scorable days). NESO has no day-ahead forecast for 2026-09-01.
+- Gate A passed. No 2026 outcomes have been inspected.

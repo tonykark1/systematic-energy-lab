@@ -1,0 +1,59 @@
+# Protocol v2: probabilistic and decision-aware energy forecasting, fresh 2026 test.
+# Frozen before any 2026 data was downloaded. Changes after the 2026 download must be
+# logged in reports/REAL_RESEARCH_LOG.md with a reason; changes after the 2026 score are
+# not allowed.
+frozen_at: "2026-12-01"
+target: next_day_peak_national_demand_mw
+development_data: 2022-01-01 to 2025-12-31 (frozen v1 snapshot, hashes unchanged)
+fresh_test:
+  window: 2026-01-01 to the last complete month with published NESO actuals
+  storage: data/raw/real_2026/ and data/interim/real_2026_energy_daily.csv
+  rule: completeness checks only until Gate B is passed; scored once behind
+        outputs/real/FRESH_2026_EVALUATED.txt via evaluate_holdout_once()
+  feature_history: 2026 features may use lagged 2025 values from the frozen panel
+models_frozen_on_development:
+  point: [linear, neso_official]            # v1 models refit on all of 2022-2025
+  probabilistic:
+    qra:
+      sisters: [linear, neso_official, boosted_stumps, technical]
+      quantiles: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50,
+                  0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
+      fit: nested on earlier walk-forward folds; pinball loss via optim; sorted quantiles
+    baseline_intervals: [split_conformal_linear, split_conformal_neso]
+    adaptive_conformal: {nominal: 0.90, gamma_grid: [0.005, 0.01, 0.05], gamma_selected_on: walk_forward}
+  decision:
+    reserve_rule: newsvendor  # procure if P(peak > threshold) > reserve_cost / shortage_penalty
+    threshold: development P90 of target_peak_mw (unchanged from v1)
+    cost_grid: v1 sensitivity grid (4 thresholds x 5 penalties x 3 reserve prices = 60)
+metrics:
+  point: [rmse, mae, diebold_mariano]
+  probabilistic: [pinball_mean, crps_approx, winkler_90, coverage_90]
+  decision: [cost_gbp, missed_peaks, reserve_days, scenarios_won_of_60]
+stop_gates:
+  gate_A_data: >
+    Stop and report if 2026 NESO actuals, NESO day-ahead forecasts or the same Open-Meteo
+    GFS previous_day1 temperature series are unavailable. No substitute source without
+    explicit approval.
+  gate_B_development: >
+    Using walk-forward data only, a probabilistic method proceeds to the 2026 test only if
+    it beats the split-conformal linear baseline on mean pinball loss, or beats point-forecast
+    reserve costs in more of the 60 scenarios. Methods that fail are reported as negative
+    results and are not scored on 2026.
+  gate_C_final: >
+    After the single 2026 score, write up and stop. No re-tuning, re-selection or additional
+    2026 evaluations regardless of the result.
+  time_box: 5 working days; drop Giacomini-White/MCS and multi-asset DSR/PBO before
+            stretching the energy work.
+
+# ---- Gate A record (2026-12-01, completeness checks only; no outcome values inspected) ----
+gate_A_result: passed
+gate_A_findings:
+  sources_available: [NESO historic_demand_data_2026, NESO archive_1dayahead, Open-Meteo GFS temperature_2m_previous_day1, FRED x4]
+  panel: data/interim/real_2026_energy_daily.csv, 312 joined days 2026-01-01..2026-11-09
+  test_window_final: 2026-01-01 to 2026-10-31 (last complete month); 303 scorable days
+  upstream_gap: NESO published no day-ahead forecast for target 2026-09-01; that day is not scored
+  feature_rule_for_gap: combine frozen v1 panel + 2026 panel, re-index to the full calendar so
+    row lags equal calendar lags; the gap day keeps actuals for lag features but has no forecast
+  checks: 0 settlement-period anomalies, 0 non-finite values, 0 forecasts issued on/after target day,
+    column schema identical to v1
+  hashes: data/raw/real_2026/file_hashes_md5.csv (raw files not redistributed)

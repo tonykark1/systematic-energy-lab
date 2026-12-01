@@ -14,7 +14,7 @@ if (installed) {
 } else {
   preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
                        "models.R", "walk_forward.R", "portfolio.R", "risk.R",
-                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R")
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R")
   for (f in file.path("R", preferred_order)) source(f)
 }
 
@@ -191,6 +191,45 @@ test_that("reference execution supports market, limit, TWAP, and VWAP-style orde
     expect_true(all(result$fills$participation <= 0.10 + 1e-12))
     expect_true(is.finite(result$summary$shortfall_bps))
   }
+})
+
+
+test_that("pinball loss is minimised at the true quantile", {
+  set.seed(11); y <- rnorm(20000)
+  q90 <- stats::qnorm(.9)
+  expect_true(pinball_loss(y, q90, .9) < pinball_loss(y, q90 + .2, .9))
+  expect_true(pinball_loss(y, q90, .9) < pinball_loss(y, q90 - .2, .9))
+})
+
+test_that("quantile regression recovers known coefficients", {
+  set.seed(12); x <- matrix(rnorm(4000), ncol = 2); y <- 1 + 2 * x[, 1] - x[, 2] + rnorm(2000)
+  fit <- fit_quantile_linear(x, y, .5)
+  pred <- predict(fit, rbind(c(0, 0), c(1, 0), c(0, 1)))
+  expect_true(abs(pred[1] - 1) < .1 && abs(pred[2] - pred[1] - 2) < .1 && abs(pred[3] - pred[1] + 1) < .1)
+  q <- qra_predict(x, y, x[1:5, ], c(.1, .5, .9))
+  expect_true(all(apply(q, 1, function(r) all(diff(r) >= 0))))
+})
+
+test_that("adaptive conformal restores coverage under a variance shift", {
+  set.seed(13); hist <- rnorm(500); y <- c(rnorm(300), rnorm(700, sd = 3)); p <- rep(0, 1000)
+  split_cov <- mean(abs(y) <= stats::quantile(abs(hist), .9))
+  aci <- adaptive_conformal(p, y, hist, alpha = .1, gamma = .05)
+  aci_cov <- mean(y >= aci$lower & y <= aci$upper)
+  expect_true(abs(aci_cov - .9) < abs(split_cov - .9))
+  expect_true(abs(aci_cov - .9) < .05)
+})
+
+test_that("newsvendor rule matches brute-force cost minimisation", {
+  set.seed(14); actual <- rnorm(5000, 100, 10); thr <- 115
+  p <- prob_exceed(t(vapply(rep(100, 5000), function(m) stats::qnorm(c(.05, .25, .5, .75, .95), m, 10), numeric(5))),
+                   c(.05, .25, .5, .75, .95), thr)
+  expect_true(all(p > 0 & p < 1))
+  # with a cost ratio below P(exceed) always procuring is cheaper than never procuring
+  ratio <- 0.5 * stats::pnorm(thr, 100, 10, lower.tail = FALSE)
+  act <- newsvendor_action(p, ratio * 50000, 50000)
+  expect_true(all(act == 1))
+  expect_true(reserve_decision_cost(act, actual, thr, reserve_mw = 1, gbp_per_mw_day = ratio * 50000, switch_cost = 0) <
+              reserve_decision_cost(0 * act, actual, thr, reserve_mw = 1, gbp_per_mw_day = ratio * 50000, switch_cost = 0))
 })
 
 if (installed) {

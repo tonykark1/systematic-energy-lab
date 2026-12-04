@@ -201,6 +201,36 @@ test_that("pinball loss is minimised at the true quantile", {
   expect_true(pinball_loss(y, q90, .9) < pinball_loss(y, q90 - .2, .9))
 })
 
+test_that("feedback ACI: correction with exact provisional data equals the oracle", {
+  set.seed(31); n <- 300; p <- rnorm(n); y <- p + rnorm(n); h <- rnorm(200)
+  o <- adaptive_conformal_feedback(p, y, y, h, "oracle", delay = 23)
+  for (r in c("corrected", "debiased")) {
+    z <- adaptive_conformal_feedback(p, y, y, h, r, delay = 23)
+    expect_equal(z$lower, o$lower); expect_equal(z$alpha_t, o$alpha_t)
+  }
+})
+
+test_that("feedback ACI: delayed regime uses nothing before the delay", {
+  set.seed(32); n <- 100; p <- rnorm(n); y <- p + rnorm(n)
+  z <- adaptive_conformal_feedback(p, y, y + 5, rnorm(100), "delayed", delay = 23)
+  expect_true(all(z$alpha_t[1:23] == 0.10))
+  expect_true(any(z$alpha_t[24:n] != 0.10))
+})
+
+test_that("feedback ACI: corrected regime keeps the coverage bound under adversarial revisions", {
+  set.seed(33); n <- 3000; d <- 23; g <- 0.05; p <- rep(0, n)
+  y <- rnorm(n) + rep(c(0, 2, -1), each = n / 3)          # level shifts
+  prov <- y + ifelse(seq_len(n) %% 2 == 0, 4, -4)          # provisional labels wildly wrong
+  for (r in c("corrected", "debiased")) {
+    z <- adaptive_conformal_feedback(p, y, prov, rnorm(500), r, delay = d, gamma = g)
+    gap <- abs(mean(1 - z$covered) - 0.10)
+    expect_true(gap <= 1 / (g * n) + (2 * d + 3) / n, sprintf("%s gap %.4f", r, gap))
+    expect_true(all(z$alpha_t >= -g * (1 + 0.9 * (d + 1)) - 1e-12 & z$alpha_t <= 1 + g * (1 + 0.1 * (d + 1)) + 1e-12))
+  }
+  naive <- adaptive_conformal_feedback(p, y, y + 3, rnorm(500), "provisional", delay = d, gamma = g)
+  expect_true(abs(mean(1 - naive$covered) - 0.10) > 0.05)  # biased proxy breaks settled coverage
+})
+
 test_that("quantile regression recovers known coefficients", {
   set.seed(12); x <- matrix(rnorm(4000), ncol = 2); y <- 1 + 2 * x[, 1] - x[, 2] + rnorm(2000)
   fit <- fit_quantile_linear(x, y, .5)

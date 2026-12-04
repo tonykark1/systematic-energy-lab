@@ -86,5 +86,32 @@ needs no model of the noise, because the settled value eventually arrives.
 
 ## 4. Simulation (phase 2)
 
-See `scripts/v3_simulation.R` and `outputs/real/v3_simulation_summary.csv`. Results are added
-below once they have run.
+Script `scripts/v3_simulation.R`; results `outputs/real/v3_simulation_summary.csv`.
+The grid has 288 cells: AR(1) errors (phi 0, 0.5, 0.9) with random level shifts (rate 1/400);
+revision bias 0, 0.5 or 1 error SD; revision noise 0 to 1 SD; delay d of 1, 7, 23 or 60;
+gamma 0.01 or 0.05. Each cell has T = 2,000 and 500 replications, with the same random numbers
+across regimes. A fixed standard-normal score is used, so the regimes differ only in feedback.
+The primary metric is the mean absolute gap between rolling 90-step coverage and 90%.
+
+| d | gamma | oracle (infeasible) | delayed | provisional, uncorrected | corrected | debiased |
+|---|---|---|---|---|---|---|
+| 23 | 0.01 | 0.025 | 0.055 | 0.037 (unbiased) / 0.112 (bias 1 SD) | 0.029 / 0.039 | 0.029 / 0.025 |
+| 60 | 0.01 | 0.025 | 0.088 | 0.037 / 0.111 | 0.032 / 0.057 | 0.033 / 0.026 |
+| 23 | 0.05 | 0.011 | 0.060 | 0.029 / 0.108 | 0.018 / 0.036 | 0.018 / 0.012 |
+
+Each cell shows two values: the average over unbiased-revision cells, then bias 1 SD with no
+revision noise.
+
+- **Corrected beats delayed in all 216 cells with d > 1.** With d = 1 the regimes coincide, as
+  they must. The gain grows with the delay and with gamma.
+- **Uncorrected provisional feedback is unreliable.** Long-run settled coverage ranges from
+  85.4% to 96.9% across cells. Noise alone pushes it to about 92% (noisy proxies miss more
+  often), and bias distorts it further. This matches the proposition.
+- **Debiasing removes most of the cost of a persistent bias.** With a 1 SD bias the debiased
+  update almost matches the infeasible oracle (0.025 vs 0.025 at d = 23, gamma 0.01). It adds
+  nothing when revisions are unbiased.
+- **The theorem held in every replication.** The largest observed long-run gap was 27% of the
+  bound.
+- Limitations: the score is fixed and Gaussian, revision noise is i.i.d. and shifts are only
+  in level. Phase 3 tests the real case: a growing empirical residual pool, autocorrelated
+  revisions, and a 23-day delay.

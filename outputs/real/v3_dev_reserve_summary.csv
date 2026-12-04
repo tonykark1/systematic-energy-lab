@@ -1,0 +1,5 @@
+"regime","cheaper_than_delayed","dearer_than_delayed","total_vs_delayed_gbp"
+"oracle",3,3,-87500
+"provisional",6,5,175000
+"corrected",0,3,87500
+"debiased",0,3,87500

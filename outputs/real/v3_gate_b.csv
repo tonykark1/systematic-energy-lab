@@ -1,0 +1,7 @@
+"item","value","result"
+"H1 corrected primary < delayed","0.0266 vs 0.0275",TRUE
+"H2 |cov(corrected) - cov(oracle)| <= 0.015","0.8952 vs 0.8952",TRUE
+"H3 provisional coverage biased in direction of mean revision","cov 0.8921 vs oracle 0.8952; mean(prov - settled) -29.4 MW",NA
+"H4 debiased better than corrected (mean revision |t| > 2)","0.0255 vs 0.0266",TRUE
+"Gate B corrected","primary 0.0266 vs delayed 0.0275; coverage 0.8952",TRUE
+"Gate B debiased","primary 0.0255 vs delayed 0.0275; coverage 0.8952",TRUE

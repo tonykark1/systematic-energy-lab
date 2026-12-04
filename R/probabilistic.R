@@ -95,3 +95,60 @@ reserve_decision_cost <- function(action, actual, threshold, reserve_mw = 500,
   sum(action * reserve_mw * gbp_per_mw_day + shortfall * penalty +
         c(action[1], abs(diff(action))) * switch_cost)
 }
+
+# Adaptive conformal inference with realistic outcome feedback (protocol v3).
+# The interval for target t is formed before outcome t. Provisional outcome s becomes usable at
+# step s + 1; settled outcome s at step s + delay. Regimes:
+#   oracle       settled outcome used at s + 1 (infeasible when delay > 1; reference)
+#   delayed      settled outcome used at s + delay; nothing earlier
+#   provisional  provisional outcome used at s + 1 as if final; never corrected
+#   corrected    provisional used at s + 1; at s + delay its contribution to alpha_t and to the
+#                residual pool is replaced exactly by the settled outcome
+#   debiased     as corrected, but the provisional outcome is first shifted by the mean revision
+#                (settled - provisional) over the last `debias_window` already-settled steps
+# Unlike adaptive_conformal(), alpha_t is not clamped: alpha_t <= 0 gives the whole real line and
+# alpha_t >= 1 an empty interval (coded lower = upper = NA, always a miss). This boundary
+# behaviour is what the coverage guarantee needs. Set update_pool = FALSE to keep the residual
+# pool fixed at `history`.
+adaptive_conformal_feedback <- function(point, settled, provisional = settled, history,
+                                        regime = c("oracle", "delayed", "provisional", "corrected", "debiased"),
+                                        delay = 1L, alpha = 0.10, gamma = 0.01, debias_window = 90L,
+                                        update_pool = TRUE) {
+  regime <- match.arg(regime); n <- length(point); delay <- as.integer(delay)
+  if (delay < 1L) stop("delay must be at least 1 step")
+  lo <- hi <- a_path <- rep(NA_real_, n); miss_used <- rep(NA_real_, n)
+  pool <- rep(NA_real_, n)                       # residual of step s currently in the pool
+  a <- alpha
+  miss <- function(s, y) if (is.na(lo[s]) && is.na(hi[s])) {
+    if (a_path[s] <= 0) 0 else 1 } else as.numeric(y < lo[s] || y > hi[s])
+  bias_at <- function(t) {
+    k <- seq_len(max(0L, t - delay)); k <- utils::tail(k, debias_window)
+    if (length(k)) mean(settled[k] - provisional[k]) else 0
+  }
+  for (t in seq_len(n)) {
+    s <- t - 1L
+    if (s >= 1L) {
+      if (regime == "oracle") {
+        e <- miss(s, settled[s]); a <- a + gamma * (alpha - e); pool[s] <- settled[s] - point[s]
+      } else if (regime != "delayed") {
+        y_p <- provisional[s] + if (regime == "debiased") bias_at(s) else 0
+        miss_used[s] <- miss(s, y_p); a <- a + gamma * (alpha - miss_used[s]); pool[s] <- y_p - point[s]
+      }
+    }
+    s <- t - delay
+    if (s >= 1L && regime %in% c("delayed", "corrected", "debiased")) {
+      e <- miss(s, settled[s])
+      a <- a + if (regime == "delayed") gamma * (alpha - e) else gamma * (miss_used[s] - e)
+      pool[s] <- settled[s] - point[s]
+    }
+    a_path[t] <- a
+    if (a <= 0) { lo[t] <- -Inf; hi[t] <- Inf }
+    else if (a < 1) {
+      res <- if (update_pool) c(history, pool[!is.na(pool)]) else history
+      q <- stats::quantile(res, c(a / 2, 1 - a / 2), names = FALSE, type = 7)
+      lo[t] <- point[t] + q[1]; hi[t] <- point[t] + q[2]
+    }
+  }
+  covered <- vapply(seq_len(n), function(t) 1 - miss(t, settled[t]), 0)
+  data.frame(lower = lo, upper = hi, alpha_t = a_path, covered = covered)
+}

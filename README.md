@@ -34,7 +34,7 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
 | Pre-registered question | 2026 result | Verdict |
 |---|---|---|
 | Does the linear correction still beat NESO? | RMSE 746 vs 754 MW, DM p = 0.67 | Edge shrank to ~1%; **not significant** |
-| Do adaptive intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal; Winkler 3,298 vs 3,453 | **Yes** |
+| Do adaptive intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal; Winkler 3,298 vs 3,453 | **Yes**, but see the correction below |
 | Does the newsvendor reserve rule beat the point-forecast rule? | Cheaper in **51 of 60** cost scenarios, dearer in **0** | **Yes** |
 
 - **Reserve decisions:** at the baseline costs (where the cost ratio is exactly 0.5), all four
@@ -46,6 +46,11 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
   sample. NESO is again slightly better on the 23 peak days (RMSE 810 vs 825 MW). Quantile
   regression averaging failed at the development gate, so it is used only inside the
   newsvendor rule, not as a probabilistic forecast.
+- **Correction (2026-12-04):** the adaptive intervals updated each day with settled NESO
+  demand, which the project's own data rule treats as unavailable for about 21 days. The 90.4%
+  is therefore an optimistic upper bound, not a figure that could have been achieved in real time. The newsvendor result does not depend
+  on it (it uses fixed split-conformal residuals). Protocol v3 (`config/protocol_v3.yml`)
+  pre-registers a study of this gap and of updating from provisional outturn instead.
 - **The takeaway:** in this project, deciding with the cost ratio was worth more than a better
   point forecast.
 

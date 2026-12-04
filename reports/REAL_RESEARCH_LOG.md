@@ -107,3 +107,19 @@ drops out, because its 23-day forecast-bias feature falls on the 2026-09-01 fore
   700 MW. Expectation recorded before Gate B: on GB data, provisional feedback should nearly
   recover the oracle. The correction step matters little here, and its value has to be shown in
   the simulation's high-revision regimes.
+
+## 2026-12-05: protocol v3 phases 1-2 (theory and simulation)
+
+- `adaptive_conformal_feedback()` added, with 3 unit tests (27 tests pass). The v2
+  `adaptive_conformal()` is unchanged, so v2 results reproduce.
+- Theorem (`reports/V3_PROVISIONAL_FEEDBACK.md`): the corrected update keeps a settled-coverage
+  bound of (1 + gamma(d + 3))/(gamma T) + d/T under any revision process. The uncorrected
+  provisional update has no such guarantee.
+- Simulation (288 cells x 500 replications): corrected beat delayed on the primary metric in
+  216/216 cells with d > 1. At d = 23 and gamma = 0.01: 0.029 vs 0.055, against 0.025 for the
+  infeasible oracle. Uncorrected provisional coverage ranged from 85.4% to 96.9%. Debiasing
+  recovers near-oracle tracking under a persistent bias. The bound held in every replication
+  (largest gap 27% of the bound).
+- Deviations from the protocol text, both in the simulation, which the protocol allows to be
+  iterated: a fixed Gaussian score instead of a residual pool, and post-shift 100-step coverage
+  in place of steps-to-recover. Both were fixed before the full run.

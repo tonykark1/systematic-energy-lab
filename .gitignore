@@ -24,3 +24,5 @@ __pycache__/
 *.pyc
 /output/
 *.exe
+/data/raw/real_v3/*
+!/data/raw/real_v3/file_hashes_md5.csv

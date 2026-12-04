@@ -118,3 +118,25 @@ deliverables:
   tests: unit tests for each regime, incl. R3 == R0 when provisional == settled and d == 0,
          R3 == R1 in long-run alpha when the correction is applied
   write_up: reports/V3_PROVISIONAL_FEEDBACK.md, then a short paper (arXiv-style) after Gate C
+
+# ---- Gate A record (2026-12-04; data properties only, no v3 method run) ----
+gate_A_result: passed
+gate_A_findings:
+  script: scripts/v3_gate_a.R
+  indo_period_coverage_2022_2025: 0.99994          # threshold 0.99
+  timing: >
+    The last 1-2 periods of every day publish after the 23:00 UTC decision, so the full day is
+    never available the same evening. The daily peak period was published before the decision
+    on 1461 of 1461 days.
+  clarification_frozen_now: >
+    provisional_peak = max of the periods published before the decision time (feasible by
+    construction). On development days it equals the full-day provisional peak every time.
+  revisions_settled_minus_provisional_daily_peak_mw: {mean: 33.4, sd: 54.2, t: 23.6, acf1: 0.84,
+    p05: -30, p95: 113, corr: 0.99998, by_year_means: [35.3, 33.7, 32.4, 32.3]}
+  implication_recorded_before_gate_B: >
+    Revisions are small (SD about 7% of the ~700 MW forecast-error RMSE) and persistently
+    positive. Expect R2, R3 and R4 to be close to the R0 oracle on GB data, and most of any
+    gain over R1 to come from removing the delay, not from the correction. The GB study is a
+    low-revision case; the simulation covers the high-revision regimes where the correction
+    should matter. H4's precondition (|t| > 2) holds.
+  evidence: outputs/real/v3_gate_a_summary.csv; hashes data/raw/real_v3/file_hashes_md5.csv

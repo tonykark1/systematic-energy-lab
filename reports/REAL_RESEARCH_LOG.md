@@ -95,3 +95,15 @@ drops out, because its 23-day forecast-bias feature falls on the 2026-09-01 fore
 - Literature check (3 searches, not exhaustive): delayed-feedback ACI (arXiv 2609.07251) and
   noisy or corrupted feedback (arXiv 2501.18363, 2605.20515) exist. No method found for
   provisional-then-revised feedback.
+
+## 2026-12-04: protocol v3 Gate A passed
+
+- Elexon INDO, 2022-2025: 99.994% of settlement periods present (threshold 99%).
+- Every day's provisional peak period was published before the 23:00 UTC decision. The last
+  1-2 periods never are, so the provisional peak is defined as the max over periods published
+  before the decision (recorded in the protocol before any method was run).
+- Revisions (settled ND peak minus provisional peak): mean +33 MW, SD 54 MW, lag-1
+  autocorrelation 0.84, stable across years. That is small next to forecast errors of about
+  700 MW. Expectation recorded before Gate B: on GB data, provisional feedback should nearly
+  recover the oracle. The correction step matters little here, and its value has to be shown in
+  the simulation's high-revision regimes.

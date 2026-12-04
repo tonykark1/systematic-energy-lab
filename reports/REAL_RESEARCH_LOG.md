@@ -123,3 +123,19 @@ drops out, because its 23-day forecast-bias feature falls on the 2026-09-01 fore
 - Deviations from the protocol text, both in the simulation, which the protocol allows to be
   iterated: a fixed Gaussian score instead of a residual pool, and post-shift 100-step coverage
   in place of steps-to-recover. Both were fixed before the full run.
+
+## 2026-12-05: protocol v3 phase 3 and Gate B (GB development, 630 days)
+
+- Both proposed regimes pass the pre-registered Gate B, but narrowly. Mean |rolling-90 coverage
+  - 90%| was 0.0266 for corrected and 0.0255 for debiased, against 0.0275 for delayed and
+  0.0260 for the infeasible oracle. Long-run coverage was 89.5% for all three.
+- The clearest effect is how closely each regime tracks the oracle: rolling-coverage gap 0.0016
+  for corrected vs 0.0068 for waiting 23 days. This matches the Gate A expectation: GB revisions
+  are small, so provisional feedback almost reproduces the oracle.
+- Honest caveats: the uncorrected provisional regime had the best primary score (0.0212) while
+  tracking the oracle worst, so the primary metric is noisy on 630 days. At gamma 0.005 the
+  ranking against delayed flips. The reserve decision shows no gain (dearer than delayed in
+  3/60 scenarios, cheaper in 0). At gamma 0.05, waiting 23 days made alpha_t overshoot on
+  95 days, against 9 for corrected.
+- Next, under the protocol: one-shot fresh test on 2026-11-01..2027-03-31, scored after NESO
+  publishes settled March 2027 demand (expected late April 2027).

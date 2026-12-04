@@ -113,8 +113,9 @@ reserve_decision_cost <- function(action, actual, threshold, reserve_mw = 500,
 adaptive_conformal_feedback <- function(point, settled, provisional = settled, history,
                                         regime = c("oracle", "delayed", "provisional", "corrected", "debiased"),
                                         delay = 1L, alpha = 0.10, gamma = 0.01, debias_window = 90L,
-                                        update_pool = TRUE) {
+                                        update_pool = TRUE, taus = NULL) {
   regime <- match.arg(regime); n <- length(point); delay <- as.integer(delay)
+  Qm <- if (length(taus)) matrix(NA_real_, n, length(taus)) else NULL
   if (delay < 1L) stop("delay must be at least 1 step")
   lo <- hi <- a_path <- rep(NA_real_, n); miss_used <- rep(NA_real_, n)
   pool <- rep(NA_real_, n)                       # residual of step s currently in the pool
@@ -142,13 +143,16 @@ adaptive_conformal_feedback <- function(point, settled, provisional = settled, h
       pool[s] <- settled[s] - point[s]
     }
     a_path[t] <- a
+    res <- if (update_pool) c(history, pool[!is.na(pool)]) else history
+    if (length(taus)) Qm[t, ] <- point[t] + stats::quantile(res, taus, names = FALSE, type = 7)
     if (a <= 0) { lo[t] <- -Inf; hi[t] <- Inf }
     else if (a < 1) {
-      res <- if (update_pool) c(history, pool[!is.na(pool)]) else history
       q <- stats::quantile(res, c(a / 2, 1 - a / 2), names = FALSE, type = 7)
       lo[t] <- point[t] + q[1]; hi[t] <- point[t] + q[2]
     }
   }
   covered <- vapply(seq_len(n), function(t) 1 - miss(t, settled[t]), 0)
-  data.frame(lower = lo, upper = hi, alpha_t = a_path, covered = covered)
+  out <- data.frame(lower = lo, upper = hi, alpha_t = a_path, covered = covered)
+  if (length(taus)) attr(out, "quantiles") <- Qm   # point + pool quantiles at `taus` (decision use)
+  out
 }

@@ -140,3 +140,25 @@ gate_A_findings:
     low-revision case; the simulation covers the high-revision regimes where the correction
     should matter. H4's precondition (|t| > 2) holds.
   evidence: outputs/real/v3_gate_a_summary.csv; hashes data/raw/real_v3/file_hashes_md5.csv
+
+# ---- Gate B record (2026-12-05; development folds 2-8, 630 days, 2023-05-07..2025-01-25) ----
+gate_B_result:
+  script: scripts/v3_development.R
+  primary_gamma_0.01_mean_abs_rolling90_gap: {oracle: 0.0260, delayed: 0.0275, provisional: 0.0212,
+                                               corrected: 0.0266, debiased: 0.0255}
+  coverage_90: {oracle: 0.8952, delayed: 0.8937, provisional: 0.8921, corrected: 0.8952, debiased: 0.8952}
+  gap_to_oracle_rolling90: {delayed: 0.0068, provisional: 0.0095, corrected: 0.0016, debiased: 0.0037}
+  hypotheses: {H1: true (margin 0.0009), H2: true (identical coverage), H3: direction consistent
+               (provisional 29 MW below settled; coverage 0.892 < 0.895), H4: true (margin 0.0011)}
+  corrected: passed
+  debiased: passed
+  caveats_recorded_at_gate: >
+    Margins on the primary metric are small next to the noise in 541 overlapping 90-day windows.
+    The uncorrected provisional regime scored best on the primary metric while tracking the
+    oracle worst, so the primary metric alone does not identify the better method. At gamma
+    0.005 corrected was behind delayed on the primary metric (0.0269 vs 0.0253), but still
+    closer to the oracle (0.0016 vs 0.0064). Reserve decisions: corrected and debiased were
+    dearer than delayed in 3 of 60 scenarios and cheaper in none (GBP +87.5k in total); the
+    oracle was 3/3. At gamma 0.05 the delayed regime left (0, 1) on 95 days, against 9 for
+    corrected. The v2 clamped adaptive_conformal() gives the oracle coverage (0.8952) on these days.
+  proceeds_to_fresh_test: [corrected, debiased]   # all five regimes are scored and reported at Gate C

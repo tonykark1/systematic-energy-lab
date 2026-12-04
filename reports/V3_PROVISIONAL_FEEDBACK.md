@@ -1,7 +1,7 @@
 # Protocol v3: online conformal calibration with provisional-then-revised feedback
 
-Status: phase 1 (theory) and phase 2 (simulation). Phase 3 (GB development) and the fresh
-test follow `config/protocol_v3.yml`.
+Status: phases 1-3 complete and Gate B passed. The one-shot fresh test (Nov 2026 - Mar 2027) is
+scored after settled March 2027 data is published.
 
 ## 1. Setting
 
@@ -115,3 +115,28 @@ revision noise.
 - Limitations: the score is fixed and Gaussian, revision noise is i.i.d. and shifts are only
   in level. Phase 3 tests the real case: a growing empirical residual pool, autocorrelated
   revisions, and a 23-day delay.
+
+## 5. GB development study (phase 3, Gate B)
+
+Script `scripts/v3_development.R`; outputs `outputs/real/v3_dev_*.csv` and `v3_gate_b.csv`.
+The study uses 630 walk-forward days (2023-05-07 to 2025-01-25), the linear point forecast,
+gamma 0.01, a growing residual pool and a 23-day settled delay.
+
+| Regime | Mean abs rolling-90 gap | Coverage | Gap to oracle | Winkler (MW) |
+|---|---|---|---|---|
+| Oracle (infeasible) | 0.0260 | 0.895 | 0 | 3,049 |
+| Delayed (wait 23 days) | 0.0275 | 0.894 | 0.0068 | 3,107 |
+| Provisional, uncorrected | 0.0212 | 0.892 | 0.0095 | 3,056 |
+| **Corrected** | 0.0266 | 0.895 | **0.0016** | 3,052 |
+| **Debiased** | 0.0255 | 0.895 | 0.0037 | 3,061 |
+
+- Both proposed regimes pass Gate B. The margins are small and not tested for significance.
+- On GB data, provisional feedback almost reproduces the oracle. This follows from the small
+  revisions (SD 54 MW against about 700 MW forecast error), as expected at Gate A. The method
+  matters more where revisions are large (Section 4).
+- The primary metric is noisy here: the uncorrected regime scored best on it while tracking
+  the oracle worst, and at gamma 0.005 corrected falls behind delayed.
+- Reserve decisions show no gain: corrected is dearer than delayed in 3 of 60 scenarios and
+  cheaper in none.
+- At gamma 0.05, waiting 23 days made alpha_t overshoot outside (0, 1) on 95 days, against 9
+  with the correction. This is a stability benefit worth stating in a paper.

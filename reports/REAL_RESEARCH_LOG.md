@@ -76,3 +76,22 @@ drops out, because its 23-day forecast-bias feature falls on the 2026-09-01 fore
   right. Excluding them, the rule is cheaper in 27 of 36 and dearer in none. At the baseline
   costs all rules make identical decisions.
 - Gate C: written up and stopped. No further 2026 evaluation will be run.
+
+## 2026-12-04: self-audit finding and protocol v3 pre-registration
+
+- **Finding:** `adaptive_conformal()` (v2) updates each day with the settled NESO demand.
+  The project's data rule treats settled demand as unavailable for about 21 days (23-day
+  feature lag). The 2026 ACI coverage (90.4%) is therefore an infeasible-oracle figure. Split
+  conformal, QRA and the newsvendor results are unaffected: they use fixed residual pools.
+  The v2 numbers stay as scored (v2 gate C), with a correction note in the README.
+- **Protocol v3** (`config/protocol_v3.yml`), frozen before any new data download: online
+  conformal calibration that updates on Elexon's provisional demand outturn (INDO, published
+  about 30 minutes after each period) and corrects itself exactly when settled demand arrives.
+  Regimes: oracle, delayed, provisional-naive, provisional-corrected, provisional-debiased-
+  corrected. Phases: theory, simulation, 2022-2025 development (2026 Jan-Oct excluded), and a
+  one-shot fresh test on 2026-11-01..2027-03-31.
+- Gate A pre-check (availability only, no values analysed): the Elexon endpoint returns all 48
+  periods for sample days in 2022 and 2025, each with a publishTime.
+- Literature check (3 searches, not exhaustive): delayed-feedback ACI (arXiv 2609.07251) and
+  noisy or corrupted feedback (arXiv 2501.18363, 2605.20515) exist. No method found for
+  provisional-then-revised feedback.

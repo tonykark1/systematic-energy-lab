@@ -1,0 +1,120 @@
+# Protocol v3: online conformal calibration with provisional-then-revised feedback.
+# Pre-registered before any provisional (Elexon INDO) data is downloaded or any v3 method is run.
+# Changes after the Gate A download must be logged in reports/REAL_RESEARCH_LOG.md with a reason.
+# Changes after the development score (Gate B) are not allowed. The fresh test is scored once.
+frozen_at: "2026-12-04"
+
+# ---- Motivation ----------------------------------------------------------------------------
+# Online conformal methods such as ACI (Gibbs & Candes 2021) update after every outcome. The
+# literature covers immediate feedback, delayed feedback and noisy or corrupted feedback. In many
+# operational series the outcome arrives twice: a fast provisional value, then a settled value
+# that revises it (GB demand outturn, GDP, settlement data). We found no method that updates on
+# the provisional value and then corrects itself when the settled value arrives.
+#
+# Self-audit that motivated this protocol: in protocol v2, adaptive_conformal() updated each
+# day with the settled NESO demand (see R/probabilistic.R, "outcome becomes known before the
+# next decision"). The project's own data rule treats settled demand as unavailable for about
+# 21 days (23-day lag in features). So the reported 2026 ACI coverage (90.4%) is an
+# infeasible-oracle figure. The v2 result is not re-scored (gate C of v2). v3 measures the
+# size of that gap on development data and on new fresh data.
+
+research_question: >
+  Does updating online conformal intervals from fast provisional outcomes, with an exact
+  correction when the settled outcome arrives, give real-time coverage closer to the oracle
+  than waiting for settled outcomes, without losing the long-run coverage guarantee?
+
+target: next_day_peak_national_demand_mw   # unchanged; settled NESO ND daily peak
+point_forecast: linear                      # frozen v1 model; walk-forward refits exactly as in v2
+nominal_coverage: 0.90
+gamma_primary: 0.01                         # frozen in v2 Gate B; not re-tuned
+gamma_sensitivity: [0.005, 0.05]            # reported, never used for selection
+settled_delay_days: 23                      # the project's existing conservative availability rule
+
+provisional_source:
+  name: Elexon BMRS Insights, dataset INDO (initial national demand outturn)
+  endpoint: https://data.elexon.co.uk/bmrs/api/v1/demand/outturn
+  timing: published about 30 minutes after each settlement period
+  daily_value: max of the 48 (46/50 on clock-change days) settlement-period values of
+               initialDemandOutturn for the target date
+  usable_from: the decision at 23:00 UTC on the target day, provided every period's
+               publishTime is before that decision time (asserted row by row)
+  storage: data/raw/real_v3/ (not committed; MD5 hashes recorded)
+
+# ---- Feedback regimes (all share the point forecast, residual history and gamma) -----------
+regimes:
+  R0_oracle: settled value used immediately. Not feasible in real time; v2 behaviour; upper reference.
+  R1_delayed: settled value used only after settled_delay_days; nothing before. Feasible baseline.
+  R2_provisional_naive: provisional value treated as truth immediately; never corrected. Feasible.
+  R3_provisional_corrected: >
+    Proposed. At t+1 update alpha_t with err_prov and add the provisional residual to the pool.
+    When the settled value arrives at t+d, add gamma*(err_prov - err_settled) to alpha (which
+    replaces the provisional contribution exactly) and swap the provisional residual for the
+    settled one.
+  R4_provisional_debiased_corrected: >
+    Proposed variant. As R3, but the provisional value is first shifted by the mean revision
+    (settled minus provisional) over the trailing 90 days whose settled values are already
+    available at decision time. Corrected on settlement as in R3.
+
+# ---- Theory (phase 1; proved or reported as conjecture, never tuned to the data) ------------
+theory_target: >
+  For R3, the alpha recursion telescopes over settled errors up to t-d plus provisional errors
+  for the last d steps. Claim: long-run miscoverage on settled outcomes satisfies
+  |mean(err_settled) - alpha| <= (C + d*gamma)/(gamma*T), the same order as delayed ACI, for
+  any revision process. The transient advantage over R1 should scale with the correlation of
+  provisional and settled errors. The claim and its constant are written up before Gate B;
+  if no proof is found it is labelled a conjecture and supported by simulation only.
+
+# ---- Phase 2: simulation (synthetic; may be iterated freely, reported in full) --------------
+simulation:
+  series: AR(1) forecast errors with phi in {0, 0.5, 0.9} plus level shifts at random times
+  revisions: provisional = settled + bias + noise; bias in {0, 0.5, 1} error SDs;
+             noise SD in {0, 0.25, 0.5, 1} error SDs
+  delay_d: [1, 7, 23, 60]
+  T: 2000 steps; 500 replications per cell; seeds fixed (1..500)
+  metrics: [long_run_coverage, worst_rolling90_coverage, mean_abs_rolling90_gap_to_nominal,
+            winkler_90, steps_to_recover_after_shift]
+
+# ---- Phase 3: GB development study (2022-2025 only) -----------------------------------------
+development:
+  data: frozen v1 snapshot (hashes unchanged) + INDO for 2022-01-01..2025-12-31
+  folds: walk-forward folds 2-8 as in v2 Gate B (630 days)
+  excluded: 2026-01-01..2026-10-31 (already scored once under protocol v2; not used in v3 at all)
+  descriptive_revision_stats: mean, SD and autocorrelation of (settled - provisional) daily
+    peaks; allowed at Gate A because they describe the data, not the methods
+metrics:
+  primary: mean_abs_rolling90_gap_to_nominal   # mean over windows of |rolling 90-day coverage - 0.90|
+  secondary: [coverage_90, worst_rolling90_coverage, winkler_90_mw, mean_width_90_mw,
+              gap_to_oracle_rolling90 (mean |cov_R - cov_R0| over windows)]
+  decision: newsvendor reserve cost over the v2 60-scenario grid using each regime's
+            interval-implied P(exceed) (conformal quantiles from that regime's residual pool)
+
+hypotheses:
+  H1: R3 has a smaller primary metric than R1.
+  H2: R3 long-run coverage is within 1.5 percentage points of R0.
+  H3: R2 long-run coverage is biased in the direction implied by the mean revision.
+  H4: R4 improves on R3 only if the development mean revision is non-zero (|t| > 2).
+
+stop_gates:
+  gate_A_data: >
+    Proceed only if INDO covers at least 99% of settlement periods for 2022-2025 and for the
+    fresh window, and every used period's publishTime precedes the decision time. Otherwise
+    stop and report. No substitute provisional source without explicit approval.
+  gate_B_development: >
+    Using development folds only, a proposed regime (R3, R4) goes to the fresh test only if
+    it beats R1 on the primary metric and has long-run coverage within 2 points of 0.90.
+    Failures are reported as negative results. If neither passes, the study ends at Gate B
+    with the simulation, the theory and the measured oracle gap as its result.
+  gate_C_fresh: >
+    Fresh window 2026-11-01..2027-03-31 (151 winter days, never seen by any model). Scored
+    once, after NESO settled demand for March 2027 is published, behind
+    outputs/real/FRESH_V3_EVALUATED.txt via evaluate_holdout_once(). All regimes R0-R4 are
+    scored and reported. No re-tuning afterwards.
+  time_box: 5 working days to Gate B.
+
+deliverables:
+  code: R/probabilistic.R (adaptive_conformal gains a feedback argument; R0 stays the default
+        so v2 results reproduce byte for byte), scripts/v3_simulation.R, scripts/v3_development.R,
+        scripts/v3_fresh.R
+  tests: unit tests for each regime, incl. R3 == R0 when provisional == settled and d == 0,
+         R3 == R1 in long-run alpha when the correction is applied
+  write_up: reports/V3_PROVISIONAL_FEEDBACK.md, then a short paper (arXiv-style) after Gate C

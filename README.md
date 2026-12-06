@@ -10,8 +10,9 @@ This is an R-first, dependency-light research package with two connected tracks:
 1. **Liquid multi-asset signals** — trend, carry proxy, value, and defensive signals
    for equity, duration, FX, and commodity proxies under one evaluation protocol.
 2. **Energy-market forecasting** — next-day load forecasting from lagged load,
-   weather, calendar, and gas-price information, followed by an economic peak-risk
-   decision rule.
+   weather, calendar, and NESO's own day-ahead forecast, followed by an economic peak-risk
+   decision rule. (Gas prices appear only in the synthetic demo track; the real-data model
+   has no gas feature.)
 
 The repository now supports a frozen **real-data snapshot** for EDA: NESO national
 demand and timestamped day-ahead forecasts, Open-Meteo archived forecast weather,
@@ -43,7 +44,8 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
   at least as much as the penalty, so "never procure" is obviously right. Excluding those, the
   newsvendor rule is still cheaper in 27 of the remaining 36 and dearer in none.
 - **Honest negatives:** the point-forecast gain over NESO has largely disappeared out of
-  sample. NESO is again slightly better on the 23 peak days (RMSE 810 vs 825 MW). Quantile
+  sample. On the 23 days whose *actual* demand turned out highest, NESO is slightly better (RMSE
+  810 vs 825 MW), but that comparison selects days on the outcome; see the peak-day note below. Quantile
   regression averaging failed at the development gate, so it is used only inside the
   newsvendor rule, not as a probabilistic forecast.
 - **Correction (2026-12-04):** the adaptive intervals updated each day with settled NESO
@@ -80,12 +82,20 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
 | Final holdout | 285 | 687 | 712 | 0.27 |
 | **All out-of-sample days** | **1,005** | **704** | **734** | **0.002** |
 
+Power note: at the observed effect, the 285-day holdout had only about 25% power (roughly
+1,800 days would be needed for 80%), so a non-significant holdout DM p = 0.27 was the expected
+outcome, not evidence against the gain (exploratory check, post hoc).
+
 - **Where the gain comes from:** −7% RMSE in winter (Nov–Mar) and −7% at weekends, when
-  NESO's error is largest. On the 11 highest-demand holdout days NESO is better (+6%), because
-  the linear correction under-forecasts extreme peaks.
+  NESO's error is largest.
+- **Peak days, chosen in advance:** an earlier version of this README said NESO is better on
+  peak days, based on the 11 highest *actual*-demand holdout days. That selects on the outcome.
+  Choosing peak days ex ante (NESO forecast above the development P90; 63 out-of-sample days),
+  the linear correction beats NESO (RMSE 812 vs 877 MW) and is nearly unbiased (mean error
+  −35 MW). This is an exploratory, post hoc check on already-scored data.
 - **Economic robustness:** across 60 cost scenarios (peak threshold × shortage penalty ×
   reserve price), the linear model is at least as cheap as NESO in **49**. It loses only when
-  reserves target the most extreme peaks (P95), which matches the point above.
+  reserves target the most extreme peaks (P95).
 - **Calibrated uncertainty:** the 90% split-conformal interval covers 91.6% of holdout days and
   is 6% narrower than the equivalent NESO interval.
 - **What didn't work:** a risk-aware reserve rule tuned on walk-forward data changed no holdout
@@ -95,9 +105,9 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
     linear model on all 1,005 out-of-sample days. On the 285-day holdout alone it cannot
     separate linear from NESO.
   - A **Giacomini–White** test with ex-ante instruments (winter, NESO forecast above P90, the
-    loss gap 23 days earlier) finds **no stable conditional pattern**: the "NESO is better on
-    peak days" effect seen in the holdout has the opposite sign in walk-forward data. It is a
-    small-sample observation, not an established regime effect.
+    loss gap 23 days earlier) finds **no stable conditional pattern**: the peak-day coefficient changes sign between
+    walk-forward and holdout data. Together with the ex-ante peak-day check above, there is no
+    evidence that NESO is better on peak days.
 
 <p>
   <img src="reports/figures/real_research/07-energy-regimes.png" width="49%" alt="Error by regime">

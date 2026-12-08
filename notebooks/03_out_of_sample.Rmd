@@ -1,5 +1,5 @@
 ---
-title: "03 — Walk-forward and final holdout"
+title: "03 - Walk-forward and final holdout"
 output: html_document
 ---
 

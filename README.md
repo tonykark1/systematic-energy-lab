@@ -7,9 +7,9 @@
 
 This is an R-first, dependency-light research package with two connected tracks:
 
-1. **Liquid multi-asset signals** — trend, carry proxy, value, and defensive signals
+1. **Liquid multi-asset signals** - trend, carry proxy, value, and defensive signals
    for equity, duration, FX, and commodity proxies under one evaluation protocol.
-2. **Energy-market forecasting** — next-day load forecasting from lagged load,
+2. **Energy-market forecasting** - next-day load forecasting from lagged load,
    weather, calendar, and NESO's own day-ahead forecast, followed by an economic peak-risk
    decision rule. (Gas prices appear only in the synthetic demo track; the real-data model
    has no gas feature.)

@@ -1,5 +1,5 @@
 ---
-title: "01 — Exploratory data analysis and timing audit"
+title: "01 - Exploratory data analysis and timing audit"
 output: html_document
 ---
 

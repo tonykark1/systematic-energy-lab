@@ -1,7 +1,7 @@
 # C++20 execution engine
 
 This target compiles the same pure C++ core used by the R package. It supports market,
-limit, TWAP, and VWAP-style parent orders; spread, fees, participation caps, latency,
+limit, TWAP, and VWAP-style parent orders. Spread, fees, participation caps, latency,
 square-root impact, partial fills, fill logs, and arrival-price implementation shortfall.
 
 ```bash

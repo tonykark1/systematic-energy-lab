@@ -9,9 +9,9 @@
 
 - The energy panel contains **1461 complete calendar days**. Day-ahead forecast timestamps precede every target date.
 - NESO's cardinal-point peak proxy has **579 MW MAE**, **745 MW RMSE**, and **61 MW bias** over the frozen sample.
-- Actual peak demand ranges from **21680 MW to 46147 MW**; the cold-weather relationship is visibly nonlinear.
+- Actual peak demand ranges from **21680 MW to 46147 MW**. The cold-weather relationship is visibly nonlinear.
 - The largest absolute market-proxy correlation is **0.30** outside the diagonal, supporting cross-asset diversification but not independence.
-- FRED series are public market/macro proxies, not executable total-return instruments. Treasury returns use a disclosed duration approximation; capacity inputs remain explicit assumptions.
+- FRED series are public market/macro proxies, not executable total-return instruments. Treasury returns use a disclosed duration approximation. Capacity inputs remain explicit assumptions.
 
 ## Leakage and interpretation
 

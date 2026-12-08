@@ -5,7 +5,7 @@ output: html_document
 
 The hypotheses, clocks, failure criteria, and rejected ideas live in
 `reports/RESEARCH_PROTOCOL.md` and `reports/EXPERIMENT_LOG.md`. This notebook is for
-development-data diagnostics only; final holdout results must not drive revisions.
+development-data diagnostics only. Final holdout results must not drive revisions.
 
 ```{r}
 cat(readLines("../reports/EXPERIMENT_LOG.md"), sep = "\n")

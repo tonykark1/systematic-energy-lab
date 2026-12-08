@@ -10,7 +10,7 @@
 
 ## Timing contract
 
-Market observations are lagged one bar. Energy decisions occur at 23:00 UTC before target day. Open-Meteo uses `temperature_2m_previous_day1`; NESO forecast timestamps must precede the target; actual load uses a conservative 23-day lag for the stated 21-day publication delay. Row-level point-in-time assertions enforce these rules.
+Market observations are lagged one bar. Energy decisions occur at 23:00 UTC before target day. Open-Meteo uses `temperature_2m_previous_day1`; NESO forecast timestamps must precede the target. Actual load uses a conservative 23-day lag for the stated 21-day publication delay. Row-level point-in-time assertions enforce these rules.
 
 ## Test fixture
 

@@ -11,13 +11,13 @@ This is an R-first, dependency-light research package with two connected tracks:
    for equity, duration, FX, and commodity proxies under one evaluation protocol.
 2. **Energy-market forecasting** - next-day load forecasting from lagged load,
    weather, calendar, and NESO's own day-ahead forecast, followed by an economic peak-risk
-   decision rule. (Gas prices appear only in the synthetic demo track; the real-data model
+   decision rule. (Gas prices appear only in the synthetic demo track, the real-data model
    has no gas feature.)
 
 The repository now supports a frozen **real-data snapshot** for EDA: NESO national
 demand and timestamped day-ahead forecasts, Open-Meteo archived forecast weather,
 and FRED public market proxies. The deterministic synthetic snapshot remains only as
-an offline test fixture; no synthetic output is presented as real performance.
+an offline test fixture. No synthetic output is presented as real performance.
 
 ## Results at a glance (real data, frozen 2022–2025 snapshot)
 
@@ -45,7 +45,7 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
   newsvendor rule is still cheaper in 27 of the remaining 36 and dearer in none.
 - **Honest negatives:** the point-forecast gain over NESO has largely disappeared out of
   sample. On the 23 days whose *actual* demand turned out highest, NESO is slightly better (RMSE
-  810 vs 825 MW), but that comparison selects days on the outcome; see the peak-day note below. Quantile
+  810 vs 825 MW), but that comparison selects days on the outcome. See the peak-day note below. Quantile
   regression averaging failed at the development gate, so it is used only inside the
   newsvendor rule, not as a probabilistic forecast.
 - **Correction (2026-12-04):** the adaptive intervals updated each day with settled NESO
@@ -172,7 +172,7 @@ Rscript tests/run_all.R
 Rscript tests/real_acceptance.R
 ```
 
-Windows PowerShell (finds R and Rtools itself; reuses the frozen snapshot unless
+Windows PowerShell (finds R and Rtools itself, reuses the frozen snapshot unless
 `-Download` is passed):
 
 ```powershell
@@ -235,7 +235,7 @@ checks exercise the installed native symbol through `tests/run_all.R`.
 - Daily decisions are formed after the close on day *t* and executed on day *t+1*.
 - Market features have a one-observation availability lag.
 - Weather forecasts are assumed available at 18:00 local time for next-day delivery.
-- Gas settlement has a one-day publication lag; load actuals have a two-day lag.
+- Gas settlement has a one-day publication lag. Load actuals have a two-day lag.
 - Every walk-forward window fits imputation, scaling, and feature screening only on
   its own training sample.
 - The final 20% chronological holdout is evaluated by a one-shot function that writes
@@ -270,7 +270,7 @@ app/                  optional Shiny dashboard over the synthetic fixture
 ## Honest limitations
 
 This is a research/portfolio artifact, not a production trading system. FRED inputs
-are market proxies rather than executable total-return instruments; borrow, queue
+are market proxies rather than executable total-return instruments. Borrow, queue
 position, venue fragmentation, partial exchange outages, tax, and derivatives margin
 are not modeled. See `reports/LIMITATIONS.md` and
 `reports/MODEL_CARD.md` before interpreting any result.

@@ -26,7 +26,7 @@ No rejected idea was deleted or relabeled after holdout inspection. New hypothes
 ## 2026-12-01: phases 1-3 on development data (Gate B)
 
 Run with `scripts/energy_probabilistic_dev.R` on walk-forward folds 2-8 (630 days). Each fold is
-fitted only on earlier folds; no 2026 or final-holdout data is read.
+fitted only on earlier folds. No 2026 or final-holdout data is read.
 
 - **Rejected:** quantile regression averaging on the four sister forecasts. Its mean pinball
   loss (210.9 MW) is worse than simple split-conformal intervals around the linear forecast
@@ -35,7 +35,7 @@ fitted only on earlier folds; no 2026 or final-holdout data is read.
   is 89.5% vs 91.8% for split conformal at 90% nominal, with intervals 7% narrower.
 - **Passed:** the newsvendor reserve rule (procure if P(peak > threshold) > reserve cost /
   shortage penalty). Using conformal-linear quantiles it is cheaper than the point-forecast rule
-  in 37 of 60 cost scenarios (dearer in 8); using QRA quantiles, in 43 (dearer in 8). The NESO
+  in 37 of 60 cost scenarios (dearer in 8). Using QRA quantiles, in 43 (dearer in 8). The NESO
   point rule is cheaper in only 12.
 - These choices are frozen in `config/protocol_v2.yml` before any 2026 outcome is examined.
 
@@ -51,7 +51,7 @@ multi-asset snapshot. Nothing was refitted and no 2026 data was read.
   data (p = 0.002), but the instruments add nothing stable. The peak-day coefficient favours
   linear in walk-forward data and NESO in the holdout. The earlier "NESO wins on extreme peaks"
   observation is therefore reported as a small-sample result, not a regime effect.
-- **Deflated Sharpe ratio:** the composite holdout Sharpe (0.40) deflates to 0.44; the best
+- **Deflated Sharpe ratio:** the composite holdout Sharpe (0.40) deflates to 0.44. The best
   holdout signal (value, 1.02) to 0.66. Neither is distinguishable from selection luck.
 - **Probability of backtest overfitting** (CSCV over 5 signals x 3 scalings): 0.56 on
   development data. The in-sample winner loses money out of sample in 75% of splits.

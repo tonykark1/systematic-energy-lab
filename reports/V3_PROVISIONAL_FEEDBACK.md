@@ -88,7 +88,7 @@ needs no model of the noise, because the settled value eventually arrives.
 
 Script `scripts/v3_simulation.R`; results `outputs/real/v3_simulation_summary.csv`.
 The grid has 288 cells: AR(1) errors (phi 0, 0.5, 0.9) with random level shifts (rate 1/400);
-revision bias 0, 0.5 or 1 error SD; revision noise 0 to 1 SD; delay d of 1, 7, 23 or 60;
+revision bias 0, 0.5 or 1 error SD. Revision noise 0 to 1 SD. Delay d of 1, 7, 23 or 60;
 gamma 0.01 or 0.05. Each cell has T = 2,000 and 500 replications, with the same random numbers
 across regimes. A fixed standard-normal score is used, so the regimes differ only in feedback.
 The primary metric is the mean absolute gap between rolling 90-step coverage and 90%.

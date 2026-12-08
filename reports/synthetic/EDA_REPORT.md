@@ -8,12 +8,12 @@ Generated from the immutable `2026-08-01-synthetic-v1` snapshot.
 
 ## Executive findings
 
-- All 15 automated data-quality checks passed; both SHA-256 hashes reconcile.
+- All 15 automated data-quality checks passed. Both SHA-256 hashes reconcile.
 - The multi-asset panel is balanced: 4 assets x 1200 dates with no key duplicates or missing cells.
 - In the development segment, CMDTY has the highest annualized mean return (8.0%), while CMDTY has the highest volatility (16.5%).
-- Mean returns are regime-unstable: CMDTY rises from 8.0% annualized in development to 53.9% in holdout, while EQ moves from -16.1% to 13.7%; these synthetic shifts argue against extrapolating sample means.
-- The largest absolute cross-asset return correlation is EQ/CMDTY (0.14); diversification is present but not uniform.
-- Energy load is strongly seasonal: mean load peaks in Mar and is lowest in Jul; weekends are visibly lower.
+- Mean returns are regime-unstable: CMDTY rises from 8.0% annualized in development to 53.9% in holdout, while EQ moves from -16.1% to 13.7%. These synthetic shifts argue against extrapolating sample means.
+- The largest absolute cross-asset return correlation is EQ/CMDTY (0.14). Diversification is present but not uniform.
+- Energy load is strongly seasonal: mean load peaks in Mar and is lowest in Jul. Weekends are visibly lower.
 - The weather-load relationship is nonlinear (heating and cooling tails), so the simple linear temperature correlation is incomplete.
 - Load-price correlation is 0.60 and gas-price correlation is 0.08, consistent with scarcity and marginal-fuel channels in the synthetic design.
 - The maximum load observation is 11047 MWh on 2019-04-10 at a 0.8 temperature forecast and 90.4 price.
@@ -70,7 +70,7 @@ must be difficult to beat. Asset returns are much less persistent than energy le
 ## Risks and follow-ups
 
 - Synthetic structure can make physical relationships look cleaner than real markets.
-- Full-sample EDA is descriptive after holdout evaluation; any new research idea needs
+- Full-sample EDA is descriptive after holdout evaluation. Any new research idea needs
   a new versioned snapshot or future holdout.
 - Pearson correlations do not capture nonlinear weather response or establish causality.
 - Daily data hide intraday spikes, negative-price intervals, outages, and order-book effects.

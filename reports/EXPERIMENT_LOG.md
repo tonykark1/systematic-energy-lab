@@ -1,7 +1,7 @@
 # Experiment log
 
 All ideas are registered before the final holdout is opened. Adjusted p-values are
-computed across the registered family; failed ideas remain in this file.
+computed across the registered family. Failed ideas remain in this file.
 
 | ID | Registered hypothesis | Decision rule | Status | Reason |
 |---|---|---|---|---|

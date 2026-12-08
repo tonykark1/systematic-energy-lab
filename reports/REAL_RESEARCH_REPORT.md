@@ -6,7 +6,7 @@
 
 This is a real-data, negative-result-friendly study over a frozen 2022-2025 snapshot. The multi-asset composite did not establish a statistically significant edge: its development Sharpe was -0.38 and its untouched final-holdout Sharpe was 0.40. The value proxy was the strongest holdout sleeve (1.02 Sharpe), while trend was negative in both samples. None of the registered multi-asset hypotheses survived multiple-testing correction.
 
-The energy result was more useful. A leakage-controlled linear correction to NESO's published day-ahead peak-demand forecast was selected on walk-forward validation (710 MW RMSE versus 743 MW for NESO) and retained a smaller advantage on the untouched holdout (687 versus 712 MW). That 25 MW holdout gain is consistent with validation but not statistically significant (Diebold-Mariano p = 0.27 on 285 days, `outputs/real/energy_holdout_dm_test.csv`); the gains over the boosted, technical and naive models are (p < 0.001). A post-freeze robustness addendum (`scripts/energy_robustness.R`, no refitting) finds the gain significant across all 1,005 out-of-sample days (p = 0.002, selection-biased upward), concentrated in winter and at weekends (−7% RMSE each), and economically positive in 49 of 60 cost scenarios. It also finds the correction worse than NESO on the most extreme peaks (P95 reserve rules, top-decile days). The boosted-stump challenger was materially worse, so it was rejected. Under the frozen reserve-risk scenario, the selected linear model reduced modeled decision cost by GBP 217,000 versus never procuring reserve and by GBP 25,000 versus the uncorrected NESO signal.
+The energy result was more useful. A leakage-controlled linear correction to NESO's published day-ahead peak-demand forecast was selected on walk-forward validation (710 MW RMSE versus 743 MW for NESO) and retained a smaller advantage on the untouched holdout (687 versus 712 MW). That 25 MW holdout gain is consistent with validation but not statistically significant (Diebold-Mariano p = 0.27 on 285 days, `outputs/real/energy_holdout_dm_test.csv`). The gains over the boosted, technical and naive models are (p < 0.001). A post-freeze robustness addendum (`scripts/energy_robustness.R`, no refitting) finds the gain significant across all 1,005 out-of-sample days (p = 0.002, selection-biased upward), concentrated in winter and at weekends (−7% RMSE each), and economically positive in 49 of 60 cost scenarios. It also finds the correction worse than NESO on the most extreme peaks (P95 reserve rules, top-decile days). The boosted-stump challenger was materially worse, so it was rejected. Under the frozen reserve-risk scenario, the selected linear model reduced modeled decision cost by GBP 217,000 versus never procuring reserve and by GBP 25,000 versus the uncorrected NESO signal.
 
 ## Data and research clock
 
@@ -55,7 +55,7 @@ The economic layer is a reserve-risk decision rather than a fabricated power-pri
 
 ## Execution and post-trade analysis
 
-The compact C++20 simulator supports market, limit, TWAP, and VWAP-style orders with spread, fees, latency, participation, nonlinear impact, partial fills, fill logs, and arrival-price implementation shortfall. R uses a registered `.Call` interface; Python uses a dependency-free JSON subprocess interface. Native/reference differential tests cover every order type.
+The compact C++20 simulator supports market, limit, TWAP, and VWAP-style orders with spread, fees, latency, participation, nonlinear impact, partial fills, fill logs, and arrival-price implementation shortfall. R uses a registered `.Call` interface. Python uses a dependency-free JSON subprocess interface. Native/reference differential tests cover every order type.
 
 On the frozen real S&P 500 price-bar sample, market and limit orders benefited from favorable price movement, while TWAP and VWAP incurred about 68 bps shortfall. The limit order left 2,500 of 10,000 units unfilled, exposing the fill-quality trade-off.
 
@@ -63,7 +63,7 @@ On the frozen real S&P 500 price-bar sample, market and limit orders benefited f
 
 ## Statistical discipline and conclusion
 
-Moving-block bootstrap tests preserve serial dependence and Benjamini-Hochberg controls the registered family. The energy linear-versus-NESO improvement survived correction (adjusted p = 0.008); trend and composite hypotheses did not. The research log retains rejected trend, composite, technical, and boosted-stump ideas.
+Moving-block bootstrap tests preserve serial dependence and Benjamini-Hochberg controls the registered family. The energy linear-versus-NESO improvement survived correction (adjusted p = 0.008). Trend and composite hypotheses did not. The research log retains rejected trend, composite, technical, and boosted-stump ideas.
 
 The defensible conclusion is not that this sample proves a profitable multi-asset strategy. It shows that the platform can reject weak signals, preserve a final holdout, and identify a modest, economically interpretable improvement to an operational demand forecast while exposing execution sensitivity.
 

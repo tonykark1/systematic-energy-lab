@@ -22,5 +22,5 @@ Forecast-error dispersion is also reported fold by fold rather than only as pool
 Serial dependence reduces effective sample size, forecast errors are regime dependent,
 mean-variance weights are estimation-sensitive, and the four-year real snapshot covers
 few regimes. FRED series are proxies rather than executable instruments. A stronger
-challenger is not evidence of causal or live-market predictability; in this study the
+challenger is not evidence of causal or live-market predictability. In this study the
 boosted challenger is rejected because it underperforms linear and official baselines.

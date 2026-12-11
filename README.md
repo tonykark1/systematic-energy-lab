@@ -34,8 +34,8 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
 
 | Pre-registered question | 2026 result | Verdict |
 |---|---|---|
-| Does the linear correction still beat NESO? | RMSE 746 vs 754 MW, DM p = 0.67 | Edge shrank to ~1%; **not significant** |
-| Do adaptive intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal; Winkler 3,298 vs 3,453 | **Yes**, but see the correction below |
+| Does the linear correction still beat NESO? | RMSE 746 vs 754 MW, DM p = 0.67 | Edge shrank to ~1% (**not significant**) |
+| Do adaptive intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal, with Winkler 3,298 vs 3,453 | **Yes**, but see the correction below |
 | Does the newsvendor reserve rule beat the point-forecast rule? | Cheaper in **51 of 60** cost scenarios, dearer in **0** | **Yes** |
 
 - **Reserve decisions:** at the baseline costs (where the cost ratio is exactly 0.5), all four
@@ -74,7 +74,7 @@ published no forecast for 1 September, which also removes a lag feature on 24 Se
 - Under a disclosed reserve-procurement scenario, the selected forecast lowers modeled
   holdout cost by GBP 217k versus never procuring reserve and GBP 25k versus raw NESO.
 
-**Robustness addendum (existing predictions only, no refitting; `scripts/energy_robustness.R`)**
+**Robustness addendum (existing predictions only, no refitting, see `scripts/energy_robustness.R`)**
 
 | Out-of-sample set | Days | Linear RMSE | NESO RMSE | DM p |
 |---|---:|---:|---:|---:|
@@ -90,7 +90,7 @@ outcome, not evidence against the gain (exploratory check, post hoc).
   NESO's error is largest.
 - **Peak days, chosen in advance:** an earlier version of this README said NESO is better on
   peak days, based on the 11 highest *actual*-demand holdout days. That selects on the outcome.
-  Choosing peak days ex ante (NESO forecast above the development P90; 63 out-of-sample days),
+  Choosing peak days ex ante (NESO forecast above the development P90, 63 out-of-sample days),
   the linear correction beats NESO (RMSE 812 vs 877 MW) and is nearly unbiased (mean error
   −35 MW). This is an exploratory, post hoc check on already-scored data.
 - **Economic robustness:** across 60 cost scenarios (peak threshold × shortage penalty ×
@@ -193,7 +193,7 @@ and writes CSV/Markdown artifacts to `outputs/`.
 The recruiter-facing, visually verified real-data paper is
 [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf).
 Its charts and tables are regenerated with `scripts/build_real_charts.R` and
-`scripts/build_real_research_paper.py`; the latter only lays out the PDF, while all research
+`scripts/build_real_research_paper.py`. The latter only lays out the PDF, while all research
 calculations remain in R.
 
 The synthetic-fixture EDA (offline test data only) runs with:

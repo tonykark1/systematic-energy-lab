@@ -1,120 +1,158 @@
-# Systematic Multi-Asset and Energy Research & Execution Lab (R/C++20)
+# Systematic Multi-Asset and Energy Research and Execution Lab (R/C++20)
 
 [![R-CMD-check](https://github.com/tonykark1/systematic-energy-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tonykark1/systematic-energy-lab/actions/workflows/ci.yml)
 
-> I took a market hypothesis from raw data to a leakage-controlled, cost-aware
-> out-of-sample strategy, then tested how execution and model choices changed the result.
+This repository is an R package and a set of scripts for leakage-controlled forecasting and
+signal research on public data. It has two tracks that share one evaluation protocol
+(point-in-time features, walk-forward model selection, a one-shot final holdout and
+multiple-testing control):
 
-This is an R-first, dependency-light research package with two connected tracks:
+1. Energy: next-day peak national demand for Great Britain, forecast from lagged settled
+   demand, archived weather forecasts, calendar terms and NESO's own day-ahead forecast,
+   followed by a reserve-procurement decision rule that turns forecast error into cost.
+2. Multi-asset: trend, carry, value and defensive signals on FRED equity, duration, FX and
+   commodity proxies, backtested with transaction costs and a one-bar execution delay.
 
-1. **Liquid multi-asset signals** - trend, carry proxy, value, and defensive signals
-   for equity, duration, FX, and commodity proxies under one evaluation protocol.
-2. **Energy-market forecasting** - next-day load forecasting from lagged load,
-   weather, calendar, and NESO's own day-ahead forecast, followed by an economic peak-risk
-   decision rule. (Gas prices appear only in the synthetic demo track, the real-data model
-   has no gas feature.)
+A C++20 order-execution simulator (market, limit, TWAP and VWAP-style orders) is exposed to
+R through a registered `.Call` interface and to Python through a JSON subprocess.
 
-The repository now supports a frozen **real-data snapshot** for EDA: NESO national
-demand and timestamped day-ahead forecasts, Open-Meteo archived forecast weather,
-and FRED public market proxies. The deterministic synthetic snapshot remains only as
-an offline test fixture. No synthetic output is presented as real performance.
+All reported results use real data: NESO demand and timestamped day-ahead forecasts,
+Open-Meteo archived weather forecasts and FRED market series, frozen for 2022-2025 with a
+separate 2026 snapshot. A deterministic synthetic dataset is kept only as an offline test
+fixture, and no synthetic output is presented as a result. The full write-up is
+[reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf), with the Markdown version
+in [reports/REAL_RESEARCH_REPORT.md](reports/REAL_RESEARCH_REPORT.md).
 
-## Results at a glance (real data, frozen 2022–2025 snapshot)
+## Main findings
 
-Full write-up: [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf) ·
-[reports/REAL_RESEARCH_REPORT.md](reports/REAL_RESEARCH_REPORT.md)
+In this project, choosing reserve with the cost ratio (a newsvendor rule) was worth more than
+a better point forecast. A linear correction of NESO's forecast beat NESO on 2022-2025 data,
+but the gain was small and was not significant on the holdout or on fresh 2026 data. No
+multi-asset signal survived multiple-testing correction.
 
-**Fresh 2026 test: scored once, on data no model or choice had seen**
+### Fresh 2026 test
 
-All models, quantiles, thresholds and cost rules were frozen on 2022–2025 data
+All models, quantiles, thresholds and cost rules were frozen on 2022-2025 data
 ([config/protocol_v2.yml](config/protocol_v2.yml)) before any 2026 outcome was examined. The
-302 days from 1 January to 31 October 2026 were then scored once (`scripts/energy_fresh_2026.R`,
-guarded by `outputs/real/FRESH_2026_EVALUATED.txt`). Two days are excluded because NESO
-published no forecast for 1 September, which also removes a lag feature on 24 September.
+302 days from 1 January to 31 October 2026 were then scored once by
+`scripts/energy_fresh_2026.R`, guarded by `outputs/real/FRESH_2026_EVALUATED.txt`. Two days are
+excluded: NESO published no forecast for 1 September, which also removes a lag feature on
+24 September.
 
-| Pre-registered question | 2026 result | Verdict |
+| Pre-registered question | 2026 result | Answer |
 |---|---|---|
-| Does the linear correction still beat NESO? | RMSE 746 vs 754 MW, DM p = 0.67 | Edge shrank to ~1% (**not significant**) |
-| Do adaptive intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal, with Winkler 3,298 vs 3,453 | **Yes**, but see the correction below |
-| Does the newsvendor reserve rule beat the point-forecast rule? | Cheaper in **51 of 60** cost scenarios, dearer in **0** | **Yes** |
+| Does the linear correction still beat NESO? | RMSE 745 vs 754 MW, DM p = 0.67 | Gain of about 1%, not significant |
+| Do adaptive conformal intervals fix coverage drift? | 90.4% coverage vs 87.1% for split conformal, Winkler score 3,298 vs 3,453 | Yes, but optimistic (see correction below) |
+| Does the newsvendor reserve rule beat the point-forecast rule? | Cheaper in 51 of 60 cost scenarios, dearer in none | Yes |
 
-- **Reserve decisions:** at the baseline costs (where the cost ratio is exactly 0.5), all four
-  rules make the same 22 reserve calls (GBP 718k vs GBP 1.15m with no reserve). The gains come
-  from scenarios where the cost ratio is far from 0.5. In 24 of the 60 scenarios, reserve costs
-  at least as much as the penalty, so "never procure" is obviously right. Excluding those, the
-  newsvendor rule is still cheaper in 27 of the remaining 36 and dearer in none.
-- **Honest negatives:** the point-forecast gain over NESO has largely disappeared out of
-  sample. On the 23 days whose *actual* demand turned out highest, NESO is slightly better (RMSE
-  810 vs 825 MW), but that comparison selects days on the outcome. See the peak-day note below. Quantile
-  regression averaging failed at the development gate, so it is used only inside the
-  newsvendor rule, not as a probabilistic forecast.
-- **Correction (2026-12-04):** the adaptive intervals updated each day with settled NESO
-  demand, which the project's own data rule treats as unavailable for about 21 days. The 90.4%
-  is therefore an optimistic upper bound, not a figure that could have been achieved in real time. The newsvendor result does not depend
-  on it (it uses fixed split-conformal residuals). Protocol v3 (`config/protocol_v3.yml`)
-  pre-registers a study of this gap and of updating from provisional outturn instead.
-- **The takeaway:** in this project, deciding with the cost ratio was worth more than a better
-  point forecast.
+The newsvendor figure is for the rule that uses split-conformal residuals of the linear model.
+The variant that uses quantile regression averaging is cheaper in 48 scenarios and dearer in
+none. At the baseline costs, where the ratio of reserve cost to shortage penalty is exactly
+0.5, all four rules make the same 22 reserve calls (GBP 718k against GBP 1.15m with no
+reserve), so the gains come from scenarios where the ratio is far from 0.5. In 24 of the 60
+scenarios reserve costs at least as much as the penalty, which makes "never procure" the
+obvious answer. Excluding those, the newsvendor rule is cheaper in 27 of the remaining 36 and
+dearer in none.
+
+The point-forecast gain over NESO has largely disappeared out of sample. On the 23 days of
+2026 with the highest actual demand NESO is slightly better (RMSE 810 vs 825 MW), but that
+comparison selects days on the outcome (see the ex-ante peak-day check below). Quantile
+regression averaging failed its development gate, so it is used only inside the newsvendor
+rule, not as a probabilistic forecast.
+
+Correction (4 December 2026): the adaptive intervals were updated each day with settled NESO
+demand, which the project's own data rule treats as unavailable for about 21 days. The 90.4%
+coverage is therefore an optimistic upper bound, not a figure that could have been achieved
+in real time. The newsvendor result does not depend on it, because it uses fixed
+split-conformal residuals. Protocol v3, described below, studies this gap.
 
 <p><img src="reports/figures/real_research/09-fresh-2026.png" width="98%" alt="Fresh 2026 coverage and reserve-rule savings"></p>
 
-**Energy: next-day GB peak demand (untouched final holdout, n = 285 days)**
+### Energy: final holdout, 2022-2025 snapshot (n = 285 days)
 
-| Model | Validation RMSE (MW) | Holdout RMSE (MW) | DM test vs linear, p (two-sided) |
+| Model | Validation RMSE (MW) | Holdout RMSE (MW) | DM test vs linear, two-sided p |
 |---|---:|---:|---:|
-| **Linear correction of NESO (selected on validation)** | **710** | **687** | n/a |
+| Linear correction of NESO (selected on validation) | 710 | 687 | n/a |
 | NESO official day-ahead forecast | 743 | 712 | 0.27 |
-| Boosted decision stumps (rejected) | 1,564 | 1,238 | < 0.001 |
+| Boosted decision stumps | 1,564 | 1,238 | < 0.001 |
 | Technical rule | 4,693 | 4,198 | < 0.001 |
 | Naive training mean | 5,777 | 5,356 | < 0.001 |
 
-- The linear model beats NESO's own forecast on both validation and holdout, but the 25 MW
-  holdout gain is **not statistically significant** (Diebold–Mariano with HAC variance,
-  `scripts/holdout_significance.R`). It is reported as a consistent, not a proven, edge.
-- Under a disclosed reserve-procurement scenario, the selected forecast lowers modeled
-  holdout cost by GBP 217k versus never procuring reserve and GBP 25k versus raw NESO.
+The model was selected on 720 walk-forward validation days. On the holdout the linear model
+beats NESO by 25 MW of RMSE, but the Diebold-Mariano test (Newey-West variance with the
+Harvey-Leybourne-Newbold correction, `scripts/holdout_significance.R`) does not reject equal
+accuracy. Under a disclosed reserve-procurement scenario, the selected forecast lowers modelled
+holdout cost by GBP 217k against never procuring reserve and by GBP 25k against using NESO's
+forecast directly.
 
-**Robustness addendum (existing predictions only, no refitting, see `scripts/energy_robustness.R`)**
+The boosted-stump challenger is a small base-R implementation (60 rounds at learning rate
+0.05, splits at feature deciles, no tuning). It is under-fitted relative to a tuned
+gradient-boosting model, so its poor score shows that this configuration lost, not that
+tree ensembles cannot help.
+
+A robustness addendum (`scripts/energy_robustness.R`) reuses the existing predictions without
+refitting:
 
 | Out-of-sample set | Days | Linear RMSE | NESO RMSE | DM p |
 |---|---:|---:|---:|---:|
 | Walk-forward validation (selection-biased) | 720 | 710 | 743 | 0.002 |
 | Final holdout | 285 | 687 | 712 | 0.27 |
-| **All out-of-sample days** | **1,005** | **704** | **734** | **0.002** |
+| All out-of-sample days | 1,005 | 704 | 734 | 0.002 |
 
-Power note: at the observed effect, the 285-day holdout had only about 25% power (roughly
-1,800 days would be needed for 80%), so a non-significant holdout DM p = 0.27 was the expected
-outcome, not evidence against the gain (exploratory check, post hoc).
+Power. At the observed effect size the 285-day holdout test had about 20% power, and roughly
+1,800 days would be needed for 80% power (`scripts/energy_peak_day_power.R`, an exploratory,
+post hoc check). A non-significant holdout p-value was therefore the expected outcome even if
+the gain is real, and is not evidence against it.
 
-- **Where the gain comes from:** −7% RMSE in winter (Nov–Mar) and −7% at weekends, when
-  NESO's error is largest.
-- **Peak days, chosen in advance:** an earlier version of this README said NESO is better on
-  peak days, based on the 11 highest *actual*-demand holdout days. That selects on the outcome.
-  Choosing peak days ex ante (NESO forecast above the development P90, 63 out-of-sample days),
-  the linear correction beats NESO (RMSE 812 vs 877 MW) and is nearly unbiased (mean error
-  −35 MW). This is an exploratory, post hoc check on already-scored data.
-- **Economic robustness:** across 60 cost scenarios (peak threshold × shortage penalty ×
-  reserve price), the linear model is at least as cheap as NESO in **49**. It loses only when
-  reserves target the most extreme peaks (P95).
-- **Calibrated uncertainty:** the 90% split-conformal interval covers 91.6% of holdout days and
-  is 6% narrower than the equivalent NESO interval.
-- **What didn't work:** a risk-aware reserve rule tuned on walk-forward data changed no holdout
-  decision. Tail reserves need a quantile model, which is the natural next step.
-- **Formal follow-up tests** (`scripts/research_tests.R`, same predictions):
-  - The **model confidence set** (Hansen–Lunde–Nason, 90%, block bootstrap) keeps only the
-    linear model on all 1,005 out-of-sample days. On the 285-day holdout alone it cannot
-    separate linear from NESO.
-  - A **Giacomini–White** test with ex-ante instruments (winter, NESO forecast above P90, the
-    loss gap 23 days earlier) finds **no stable conditional pattern**: the peak-day coefficient changes sign between
-    walk-forward and holdout data. Together with the ex-ante peak-day check above, there is no
-    evidence that NESO is better on peak days.
+Where the gain comes from. The linear model's RMSE is about 7% lower than NESO's in winter
+(November to March) and at weekends, when NESO's error is largest.
+
+Peak days chosen in advance. An earlier version of this README said NESO is better on peak
+days, based on the 11 holdout days with the highest actual demand. That selects on the
+outcome. Choosing peak days ex ante instead, as out-of-sample days on which NESO's forecast
+exceeds the 90th percentile of its development-sample values (73 days), the linear
+correction beats NESO (RMSE 825 vs 923 MW), with a mean error of -69 MW (a slight
+over-forecast). This is also an exploratory check on already-scored data
+(`scripts/energy_peak_day_power.R`).
+
+Economic robustness. Across 60 cost scenarios (peak threshold, shortage penalty and reserve
+price), the linear model is at least as cheap as NESO in 49. It loses mainly when reserves
+target the most extreme peaks (the 95th percentile threshold).
+
+Uncertainty. The 90% split-conformal interval around the linear forecast covers 91.6% of
+holdout days and is 6% narrower than the equivalent interval around NESO's forecast.
+
+What did not work. A risk-aware reserve rule tuned on walk-forward data changed no holdout
+decision; tail reserves need a quantile model.
+
+Formal follow-up tests (`scripts/research_tests.R`, same predictions). The 90% model
+confidence set (Hansen, Lunde and Nason 2011, block bootstrap) keeps only the linear model on
+all 1,005 out-of-sample days, but on the 285-day holdout alone it cannot separate linear from
+NESO. A Giacomini-White test with ex-ante instruments (winter, NESO forecast above its 90th
+percentile, and the loss gap 23 days earlier) finds no stable conditional pattern: the
+peak-day coefficient changes sign between walk-forward and holdout data. Together with the
+ex-ante peak-day check, there is no evidence that NESO is better on peak days.
 
 <p>
   <img src="reports/figures/real_research/07-energy-regimes.png" width="49%" alt="Error by regime">
   <img src="reports/figures/real_research/08-reserve-sensitivity.png" width="49%" alt="Reserve-cost sensitivity">
 </p>
 
-**Multi-asset signals (cost-aware, one-bar delay, 10% vol target)**
+### Protocol v3: conformal updating from provisional data (in progress)
+
+Protocol v3 ([config/protocol_v3.yml](config/protocol_v3.yml),
+[reports/V3_PROVISIONAL_FEEDBACK.md](reports/V3_PROVISIONAL_FEEDBACK.md)) updates adaptive
+conformal intervals from provisional demand outturn, available the next day, and replaces each
+provisional contribution with the settled value when it arrives about three weeks later. The
+report proves a coverage bound for this corrected update under arbitrary revisions. On 630 GB
+walk-forward development days, the corrected and debiased variants both pass the
+pre-registered Gate B: the mean absolute gap between rolling 90-day coverage and 90% is 0.0266
+and 0.0255 against 0.0275 for waiting for settled data. The margins are small and were not
+tested for significance, the metric is noisy (the uncorrected provisional regime scored best
+on it), and reserve decisions show no gain. A one-shot fresh test on November 2026 to March
+2027 is pre-registered and has not yet been scored.
+
+### Multi-asset signals (cost-aware, one-bar delay, 10% volatility target)
 
 | Signal | Development Sharpe | Holdout Sharpe | Holdout max drawdown |
 |---|---:|---:|---:|
@@ -124,45 +162,39 @@ outcome, not evidence against the gain (exploratory check, post hoc).
 | Defensive | -0.05 | 0.39 | -7.88% |
 | Composite | -0.38 | 0.40 | -4.09% |
 
-This is an honest negative result: **no registered multi-asset hypothesis survives
-Benjamini–Hochberg correction**, and trend loses money in both samples. Two overfitting
-checks (`scripts/research_tests.R`) confirm it:
-- **Deflated Sharpe ratio:** the composite's 0.40 holdout Sharpe has a deflated Sharpe of
-  0.44, so it is not distinguishable from the best of 5 random signals. Even the best holdout
-  signal (value, 1.02) only reaches 0.66, below the usual 0.95 bar.
-- **Probability of backtest overfitting** (CSCV, 5 signals × 3 scalings, 252 splits): **56%**
-  on development data. The in-sample winner loses money out of sample in 75% of splits, so
-  choosing a signal on 2022–2024 performance would have been worse than a coin flip.
+This is a negative result. No registered multi-asset hypothesis survives Benjamini-Hochberg
+correction, and trend loses money in both samples. Two overfitting checks in
+`scripts/research_tests.R` agree. The composite's 0.40 holdout Sharpe ratio has a deflated
+Sharpe ratio of 0.44, so it is not distinguishable from the best of five random signals; even
+the best holdout signal (value, 1.02) reaches only 0.66, below the usual 0.95 threshold. The
+probability of backtest overfitting (combinatorially symmetric cross-validation, 5 signals
+times 3 scalings, 252 splits) is 56% on development data, and the in-sample winner loses money
+out of sample in 75% of splits, so choosing a signal on 2022-2024 performance would have done
+worse than a coin flip.
 
 <p>
   <img src="reports/figures/real_research/03-energy-models.png" width="49%" alt="Energy model comparison">
   <img src="reports/figures/real_research/01-composite-growth.png" width="49%" alt="Composite growth">
 </p>
 
-### What this project demonstrates
+## Methods and implementation
 
-- **Systematic research discipline:** point-in-time joins with row-level publication-lag
-  assertions, a frozen protocol, a one-shot holdout guard, walk-forward preprocessing
-  fitted inside each training window, and multiple-testing control with rejected ideas logged.
-- **Energy and commodities:** working with real NESO demand, timestamped day-ahead forecasts
-  and archived weather forecasts, then turning forecast error into a reserve-cost decision.
-- **Cost-aware portfolios:** spread, fees, square-root impact, participation caps, vol
-  scaling, risk parity, constrained mean-variance, expected shortfall and stress scenarios.
-- **Execution engineering:** a C++20 market/limit/TWAP/VWAP simulator exposed to R via
-  registered `.Call` and to Python via a JSON subprocess, with differential tests.
-- **Engineering hygiene:** a dependency-free R package that passes `R CMD check` with no
-  errors, warnings or notes, plus CI.
-
-## Why R
-
-The full research layer is implemented as a standard R package. The interpretable ML
-challenger is gradient boosting over decision stumps implemented in base R, so the
-model and its feature contributions remain inspectable. The execution engine is pure
-C++20 and is exposed to R through a registered native `.Call` interface.
+The research layer is a standard R package with no dependencies beyond base R, so every model
+and test is inspectable. It includes point-in-time joins with row-level publication-lag
+assertions, walk-forward preprocessing fitted inside each training window, a frozen protocol
+with a one-shot holdout guard, cost-aware backtests (spread, fees, square-root impact,
+participation caps, volatility scaling), portfolio construction (risk parity and constrained
+mean-variance), expected shortfall and stress scenarios, conformal and quantile forecasts, and
+forecast-comparison tests (Diebold-Mariano, Giacomini-White, model confidence set, deflated
+Sharpe ratio, probability of backtest overfitting). The execution engine is plain C++20 with
+differential tests against an R reference implementation. The package passes
+`R CMD check --no-manual` with status OK, and CI runs the unit tests, the real-data
+acceptance audit on the committed evidence tables, and the package check.
 
 ## Reproduce
 
-Requires R >= 4.3 and a C++20-capable compiler (Rtools on Windows).
+Requires R >= 4.3 and a C++20 compiler (Rtools 4.5 on Windows). The paper build also needs
+Python 3 with the packages in `requirements-report.txt`.
 
 ```sh
 R CMD INSTALL .
@@ -172,82 +204,42 @@ Rscript tests/run_all.R
 Rscript tests/real_acceptance.R
 ```
 
-Windows PowerShell (finds R and Rtools itself, reuses the frozen snapshot unless
-`-Download` is passed):
+`scripts/reproduce.ps1` (Windows, finds R and Rtools itself and reuses the frozen snapshot
+unless `-Download` is passed) and `scripts/reproduce.sh` (Linux and macOS) run the full chain,
+including the significance, robustness and research-test scripts, the EDA, the charts and the
+PDF.
 
-```powershell
-./scripts/reproduce.ps1
-```
+Raw upstream files are downloaded to `data/raw/real/` and are not redistributed; their hashes
+and manifests are committed under `data/raw/`. Because the holdout guard files are committed,
+re-running `scripts/reproduce_real.R` reuses the committed holdout predictions rather than
+re-scoring the holdout. Upstream data can be revised, so a fresh download may not match the
+committed hashes exactly.
 
-Linux/macOS:
-
-```bash
-./scripts/reproduce.sh
-```
-
-The pipeline verifies data hashes, builds point-in-time features, freezes the research
-protocol before touching the holdout, compares naive/technical/linear/boosted models,
-runs cost-aware portfolios, passes a sample parent order through the execution engine,
-and writes CSV/Markdown artifacts to `outputs/`.
-
-The recruiter-facing, visually verified real-data paper is
-[reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf).
-Its charts and tables are regenerated with `scripts/build_real_charts.R` and
-`scripts/build_real_research_paper.py`. The latter only lays out the PDF, while all research
-calculations remain in R.
-
-The synthetic-fixture EDA (offline test data only) runs with:
-
-```sh
-Rscript scripts/run_eda.R
-```
-
-It produces the [synthetic EDA report](reports/synthetic/EDA_REPORT.md), nine diagnostic figures, and
-versioned CSV evidence under `outputs/eda/`. The EDA is explicitly treated as a
-post-freeze descriptive audit so it cannot silently reopen the final holdout.
-
-For the complete real-data lab, run:
-
-```sh
-Rscript scripts/download_real_data.R
-Rscript scripts/reproduce_real.R
-Rscript scripts/run_real_eda.R
-```
-
-This creates the two complete research tracks, [the real research report](reports/REAL_RESEARCH_REPORT.md),
-[the EDA report](reports/REAL_DATA_EDA_REPORT.md), execution evidence, source/licence
-metadata, and normalized frozen panels for 2022–2025. Raw upstream files are downloaded
-locally and are not required to be redistributed with the repository. `scripts/reproduce.R`
-and the synthetic EDA remain only as deterministic offline fixtures.
-
-Run the dependency-free R acceptance suite from source with:
+The unit tests can also be run from source without installing the package:
 
 ```r
 source("tests/run_all.R")
 ```
 
-For a manually linked DLL, `tests/native_manual.R` performs exact native/reference
-differential checks when `SEL_NATIVE_DLL` points to the compiled library. Normal package
-checks exercise the installed native symbol through `tests/run_all.R`.
+The synthetic fixture and its EDA (`scripts/generate_sample_data.R`, `scripts/reproduce.R`,
+`scripts/run_eda.R`) are offline tests only; their report is in
+[reports/synthetic/](reports/synthetic/README.md).
 
-## Research clock and leakage controls
+## Research clock and leakage controls (real-data energy track)
 
-- Daily decisions are formed after the close on day *t* and executed on day *t+1*.
-- Market features have a one-observation availability lag.
-- Weather forecasts are assumed available at 18:00 local time for next-day delivery.
-- Gas settlement has a one-day publication lag. Load actuals have a two-day lag.
-- Every walk-forward window fits imputation, scaling, and feature screening only on
-  its own training sample.
-- The final 20% chronological holdout is evaluated by a one-shot function that writes
-  a protocol fingerprint and refuses a second evaluation unless explicitly reset.
+- The forecast for delivery day t+1 is formed on day t, after NESO publishes its day-ahead
+  forecast and the archived weather forecast for day t+1 is available.
+- Settled NESO demand is treated as available 22 days after the delivery day, because NESO
+  publishes historic demand about 21 days in arrears. Demand features therefore use lags of
+  23, 30 and 37 days, and a 28-day mean ending 23 days back.
+- Multi-asset features use a one-observation availability lag, and trades execute one bar
+  after the signal.
+- Imputation, scaling and feature screening are refitted on each walk-forward training window.
+- The final 20% of each sample is a chronological holdout scored by a function that writes a
+  protocol fingerprint and refuses a second evaluation unless explicitly reset.
 
-## Strategy and risk accounting
-
-Net returns include half-spread, fees, nonlinear market impact, a participation/capacity
-limit, turnover, and delayed execution. Portfolio choices include volatility scaling,
-inverse-volatility risk parity, and box-constrained projected mean-variance. Outputs
-include exposure, drawdown, historical expected shortfall, factor attribution, stress
-scenarios, subperiod dispersion, and Benjamini-Hochberg adjusted research results.
+The synthetic fixture uses a different, shorter clock (two-day load lag, one-day gas
+settlement lag); gas prices appear only there, and the real-data model has no gas feature.
 
 ## Repository map
 
@@ -255,22 +247,28 @@ scenarios, subperiod dispersion, and Benjamini-Hochberg adjusted research result
 R/                    research, models, backtest, portfolio and analytics modules
 src/                  C++20 engine and native R interface
 execution_engine/     standalone CMake target and CLI example
-config/               universe, features, costs and frozen experiment protocol
-data/raw/sample/      immutable synthetic test fixture
-data/raw/real/        locally downloaded authoritative source snapshots
-reports/              real-data paper/report, protocol, cards and limitations
-reports/synthetic/    synthetic-fixture paper, EDA and audit (not performance claims)
+config/               universe, features, costs and frozen research protocols (v2, v3)
+data/raw/             data manifests and hashes; real snapshots are downloaded locally
+data/raw/sample/      synthetic test fixture
+reports/              real-data paper and report, protocols, data/model cards, limitations
+reports/synthetic/    synthetic-fixture paper, EDA and audit (not results)
 outputs/real*/        committed real-data evidence tables (CSV)
-tests/                base-R unit and acceptance tests, including deliberate leakage
-scripts/              data download, reproduction, charts, paper and significance test
+tests/                base-R unit and acceptance tests, including deliberate leakage cases
+scripts/              data download, reproduction, robustness and significance tests, charts
 python/               dependency-free Python interface to the C++ execution engine
+notebooks/            R Markdown walk-throughs of the synthetic fixture
 app/                  optional Shiny dashboard over the synthetic fixture
 ```
 
-## Honest limitations
+## Limitations
 
-This is a research/portfolio artifact, not a production trading system. FRED inputs
-are market proxies rather than executable total-return instruments. Borrow, queue
-position, venue fragmentation, partial exchange outages, tax, and derivatives margin
-are not modeled. See `reports/LIMITATIONS.md` and
-`reports/MODEL_CARD.md` before interpreting any result.
+This is a research project, not a production trading or dispatch system. The FRED series are
+market proxies rather than executable total-return instruments. Reserve costs and penalties
+are scenario inputs, not observed market prices. Borrow, queue position, venue fragmentation,
+exchange outages, tax and derivatives margin are not modelled. Several of the energy checks
+above are post hoc and labelled as such. See [reports/LIMITATIONS.md](reports/LIMITATIONS.md)
+and [reports/MODEL_CARD.md](reports/MODEL_CARD.md) before interpreting any result.
+
+## Licence
+
+MIT; see [LICENSE](LICENSE).

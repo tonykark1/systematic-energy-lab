@@ -1,0 +1,8 @@
+"item","value","note"
+"ex_ante_peak_threshold_mw",40981.1,"P90 of NESO peak forecast over development rows"
+"ex_ante_peak_days",73,"walk-forward + holdout days"
+"ex_ante_peak_rmse_linear_mw",824.836006959934,""
+"ex_ante_peak_rmse_neso_mw",922.674826586506,""
+"ex_ante_peak_mean_error_linear_mw",-68.9730746486659,"actual minus forecast; negative = over-forecast"
+"holdout_dm_power_two_sided_5pct",0.198943555673505,"normal approximation at observed mean loss gap, Newey-West variance"
+"holdout_days_for_80pct_power",1814,""

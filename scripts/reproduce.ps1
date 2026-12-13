@@ -47,6 +47,7 @@ try {
   Invoke-Step "Rscript.exe" @("scripts/reproduce_real.R")
   Invoke-Step "Rscript.exe" @("scripts/holdout_significance.R")
   Invoke-Step "Rscript.exe" @("scripts/energy_robustness.R")
+  Invoke-Step "Rscript.exe" @("scripts/energy_peak_day_power.R")
   Invoke-Step "Rscript.exe" @("scripts/energy_probabilistic_dev.R")
   Invoke-Step "Rscript.exe" @("scripts/research_tests.R")
   # The fresh 2026 test needs the local 2026 snapshot (download_real_data.R --tag 2026); it reuses the one-shot score.

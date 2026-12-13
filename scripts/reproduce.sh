@@ -13,6 +13,7 @@ fi
 Rscript scripts/reproduce_real.R
 Rscript scripts/holdout_significance.R
 Rscript scripts/energy_robustness.R
+Rscript scripts/energy_peak_day_power.R
 Rscript scripts/energy_probabilistic_dev.R
 Rscript scripts/research_tests.R
 # The fresh 2026 test needs the local 2026 snapshot; it reuses the one-shot score.

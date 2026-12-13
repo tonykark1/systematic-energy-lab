@@ -22,3 +22,4 @@
 ^tests/real_acceptance\.R$
 ^tests/native_manual\.R$
 ^\.gitattributes$
+^\.git$

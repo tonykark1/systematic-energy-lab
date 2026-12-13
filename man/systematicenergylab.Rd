@@ -31,6 +31,7 @@
 \alias{walk_forward_predict}
 \alias{walk_forward_splits}
 \alias{adaptive_conformal}
+\alias{adaptive_conformal_feedback}
 \alias{conformal_quantiles}
 \alias{fit_quantile_linear}
 \alias{interval_score}
@@ -50,7 +51,7 @@ Public functions for point-in-time feature construction, fold-local preprocessin
 walk-forward baseline and boosted-stump comparison, cost-aware portfolio analysis,
 risk reporting, data-integrity checks, native C++20 execution simulation, and
 probabilistic forecasting utilities (quantile regression averaging, split and adaptive
-conformal intervals, pinball and interval scores, and a newsvendor reserve rule), and
+conformal intervals, adaptive conformal updating with provisional-then-settled feedback, pinball and interval scores, and a newsvendor reserve rule), and
 forecast-comparison and overfitting tests (Giacomini-White, model confidence set,
 deflated Sharpe ratio, probability of backtest overfitting).
 }

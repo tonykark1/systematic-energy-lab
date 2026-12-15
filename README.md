@@ -1,6 +1,7 @@
 # Systematic Multi-Asset and Energy Research and Execution Lab (R/C++20)
 
 [![R-CMD-check](https://github.com/tonykark1/systematic-energy-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tonykark1/systematic-energy-lab/actions/workflows/ci.yml)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/systematic-energy-lab/main/.github/badges/coverage.json)](scripts/coverage.R)
 
 This repository is an R package and a set of scripts for leakage-controlled forecasting and
 signal research on public data. It has two tracks that share one evaluation protocol
@@ -22,6 +23,51 @@ separate 2026 snapshot. A deterministic synthetic dataset is kept only as an off
 fixture, and no synthetic output is presented as a result. The full write-up is
 [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf), with the Markdown version
 in [reports/REAL_RESEARCH_REPORT.md](reports/REAL_RESEARCH_REPORT.md).
+
+## Quick start
+
+From a clone, after `R CMD INSTALL .` (R >= 4.3 and a C++20 compiler). This uses only the
+committed evidence tables, so no data download is needed:
+
+```r
+library(systematicenergylab)
+
+# Frozen 2025 holdout: next-day GB peak demand (MW), 285 days x 5 models
+p <- read.csv("outputs/real/energy_holdout_predictions.csv")
+rmse <- with(p, tapply(actual - prediction, model, function(e) sqrt(mean(e^2))))
+round(sort(rmse))
+
+# Which models cannot be told apart from the best? (block-bootstrap model confidence set)
+sq <- sapply(split(p, p$model), function(d) (d$actual - d$prediction)^2)
+model_confidence_set(sq, alpha = 0.10)[, c("model", "mcs_p_value", "in_mcs")]
+
+# 90% adaptive conformal interval when the settled outcome arrives 23 days late,
+# seeded with residuals from the pre-holdout walk-forward folds
+wf  <- read.csv("outputs/real/energy_walk_forward_predictions.csv")
+res <- with(wf[wf$model == "linear", ], actual - prediction)
+lin <- p[p$model == "linear", ]
+aci <- adaptive_conformal_feedback(lin$prediction, settled = lin$actual, history = res,
+                                   regime = "delayed", delay = 23, alpha = 0.10)
+mean(aci$covered)
+```
+
+Output (R 4.6.1):
+
+```text
+        linear  neso_official boosted_stumps      technical          naive 
+           687            712           1238           4198           5356 
+           model mcs_p_value in_mcs
+1 boosted_stumps       0.000  FALSE
+2         linear       1.000   TRUE
+3          naive       0.000  FALSE
+4  neso_official       0.291   TRUE
+5      technical       0.000  FALSE
+[1] 0.9087719
+```
+
+The linear correction has the lowest holdout RMSE, but on 285 days the model confidence set
+cannot separate it from NESO's own forecast, and the interval updated only with settled data
+still covers about 91% of days.
 
 ## Main findings
 
@@ -176,6 +222,24 @@ worse than a coin flip.
   <img src="reports/figures/real_research/03-energy-models.png" width="49%" alt="Energy model comparison">
   <img src="reports/figures/real_research/01-composite-growth.png" width="49%" alt="Composite growth">
 </p>
+
+## Validation findings
+
+Scope and intended use: research on public data and a demonstration of leakage-controlled
+evaluation, not a production trading or grid-dispatch system. See
+[Limitations](#limitations) before relying on any number.
+
+| ID | Area | Finding | Severity | Status | Evidence |
+|---|---|---|---|---|---|
+| F1 | Energy intervals | The 2026 adaptive conformal intervals were updated with same-day settled demand, which the data rule treats as unavailable for about 21 days, so their 90.4% coverage is an optimistic upper bound | High | Mitigated: disclosed, and protocol v3 studies real-time updating | [Fresh 2026 test](#fresh-2026-test), [V3 report](reports/V3_PROVISIONAL_FEEDBACK.md) |
+| F2 | Energy peak days | The claim that NESO is better on peak days selected days on the outcome | Medium | Fixed: replaced by an ex-ante check (73 days, RMSE 825 vs 923 MW) | `scripts/energy_peak_day_power.R`, `outputs/real/energy_peak_day_power.csv` |
+| F3 | Energy point forecast | The 285-day holdout has about 20% power, so the 25 MW gain over NESO (DM p = 0.27) cannot be confirmed | Medium | Open, accepted: disclosed | `scripts/energy_peak_day_power.R` |
+| F4 | Energy point forecast | The gain over NESO mostly disappears on fresh 2026 data (745 vs 754 MW, p = 0.67) | Medium | Open, accepted | `outputs/real/fresh_2026_point_scores.csv` |
+| F5 | Energy quantiles | Quantile regression averaging failed its development gate | Medium | Mitigated: used only inside the newsvendor rule, not reported as a probabilistic forecast | `outputs/real/v2_gate_b.csv` |
+| F6 | Multi-asset | No signal survives Benjamini-Hochberg correction; PBO 56%, composite deflated Sharpe 0.44 | High for any trading use | Open, accepted: reported as a negative result | `outputs/real/multi_asset_pbo.csv`, `outputs/real/multi_asset_deflated_sharpe.csv` |
+| F7 | Challenger model | The boosted-stump challenger is small and untuned | Low | Open, accepted: its loss is not read as evidence against tree ensembles | [Holdout table](#energy-final-holdout-2022-2025-snapshot-n--285-days) |
+| F8 | Reproducibility | Live upstream data can be revised, so a fresh download may not match the frozen snapshot | Low | Mitigated: hashes committed, live reproduction runs in CI only on manual request | `data/raw/real_data_hashes.csv`, `.github/workflows/ci.yml` |
+| F9 | Package | A missing help alias for `adaptive_conformal_feedback` caused an `R CMD check` warning | Low | Fixed | `man/systematicenergylab.Rd`, CI `R CMD check` |
 
 ## Methods and implementation
 

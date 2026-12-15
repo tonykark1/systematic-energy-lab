@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "systematicenergylab: Leakage-Controlled Multi-Asset and Energy Research Lab"
+type: software
+authors:
+  - family-names: Karkantzelis
+    given-names: Tony
+version: 0.1.0
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/tonykark1/systematic-energy-lab"
+keywords:
+  - electricity demand forecasting
+  - conformal prediction
+  - forecast evaluation
+  - systematic trading
+  - R
+  - C++
+abstract: >-
+  An R package with a C++20 execution engine for leakage-controlled forecasting and signal
+  research on public data: next-day GB peak demand with reserve-procurement decisions, a
+  cost-aware multi-asset signal study, and online conformal calibration from provisional,
+  later revised outcomes.

@@ -27,6 +27,25 @@ jobs:
           R CMD build .
           R CMD check --no-manual systematicenergylab_*.tar.gz
 
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Install covr
+        run: Rscript -e 'install.packages("covr")'
+      - name: Measure test coverage
+        run: |
+          Rscript scripts/generate_sample_data.R
+          Rscript scripts/coverage.R
+      - name: Compare with the committed badge
+        run: |
+          git diff --exit-code .github/badges/coverage.json \
+            || echo "::warning::Coverage differs from the committed badge; rerun scripts/coverage.R and commit .github/badges/coverage.json"
+
   reproduce-real:
     # Live upstream data can be revised, so this runs only on manual request.
     if: github.event_name == 'workflow_dispatch' && inputs.reproduce_real

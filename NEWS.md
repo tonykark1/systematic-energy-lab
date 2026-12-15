@@ -22,6 +22,9 @@ First tagged release. Results and protocols are frozen as of this version.
 - C++20 execution simulator exposed through `.Call` and a Python JSON interface, with
   differential tests against an R reference.
 - 27 base-R unit tests plus a real-data acceptance audit; `R CMD check` and a coverage job in CI.
+- External cross-checks: the holdout Diebold-Mariano test matches statsmodels exactly; MAPIE
+  split-conformal coverage differs by up to 1.4 points because it builds symmetric intervals.
+- Execution-engine timing table against the base-R reference.
 
 ## Corrections made before this release
 - Adaptive conformal coverage in the 2026 test (90.4%) used same-day settled demand and is an

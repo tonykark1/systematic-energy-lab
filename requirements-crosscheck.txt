@@ -1,0 +1,6 @@
+mapie==1.6.0
+scikit-learn==1.10.0
+statsmodels==0.15.0
+numpy
+pandas
+scipy

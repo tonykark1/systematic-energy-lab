@@ -24,6 +24,16 @@ fixture, and no synthetic output is presented as a result. The full write-up is
 [reports/REAL_RESEARCH_PAPER.pdf](reports/REAL_RESEARCH_PAPER.pdf), with the Markdown version
 in [reports/REAL_RESEARCH_REPORT.md](reports/REAL_RESEARCH_REPORT.md).
 
+## Model card
+
+| | |
+|---|---|
+| Purpose | Next-day GB national peak-demand forecast (a linear correction of NESO's day-ahead forecast) and a reserve-procurement rule that turns forecast uncertainty into a cost-based decision. A multi-asset signal study runs on the same evaluation protocol. |
+| Not for | Live grid dispatch, trading or price forecasting. It forecasts demand, not prices, and the multi-asset signals are a negative result. |
+| Key assumptions | Settled demand is available 22 days after delivery, NESO's forecast and archived weather forecasts are available at decision time, reserve costs and penalties are scenario inputs, and FRED series are proxies for tradable instruments. |
+| Known weaknesses | The holdout has about 20% power, the gain over NESO is not significant on the holdout or on fresh 2026 data, all data come from one 2022-2026 regime, the 2026 adaptive interval coverage is an optimistic upper bound, and the boosted-stump challenger is untuned. See [Validation findings](#validation-findings). |
+| Headline metrics | Holdout RMSE 687 vs 712 MW for NESO (DM p = 0.27, n = 285). Fresh 2026: 745 vs 754 MW (p = 0.67). The newsvendor reserve rule was cheaper in 51 of 60 cost scenarios on 2026 data and dearer in none. The 90% split-conformal interval covered 91.6% of holdout days. |
+
 ## Quick start
 
 From a clone, after `R CMD INSTALL .` (R >= 4.3 and a C++20 compiler). This uses only the
@@ -240,6 +250,41 @@ evaluation, not a production trading or grid-dispatch system. See
 | F7 | Challenger model | The boosted-stump challenger is small and untuned | Low | Open, accepted: its loss is not read as evidence against tree ensembles | [Holdout table](#energy-final-holdout-2022-2025-snapshot-n--285-days) |
 | F8 | Reproducibility | Live upstream data can be revised, so a fresh download may not match the frozen snapshot | Low | Mitigated: hashes committed, live reproduction runs in CI only on manual request | `data/raw/real_data_hashes.csv`, `.github/workflows/ci.yml` |
 | F9 | Package | A missing help alias for `adaptive_conformal_feedback` caused an `R CMD check` warning | Low | Fixed | `man/systematicenergylab.Rd`, CI `R CMD check` |
+
+## Independent cross-checks
+
+Two headline numbers were recomputed with standard external libraries from the same committed
+prediction tables (`python scripts/external_crosscheck.py`, packages in
+`requirements-crosscheck.txt`, results in `outputs/real/external_crosscheck.csv`).
+
+| Number | Project | External | Difference | Library |
+|---|---:|---:|---:|---|
+| Holdout DM statistic, linear vs NESO | -1.1088 | -1.1088 | < 1e-4 | statsmodels 0.15 (OLS on a constant, Newey-West HAC, lag 5, same HLN factor) |
+| Holdout DM p-value, two-sided | 0.2685 | 0.2685 | < 1e-4 | statsmodels 0.15 |
+| 90% split-conformal coverage, linear | 91.6% | 92.3% | +0.7 pts | MAPIE 1.6 `SplitConformalRegressor` (prefit) |
+| 90% split-conformal coverage, NESO | 90.2% | 91.2% | +1.1 pts | MAPIE 1.6 |
+| 80% / 95% coverage, both models | | | -1.1 to +1.4 pts | MAPIE 1.6 |
+
+The Diebold-Mariano test matches exactly. The coverage figures differ by up to 1.4 points
+because the methods differ: the project uses an equal-tailed interval (separate lower and upper
+residual quantiles), while MAPIE's default absolute-residual score gives a symmetric interval
+with a finite-sample quantile. Recomputing the project's equal-tailed rule with numpy reproduces
+all six project coverages and widths exactly, so the gap comes from the interval
+construction, not from the data or the code. Both versions cover at least their nominal level
+at 90%.
+
+Execution engine timing (`Rscript scripts/execution_timing.R`, VWAP buy order on synthetic
+bars, median of 5 runs, R 4.6.1 on a Windows laptop; scale only):
+
+| Bars | C++20 engine (ms) | Base-R reference (ms) | Fills and summary identical |
+|---:|---:|---:|---|
+| 1,000 | 0.06 | 250 | yes |
+| 10,000 | 0.65 | 2,480 | yes |
+| 100,000 | 4.5 | 27,760 | yes |
+
+The base-R reference is a plain loop kept for differential testing, not an optimised R
+implementation, so the speed ratio says little beyond "the compiled engine is fast enough for
+large backtests".
 
 ## Methods and implementation
 

@@ -24,3 +24,4 @@
 ^\.gitattributes$
 ^\.git$
 ^CITATION\.cff$
+^requirements-crosscheck\.txt$

@@ -15,19 +15,19 @@ First tagged release. Results and protocols are frozen as of this version.
 
 ## Multi-asset track
 - Trend, carry, value and defensive signals with costs and a one-bar delay. Negative result:
-  no signal survives Benjamini-Hochberg correction; PBO 56%, deflated Sharpe 0.44 for the
-  composite.
+  no signal survives Benjamini-Hochberg correction, with PBO 56% and a deflated Sharpe of
+  0.44 for the composite.
 
 ## Engineering
 - C++20 execution simulator exposed through `.Call` and a Python JSON interface, with
   differential tests against an R reference.
-- 27 base-R unit tests plus a real-data acceptance audit; `R CMD check` and a coverage job in CI.
-- External cross-checks: the holdout Diebold-Mariano test matches statsmodels exactly; MAPIE
+- 27 base-R unit tests plus a real-data acceptance audit, with `R CMD check` and a coverage job in CI.
+- External cross-checks: the holdout Diebold-Mariano test matches statsmodels exactly. MAPIE
   split-conformal coverage differs by up to 1.4 points because it builds symmetric intervals.
 - Execution-engine timing table against the base-R reference.
 
 ## Corrections made before this release
 - Adaptive conformal coverage in the 2026 test (90.4%) used same-day settled demand and is an
-  optimistic upper bound; disclosed and studied by protocol v3.
+  optimistic upper bound. It is disclosed and studied by protocol v3.
 - An outcome-selected "NESO is better on peak days" claim was replaced by an ex-ante check
   (73 days, RMSE 825 vs 923 MW).

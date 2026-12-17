@@ -6,11 +6,11 @@
 
 ## Provenance and licence
 
-`scripts/download_real_data.R` queries stable official endpoints. `data/raw/real_data_manifest.csv` records source, licence, retrieval time, and frozen dates; `real_data_hashes.csv` records raw SHA-256 hashes. NESO files use the NESO Open Data Licence, Open-Meteo is attributed under CC BY 4.0, and FRED retains source-specific citations. Raw upstream downloads are ignored by Git and rebuilt locally.
+`scripts/download_real_data.R` queries stable official endpoints. `data/raw/real_data_manifest.csv` records source, licence, retrieval time, and frozen dates, and `real_data_hashes.csv` records raw SHA-256 hashes. NESO files use the NESO Open Data Licence, Open-Meteo is attributed under CC BY 4.0, and FRED retains source-specific citations. Raw upstream downloads are ignored by Git and rebuilt locally.
 
 ## Timing contract
 
-Market observations are lagged one bar. Energy decisions occur at 23:00 UTC before target day. Open-Meteo uses `temperature_2m_previous_day1`; NESO forecast timestamps must precede the target. Actual load uses a conservative 23-day lag for the stated 21-day publication delay. Row-level point-in-time assertions enforce these rules.
+Market observations are lagged one bar. Energy decisions occur at 23:00 UTC before target day. Open-Meteo uses `temperature_2m_previous_day1`, and NESO forecast timestamps must precede the target. Actual load uses a conservative 23-day lag for the stated 21-day publication delay. Row-level point-in-time assertions enforce these rules.
 
 ## Test fixture
 

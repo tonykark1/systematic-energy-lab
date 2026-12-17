@@ -18,7 +18,7 @@
   existing predictions only.
 - The linear correction under-forecasts the most extreme peaks: on the 11 highest-demand
   holdout days NESO is more accurate, and NESO is cheaper for P95 reserve rules.
-- The snapshot covers a single 2022-2025 regime (post-2021 energy-price shock, rate hikes);
+- The snapshot covers a single 2022-2025 regime (post-2021 energy-price shock, rate hikes), so
   results may not transfer to other regimes.
 - The energy track forecasts physical peak demand and a reserve decision. It does not
   forecast or trade power or gas prices.

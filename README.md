@@ -179,7 +179,7 @@ Uncertainty. The 90% split-conformal interval around the linear forecast covers 
 holdout days and is 6% narrower than the equivalent interval around NESO's forecast.
 
 What did not work. A risk-aware reserve rule tuned on walk-forward data changed no holdout
-decision; tail reserves need a quantile model.
+decision. Tail reserves need a quantile model.
 
 Formal follow-up tests (`scripts/research_tests.R`, same predictions). The 90% model
 confidence set (Hansen, Lunde and Nason 2011, block bootstrap) keeps only the linear model on
@@ -221,7 +221,7 @@ on it), and reserve decisions show no gain. A one-shot fresh test on November 20
 This is a negative result. No registered multi-asset hypothesis survives Benjamini-Hochberg
 correction, and trend loses money in both samples. Two overfitting checks in
 `scripts/research_tests.R` agree. The composite's 0.40 holdout Sharpe ratio has a deflated
-Sharpe ratio of 0.44, so it is not distinguishable from the best of five random signals; even
+Sharpe ratio of 0.44, so it is not distinguishable from the best of five random signals. Even
 the best holdout signal (value, 1.02) reaches only 0.66, below the usual 0.95 threshold. The
 probability of backtest overfitting (combinatorially symmetric cross-validation, 5 signals
 times 3 scalings, 252 splits) is 56% on development data, and the in-sample winner loses money
@@ -246,7 +246,7 @@ evaluation, not a production trading or grid-dispatch system. See
 | F3 | Energy point forecast | The 285-day holdout has about 20% power, so the 25 MW gain over NESO (DM p = 0.27) cannot be confirmed | Medium | Open, accepted: disclosed | `scripts/energy_peak_day_power.R` |
 | F4 | Energy point forecast | The gain over NESO mostly disappears on fresh 2026 data (745 vs 754 MW, p = 0.67) | Medium | Open, accepted | `outputs/real/fresh_2026_point_scores.csv` |
 | F5 | Energy quantiles | Quantile regression averaging failed its development gate | Medium | Mitigated: used only inside the newsvendor rule, not reported as a probabilistic forecast | `outputs/real/v2_gate_b.csv` |
-| F6 | Multi-asset | No signal survives Benjamini-Hochberg correction; PBO 56%, composite deflated Sharpe 0.44 | High for any trading use | Open, accepted: reported as a negative result | `outputs/real/multi_asset_pbo.csv`, `outputs/real/multi_asset_deflated_sharpe.csv` |
+| F6 | Multi-asset | No signal survives Benjamini-Hochberg correction. PBO 56%, composite deflated Sharpe 0.44 | High for any trading use | Open, accepted: reported as a negative result | `outputs/real/multi_asset_pbo.csv`, `outputs/real/multi_asset_deflated_sharpe.csv` |
 | F7 | Challenger model | The boosted-stump challenger is small and untuned | Low | Open, accepted: its loss is not read as evidence against tree ensembles | [Holdout table](#energy-final-holdout-2022-2025-snapshot-n--285-days) |
 | F8 | Reproducibility | Live upstream data can be revised, so a fresh download may not match the frozen snapshot | Low | Mitigated: hashes committed, live reproduction runs in CI only on manual request | `data/raw/real_data_hashes.csv`, `.github/workflows/ci.yml` |
 | F9 | Package | A missing help alias for `adaptive_conformal_feedback` caused an `R CMD check` warning | Low | Fixed | `man/systematicenergylab.Rd`, CI `R CMD check` |
@@ -274,7 +274,7 @@ construction, not from the data or the code. Both versions cover at least their 
 at 90%.
 
 Execution engine timing (`Rscript scripts/execution_timing.R`, VWAP buy order on synthetic
-bars, median of 5 runs, R 4.6.1 on a Windows laptop; scale only):
+bars, median of 5 runs, R 4.6.1 on a Windows laptop, for scale only):
 
 | Bars | C++20 engine (ms) | Base-R reference (ms) | Fills and summary identical |
 |---:|---:|---:|---|
@@ -318,7 +318,7 @@ unless `-Download` is passed) and `scripts/reproduce.sh` (Linux and macOS) run t
 including the significance, robustness and research-test scripts, the EDA, the charts and the
 PDF.
 
-Raw upstream files are downloaded to `data/raw/real/` and are not redistributed; their hashes
+Raw upstream files are downloaded to `data/raw/real/` and are not redistributed. Their hashes
 and manifests are committed under `data/raw/`. Because the holdout guard files are committed,
 re-running `scripts/reproduce_real.R` reuses the committed holdout predictions rather than
 re-scoring the holdout. Upstream data can be revised, so a fresh download may not match the
@@ -331,7 +331,7 @@ source("tests/run_all.R")
 ```
 
 The synthetic fixture and its EDA (`scripts/generate_sample_data.R`, `scripts/reproduce.R`,
-`scripts/run_eda.R`) are offline tests only; their report is in
+`scripts/run_eda.R`) are offline tests only. Their report is in
 [reports/synthetic/](reports/synthetic/README.md).
 
 ## Research clock and leakage controls (real-data energy track)
@@ -348,7 +348,7 @@ The synthetic fixture and its EDA (`scripts/generate_sample_data.R`, `scripts/re
   protocol fingerprint and refuses a second evaluation unless explicitly reset.
 
 The synthetic fixture uses a different, shorter clock (two-day load lag, one-day gas
-settlement lag); gas prices appear only there, and the real-data model has no gas feature.
+settlement lag). Gas prices appear only there, and the real-data model has no gas feature.
 
 ## Repository map
 
@@ -357,7 +357,7 @@ R/                    research, models, backtest, portfolio and analytics module
 src/                  C++20 engine and native R interface
 execution_engine/     standalone CMake target and CLI example
 config/               universe, features, costs and frozen research protocols (v2, v3)
-data/raw/             data manifests and hashes; real snapshots are downloaded locally
+data/raw/             data manifests and hashes (real snapshots are downloaded locally)
 data/raw/sample/      synthetic test fixture
 reports/              real-data paper and report, protocols, data/model cards, limitations
 reports/synthetic/    synthetic-fixture paper, EDA and audit (not results)
@@ -380,4 +380,4 @@ and [reports/MODEL_CARD.md](reports/MODEL_CARD.md) before interpreting any resul
 
 ## Licence
 
-MIT; see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

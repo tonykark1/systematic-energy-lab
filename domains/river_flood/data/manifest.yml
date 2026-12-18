@@ -1,0 +1,23 @@
+# SHA-256 manifest of the frozen river_flood data snapshot
+created: 2026-12-18 11:50:25.489985
+files:
+  - path: data/raw/nwm_gages.csv
+    sha256: cae5bfb2ab827f54cd1d4018edaab52429d7bcb92092ebaad10da7626dc11d1b
+  - path: data/raw/nwm_mr_mem1_t00z_lead1-7.csv.gz
+    sha256: 47603e0dbeaad32595b5404451c29eb43f2774ab4413c721cc7d5f4bc9196a8f
+  - path: data/raw/sites.csv
+    sha256: 5960ea4686fd35cd9d4f284846a085a6dc4935dda564f9fe15ce325a3f714705
+  - path: data/raw/sites_candidates.csv
+    sha256: 5960ea4686fd35cd9d4f284846a085a6dc4935dda564f9fe15ce325a3f714705
+  - path: data/raw/usgs/dv_1994_2023.csv.gz
+    sha256: affa9444900012e3c732d8d65f410e77e7ae472a85d7dc45af41a520704b74e4
+  - path: data/raw/usgs/iv_hourly_20230925_20261218.csv.gz
+    sha256: 740ece5a2e9e83b156bf19dece168b473a2ab39c8857b0acca49e49241ddaad8
+  - path: data/raw/usgs_site_meta_nwm_gages.csv.gz
+    sha256: 5e0507cb6aaf431d5167ec4d94f463c629285f66dfa42944ecaf13e9f051f902
+  - path: data/processed/panel.csv.gz
+    sha256: 6edfa344d25c385c9c3e7ec5e29b7cdf7d21d4b181b339e51f9663d793c9c340
+  - path: data/processed/site_screening.csv
+    sha256: 4ea2958adf56504561e8dd498108326cf1b44b4807509f9ca2f2e3103f665f59
+  - path: data/processed/sites_final.csv
+    sha256: d472ce5851f935ae8a788061898f126d2cc6371e643ce498fa0448b94f81644c

@@ -1,0 +1,9 @@
+# per-day NWM extraction checkpoints (consolidated into data/raw/nwm_mr_mem1_t00z_lead1-7.csv.gz)
+data/raw/nwm/
+outputs/*.rds
+# hourly USGS IV (17 MB): hashed in data/manifest.yml, re-created by scripts/03_download_usgs.py;
+# the frozen panel (data/processed/panel.csv.gz) holds every value the analysis uses
+data/raw/usgs/iv_hourly_*.csv.gz
+*.tmp.gz
+reports/*_files/
+reports/.quarto/

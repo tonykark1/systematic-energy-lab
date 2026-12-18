@@ -1,0 +1,7 @@
+no_nan_scores: TRUE
+probs_in_unit: TRUE
+quantiles_monotone: TRUE
+raw_qs_equals_mae: TRUE
+embargo_ok: TRUE
+all_methods: TRUE
+sites: 01054000,03599500,05076000,07359002,08383500,14163900

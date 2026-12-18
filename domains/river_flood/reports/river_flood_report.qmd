@@ -1,0 +1,372 @@
+---
+title: "Correcting the National Water Model for high-flow decisions"
+subtitle: "1-7 day probabilistic post-processing at 42 U.S. river gauges, with a cost-loss test of protective action"
+date: 2026-12-18
+author: "systematic-energy-lab · river_flood track"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    fig-dpi: 110
+    css: report.css
+  typst:
+    toc: true
+    papersize: a4
+    margin: {x: 1.8cm, y: 1.8cm}
+    fig-dpi: 150
+execute:
+  echo: false
+  warning: false
+jupyter: python3
+---
+
+```{python}
+#| label: setup
+import pandas as pd, numpy as np, matplotlib.pyplot as plt, matplotlib as mpl
+from pathlib import Path
+T = Path("../outputs/tables")
+r = lambda n: pd.read_csv(T / f"{n}.csv", dtype={"site_no": str, "huc2": str})
+S = r("summary_by_period"); BL = r("summary_by_lead"); DM = r("dm_tests"); DEC = r("decision_value")
+REL = r("reliability"); SITE = r("site_skill"); COV = r("interval_coverage"); ROB = r("robustness_slices")
+MCS = r("mcs"); KGE = r("kge_nse"); GPD = r("gpd_params"); EX = r("example_series"); DRIFT = r("feature_drift")
+sites = pd.read_csv("../data/processed/sites_final.csv", dtype={"site_no": str, "huc2": str})
+import pickle, subprocess
+PRIM, PEX = "qra_B", "qra_A"
+# Okabe-Ito palette, fixed per method across every chart
+COL = {"nwm_raw": "#000000", "nwm_dressed": "#0072B2", "persist_dressed": "#E69F00",
+       "qra_A": "#56B4E9", "qra_B": "#009E73", "qra_B_gpd": "#D55E00"}
+LAB = {"nwm_raw": "NWM (official, deterministic)", "nwm_dressed": "NWM + error dressing",
+       "persist_dressed": "Persistence + dressing", "qra_A": "QRA on NWM only",
+       "qra_B": "QRA, full (primary)", "qra_B_gpd": "QRA full + GPD tail"}
+mpl.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "font.size": 9,
+                     "axes.titlesize": 10, "axes.titleweight": "bold", "legend.frameon": False})
+g = lambda per, m, c: float(S.loc[(S.period == per) & (S.method == m), c].iloc[0])
+pct = lambda x: f"{100*x:.0f}%"
+def dmrow(per, lead, metric, ref):
+    d = DM[(DM.period == per) & (DM.lead == lead) & (DM.metric == metric) & (DM.reference == ref)].iloc[0]
+    return d
+ho_n = int(g("holdout", PRIM, "n"))
+qss_p = g("holdout", PRIM, "qs"); qs_pers = g("holdout", "persist_dressed", "qs"); qs_raw = g("holdout", "nwm_raw", "qs"); qs_dr = g("holdout", "nwm_dressed", "qs")
+sk_pers = 1 - qss_p / qs_pers; sk_raw = 1 - qss_p / qs_raw; sk_dr = 1 - qss_p / qs_dr
+fam = DM[(DM.period == "holdout") & DM.metric.isin(["qs", "brier99"])]
+n_sig = int((fam.p_bh_confirmatory <= 0.05).sum()); n_fam = len(fam)
+d3 = DEC[(DEC.period == "holdout") & (DEC.lead == 3)]
+cov90 = g("holdout", PRIM, "cover90")
+aci = COV[(COV.period == "holdout") & (COV.lead == 0) & COV.interval.str.contains("0.005")].coverage90.iloc[0]
+fr_sk_pers = 1 - g("fresh", PRIM, "qs") / g("fresh", "persist_dressed", "qs")
+fr_sk_raw = 1 - g("fresh", PRIM, "qs") / g("fresh", "nwm_raw", "qs")
+bss_pers = 1 - g("holdout", PEX, "brier99") / g("holdout", "persist_dressed", "brier99")
+bss_raw = 1 - g("holdout", PEX, "brier99") / g("holdout", "nwm_raw", "brier99")
+```
+
+::: {.callout-note appearance="minimal"}
+## Bottom line
+
+{{< include _verdict.md >}}
+:::
+
+## Key numbers {.unnumbered}
+
+```{python}
+#| label: keybox
+kb = pd.DataFrame({
+  "Measure (holdout Oct 2025 - Aug 2026, NWM v3.0, 42 gauges, leads 1-7)": [
+    "Forecast-observation pairs per method",
+    "CRPS skill of corrected forecast vs official NWM",
+    "CRPS skill vs NWM + error dressing",
+    "CRPS skill vs persistence + dressing (hardest benchmark)",
+    "Brier skill, Q99 exceedance, vs official NWM",
+    "Brier skill, Q99 exceedance, vs persistence",
+    "Confirmatory DM tests significant after BH (5%)",
+    "90% interval coverage: QRA / ACI-recalibrated",
+    "Fresh check (NWM v3.1, Aug-Dec 2026): CRPS skill vs NWM / vs persistence"],
+  "Value": [f"{ho_n:,}", pct(sk_raw), pct(sk_dr), pct(sk_pers), pct(bss_raw), pct(bss_pers),
+            f"{n_sig} of {n_fam}", f"{cov90:.1%} / {aci:.1%}", f"{pct(fr_sk_raw)} / {pct(fr_sk_pers)}"]})
+kb.style.hide(axis="index")
+```
+
+# Question and decision
+
+**Question.** The U.S. National Water Model (NWM) issues a 10-day deterministic streamflow
+forecast for 2.7 million river reaches every six hours. Can a leakage-controlled statistical
+correction of that forecast give better *probabilistic* 1-7 day forecasts of high flow at gauged
+rivers, and does a cost-loss protective-action rule built on it beat the same rule built on the
+raw forecast?
+
+**Decision.** Each morning at 07:00 UTC, after the 00Z NWM run is published, an operator decides
+gauge by gauge whether to deploy temporary flood barriers / pre-position crews for day *d+L*.
+Deploying costs *C*; not deploying when flow exceeds the station's Q99 costs *L*. The optimal rule
+is newsvendor: act when P(exceed) > C/L. Value is measured by Richardson's relative economic value
+V (0 = always use climatology, 1 = perfect foresight) over C/L from 0.02 to 0.5.
+
+# Data and timing
+
+```{python}
+#| label: fig-timing
+#| fig-cap: "Information timing for one issue day (top) and the sample split (bottom). Every feature carries a publication stamp checked against the 07:00 decision time."
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(8, 3.6), height_ratios=[1.1, 1])
+ev = [(0, "00Z: NWM cycle\nreference / obs at d"), (2, "02Z: obs at d\npublished"), (6.3, "06:15-06:25Z:\nNWM files on archive"),
+      (7, "07Z: DECISION"), (24, "d+1 00Z: lead-1\nvalid time"), (72, "d+3 00Z: headline\nlead valid"), (168, "d+7 00Z")]
+a1.axhline(0, color="#999", lw=1)
+for i, (h, t) in enumerate(ev):
+    x = np.log1p(h)
+    a1.plot(x, 0, "o", color="#D55E00" if "DECISION" in t else "#0072B2")
+    a1.text(x, 0.35 if i % 2 == 0 else -0.45, t, ha="center", va="center", fontsize=7)
+a1.set_ylim(-0.9, 0.8); a1.set_yticks([]); a1.set_xticks(np.log1p([0, 2, 7, 24, 72, 168]))
+a1.set_xticklabels(["0h", "2h", "7h", "24h", "72h", "168h"]); a1.set_xlabel("hours after issue (log scale)")
+a1.spines["left"].set_visible(False)
+per = [("Initial training (WY2024)", "2023-10-01", "2024-09-30", "#BBBBBB"), ("Dev walk-forward (WY2025)", "2024-10-01", "2025-09-30", "#56B4E9"),
+       ("One-shot holdout (v3.0)", "2025-10-01", "2026-08-17", "#009E73"), ("Fresh (NWM v3.1)", "2026-08-18", "2026-12-10", "#D55E00")]
+for i, (n, s, e, c) in enumerate(per):
+    s, e = pd.Timestamp(s), pd.Timestamp(e)
+    a2.barh(0, (e - s).days, left=s, color=c, height=0.5); a2.text(s + (e - s) / 2, 0.45 if i % 2 else -0.45, n, ha="center", fontsize=7)
+a2.set_yticks([]); a2.set_ylim(-0.8, 0.8); a2.spines["left"].set_visible(False)
+plt.tight_layout(); plt.show()
+```
+
+- **Operational forecast**: NWM v3.0 (v3.1 from 2026-08-18) medium-range deterministic member,
+  00Z cycle, read **as issued** from NOAA's public archive on Google Cloud; lead days 1-7 at the 00Z
+  valid hour. Only the streamflow chunk of each file was transferred (HTTP range reads).
+- **Observations**: USGS instantaneous discharge (hourly means at the valid hour); 1994-2023 daily
+  values only to set thresholds (Q95/Q99) and gauge flashiness **before** the sample starts.
+- **Panel**: 42 gauges, 2,000-40,000 km², 17 HUC2 regions, chosen by a seeded, outcome-blind rule
+  (3 per region after data-availability screening). Gauge-to-reach mapping is the NWM's own crosswalk.
+- Full provenance, hashes and screening: `DATA_CARD.md`.
+
+```{python}
+#| label: fig-map
+#| fig-cap: "Gauges coloured by holdout CRPS skill of the corrected forecast versus the official NWM (all 42 positive). Marker size = drainage area."
+s = SITE[SITE.period == "holdout"].merge(sites[["site_no", "dec_lat_va", "dec_long_va", "da_km2"]], on="site_no")
+s["sk_pers"] = np.nan
+q = BL  # placeholder to keep namespace tidy
+fig, ax = plt.subplots(figsize=(8, 4))
+sc = ax.scatter(s.dec_long_va, s.dec_lat_va, c=s.qss_vs_raw, cmap="RdYlGn", vmin=-0.5, vmax=0.9, s=s.da_km2 / 250 + 15, edgecolor="#333", lw=0.4)
+cb = plt.colorbar(sc, ax=ax, shrink=0.8); cb.set_label("CRPS skill vs official NWM")
+ax.set_xlabel("longitude (°)"); ax.set_ylabel("latitude (°)"); ax.set_aspect(1.25)
+plt.tight_layout(); plt.show()
+```
+
+# Protocol
+
+1. **Target** z = log(Q at d+L) − log(Q observed at issue); scored back in log-flow, so the CRPS is a
+   relative error and gauges of different size pool cleanly.
+2. **Six pre-specified methods** (small set, to limit selection bias): the official NWM; NWM with
+   empirical error dressing; dressed persistence; QRA on the NWM signal only; QRA with NWM signal,
+   recent realised NWM error, initial-state mismatch, observed trend, season and pre-sample
+   flashiness ("full"); the full QRA with a generalised Pareto upper tail fitted by peaks-over-threshold
+   above the conditional 90% quantile.
+3. **Walk-forward**: monthly refits on an expanding window; a row enters training only after its
+   target is observed (lead-L embargo). WY2024 = initial window; WY2025 = 12 dev folds.
+4. **Selection** (rules frozen before the dev run): lowest dev CRPS → primary forecast (full QRA);
+   lowest dev Brier for Q99 → exceedance model (NWM-only QRA). Protocol hashed; holdout run once
+   behind a guard file. After dev showed persistence beats the dressed NWM, persistence was added to
+   the confirmatory benchmarks **before** the holdout (logged).
+5. **Tests**: Diebold-Mariano on the cross-gauge mean loss per issue date (one cluster = one date,
+   Newey-West lag ≥ lead); Benjamini-Hochberg over the 42 confirmatory holdout tests; model
+   confidence set over all six methods. Statistical significance is reported separately from the
+   decision value.
+
+# Results
+
+## Forecast skill versus the official and benchmark forecasts
+
+```{python}
+#| label: fig-skill
+#| fig-cap: "Holdout CRPS (log-flow) by lead day. Lower is better. Dashed lines: development period."
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.4))
+for m in ["nwm_raw", "nwm_dressed", "persist_dressed", "qra_A", "qra_B", "qra_B_gpd"]:
+    for per, ls in [("holdout", "-"), ("dev", "--")]:
+        z = BL[(BL.period == per) & (BL.method == m)].sort_values("lead")
+        axs[0].plot(z.lead, z.qs, ls, color=COL[m], lw=1.8 if per == "holdout" else 0.9, label=LAB[m] if per == "holdout" else None)
+axs[0].set_xlabel("lead (days)"); axs[0].set_ylabel("CRPS, log-flow"); axs[0].set_title("All methods")
+for ref, c in [("nwm_raw", "#000000"), ("nwm_dressed", "#0072B2"), ("persist_dressed", "#E69F00")]:
+    z = DM[(DM.period == "holdout") & (DM.metric == "qs") & (DM.reference == ref)].sort_values("lead")
+    axs[1].plot(z.lead, z.skill, "o-", color=c, label=f"vs {LAB[ref]}")
+    for _, rr in z.iterrows():
+        if rr.p_bh_confirmatory > 0.05: axs[1].plot(rr.lead, rr.skill, "o", mfc="white", color=c)
+axs[1].axhline(0, color="#999", lw=0.8); axs[1].set_xlabel("lead (days)"); axs[1].set_ylabel("CRPS skill score")
+axs[1].set_title("Primary (full QRA): skill vs benchmarks"); axs[1].legend(fontsize=7)
+axs[0].legend(fontsize=6.5, loc="upper left")
+plt.tight_layout(); plt.show()
+```
+
+Open markers: not significant after BH correction.
+
+```{python}
+#| label: tbl-head
+#| tbl-cap: "Headline holdout results (all leads pooled). CRPS and quantile-tail scores in log-flow units; Brier for the station-Q99 event."
+t = S[S.period == "holdout"].copy()
+t["Method"] = t.method.map(LAB)
+t = t[["Method", "qs", "qs_tail", "mae_median", "cover80", "cover90", "brier99", "qss_vs_raw", "bss99_vs_raw"]]
+t.columns = ["Method", "CRPS", "Upper-tail QS", "MAE median", "Cov. 80%", "Cov. 90%", "Brier Q99", "CRPSS vs NWM", "BSS vs NWM"]
+t.style.format({c: "{:.3f}" for c in t.columns[1:4]} | {"Cov. 80%": "{:.1%}", "Cov. 90%": "{:.1%}", "Brier Q99": "{:.4f}", "CRPSS vs NWM": "{:.1%}", "BSS vs NWM": "{:.1%}"}).hide(axis="index")
+```
+
+```{python}
+#| label: tbl-dm
+#| tbl-cap: "Confirmatory Diebold-Mariano tests, holdout. Skill = 1 − loss(primary)/loss(reference); p-values HAC, clustered by issue date; BH over all 42 tests."
+d = DM[(DM.period == "holdout") & DM.metric.isin(["qs", "brier99"])].copy()
+d["test"] = d.metric.map({"qs": "CRPS (full QRA)", "brier99": "Brier Q99 (NWM-only QRA)"}) + " vs " + d.reference.map(LAB)
+p = d.pivot_table(index="test", columns="lead", values="skill")
+pb = d.pivot_table(index="test", columns="lead", values="p_bh_confirmatory")
+out = p.map(lambda v: f"{v:+.0%}").astype(str) + pb.map(lambda v: "" if v <= 0.05 else " (ns)")
+out.columns = [f"day {c}" for c in out.columns]
+out
+```
+
+```{python}
+#| label: tbl-mcs
+#| tbl-cap: "Model confidence set (90%), daily mean CRPS, all leads pooled. Methods with p ≥ 0.10 are in the set of best models."
+m = MCS[MCS.period.isin(["dev", "holdout", "fresh"])].copy(); m["Method"] = m.model.map(LAB)
+m.pivot_table(index="Method", columns="period", values="mcs_p_value")[["dev", "holdout", "fresh"]].style.format("{:.3f}")
+```
+
+## Calibration and interval coverage
+
+```{python}
+#| label: fig-cal
+#| fig-cap: "Left: reliability of Q99-exceedance probabilities (holdout; bubble area = number of forecasts). Right: 90% interval coverage by lead; ACI = adaptive conformal recalibration with outcomes fed back after L days."
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.5))
+for mth in [PEX, "nwm_dressed", "persist_dressed", "qra_B_gpd"]:
+    z = REL[(REL.period == "holdout") & (REL.method == mth) & (REL.event == "Q99")]
+    axs[0].plot(z.mean_forecast, z.observed_freq, "-", color=COL[mth], lw=1, label=LAB[mth])
+    axs[0].scatter(z.mean_forecast, z.observed_freq, s=np.sqrt(z.n) * 1.2, color=COL[mth], alpha=0.7)
+axs[0].plot([0, 1], [0, 1], ":", color="#999"); axs[0].set_xlabel("forecast probability"); axs[0].set_ylabel("observed frequency")
+axs[0].legend(fontsize=6.5); axs[0].set_title("Reliability, Q99 event")
+for lab, c in [("qra_B q05-q95", "#009E73"), ("nwm_dressed q05-q95", "#0072B2"), ("ACI on qra_B median (gamma 0.005)", "#CC79A7")]:
+    z = COV[(COV.period == "holdout") & (COV.interval == lab) & (COV.lead > 0)]
+    axs[1].plot(z.lead, z.coverage90, "o-", color=c, label=lab.replace("q05-q95", "").replace("qra_B", "full QRA").replace("nwm_dressed", "NWM dressed"))
+axs[1].axhline(0.9, color="#999", ls=":"); axs[1].set_ylim(0.6, 1); axs[1].set_xlabel("lead (days)"); axs[1].set_ylabel("empirical coverage")
+axs[1].legend(fontsize=6.5); axs[1].set_title("Nominal 90% intervals")
+plt.tight_layout(); plt.show()
+```
+
+## Skill by gauge and region
+
+```{python}
+#| label: fig-site
+#| fig-cap: "Holdout CRPS skill of the corrected forecast per gauge, versus the official NWM, sorted. Gains concentrate where the NWM is most biased (see the regional table for skill versus dressing)."
+s = SITE[SITE.period == "holdout"].copy()
+s["pers"] = np.nan
+fig, ax = plt.subplots(figsize=(8.4, 3.2))
+s = s.sort_values("qss_vs_raw")
+ax.bar(range(len(s)), s.qss_vs_raw, color="#000000", alpha=0.75, label="vs official NWM")
+ax.axhline(0, color="#999", lw=0.8); ax.set_xticks(range(len(s))); ax.set_xticklabels(s.site_no, rotation=90, fontsize=6)
+ax.set_ylabel("CRPS skill score"); ax.legend(fontsize=7)
+plt.tight_layout(); plt.show()
+```
+
+```{python}
+#| label: tbl-rob
+#| tbl-cap: "Robustness slices: skill of the primary forecast (CRPS) and the exceedance model (Brier Q99) versus dressed NWM, holdout and fresh v3.1 period."
+rb = ROB[ROB.period.isin(["holdout", "fresh"]) & ~ROB.slice.str.startswith("HUC2")]
+rb.pivot_table(index="slice", columns="period", values=["qss_vs_raw", "qss_vs_dressed"], sort=False).style.format("{:.1%}")
+```
+
+## Decision value of protective action
+
+```{python}
+#| label: fig-value
+#| fig-cap: "Relative economic value of a deploy-if-P>C/L rule for the station-Q99 event, holdout. Day 3 is the headline (barrier deployment lead). Official NWM rule: deploy when its single forecast exceeds Q99."
+fig, axs = plt.subplots(1, 3, figsize=(8.6, 3), sharey=True)
+for ax, L in zip(axs, [1, 3, 5]):
+    z = DEC[(DEC.period == "holdout") & (DEC.lead == L)]
+    for mth in ["nwm_raw", "nwm_dressed", "persist_dressed", PEX]:
+        zz = z[z.method == mth]
+        ax.plot(zz.cost_loss, zz.V.clip(lower=-0.5), "o-", color=COL[mth], label=LAB[mth], ms=3)
+    ax.set_xscale("log"); ax.axhline(0, color="#999", lw=0.8); ax.set_title(f"lead {L} day"); ax.set_xlabel("cost / loss ratio C/L")
+    ax.set_xticks([0.02, 0.05, 0.1, 0.2, 0.5]); ax.set_xticklabels(["0.02", "0.05", "0.1", "0.2", "0.5"]); ax.minorticks_off()
+axs[0].set_ylabel("relative economic value V"); axs[0].legend(fontsize=6)
+plt.tight_layout(); plt.show()
+```
+
+```{python}
+#| label: tbl-dec
+#| tbl-cap: "Day-3 decision results, holdout. Expense per gauge-day in loss units (L = 1). p-values: moving-block bootstrap on daily expense differences of the QRA rule; the 90% interval is a block-bootstrap interval for V(QRA) − V(official NWM)."
+z = d3[d3.method.isin(["nwm_raw", "persist_dressed", PEX])].copy()
+w = z.pivot_table(index="cost_loss", columns="method", values="V")
+w.columns = [f"V {LAB[c]}" for c in w.columns]
+extra = z[z.method == PEX].set_index("cost_loss")[["p_vs_raw", "dV_vs_raw_lo", "dV_vs_raw_hi", "action_rate", "event_rate"]]
+w = w.join(extra); w.style.format("{:.3f}")
+```
+
+## Fresh data: does the correction survive the NWM v3.1 upgrade?
+
+```{python}
+#| label: fig-fresh
+#| fig-cap: "CRPS by lead: holdout (NWM v3.0) versus fresh period (NWM v3.1, Aug-Dec 2026). The v3.1 upgrade assimilates USGS observations into the start of the forecast; the official NWM gets much closer to observations at short leads."
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.2), sharey=True)
+for ax, per in zip(axs, ["holdout", "fresh"]):
+    for m in ["nwm_raw", "nwm_dressed", "persist_dressed", "qra_B"]:
+        z = BL[(BL.period == per) & (BL.method == m)].sort_values("lead")
+        ax.plot(z.lead, z.qs, "o-", color=COL[m], label=LAB[m], ms=3)
+    ax.set_title({"holdout": "Holdout, NWM v3.0", "fresh": "Fresh, NWM v3.1"}[per]); ax.set_xlabel("lead (days)")
+axs[0].set_ylabel("CRPS, log-flow"); axs[0].legend(fontsize=6.5)
+plt.tight_layout(); plt.show()
+```
+
+## An example
+
+```{python}
+#| label: fig-example
+#| fig-cap: "Day-3 forecasts at the holdout gauge with the most Q99 exceedances: observed flow, official NWM, corrected median and 5-95% band, and the station Q99 threshold."
+site = EX.groupby("site_no").apply(lambda d: (d.y > d.log_t99).sum()).idxmax()
+e = EX[EX.site_no == site].copy(); e["valid"] = pd.to_datetime(e.issue_date) + pd.Timedelta(days=3)
+q = e[e.method == PRIM].sort_values("valid"); n = e[e.method == "nwm_raw"].sort_values("valid")
+fig, ax = plt.subplots(figsize=(8.4, 3))
+ax.fill_between(q.valid, np.exp(q.q05), np.exp(q.q95), color="#009E73", alpha=0.25, label="corrected 5-95%")
+ax.plot(q.valid, np.exp(q.q50), color="#009E73", lw=1.2, label="corrected median")
+ax.plot(n.valid, np.exp(n.f), color="#000000", lw=0.9, label="official NWM")
+ax.plot(q.valid, np.exp(q.y), color="#CC79A7", lw=1.2, label="observed")
+ax.axhline(np.exp(q.log_t99.iloc[0]), color="#D55E00", ls="--", lw=0.9, label="Q99 threshold")
+ax.set_yscale("log"); ax.set_ylabel("discharge (m³/s)"); ax.set_title(f"USGS {site}, lead 3 days"); ax.legend(fontsize=6.5, ncol=3)
+plt.tight_layout(); plt.show()
+```
+
+# Robustness and the tail model
+
+{{< include _robustness.md >}}
+
+```{python}
+#| label: tbl-gpd
+#| tbl-cap: "GPD tail parameters (standardised exceedances above the conditional 90% quantile), median across refits."
+GPD.groupby(["period", "lead"])[["sigma", "xi", "n_exc"]].median().unstack(0).round(3).iloc[:, :6]
+```
+
+# What is new versus the literature
+
+{{< include _literature.md >}}
+
+# Limitations
+
+{{< include _limitations.md >}}
+
+# Reproducibility appendix
+
+```
+R CMD INSTALL .                                   # shared package (R/), incl. new R/extremes.R
+python3 -I domains/river_flood/scripts/01_select_sites.py domains/river_flood
+python3 -I domains/river_flood/scripts/02_download_nwm.py domains/river_flood 2023-10-01 2026-12-10 32
+python3 -I domains/river_flood/scripts/03_download_usgs.py domains/river_flood 2026-12-18
+Rscript domains/river_flood/scripts/04_build_panel.R domains/river_flood         # panel + SHA-256 manifest
+Rscript domains/river_flood/tests/test_river_flood.R domains/river_flood         # deterministic tests
+Rscript domains/river_flood/scripts/05_dev_walkforward.R domains/river_flood gate # validation gate
+Rscript domains/river_flood/scripts/05_dev_walkforward.R domains/river_flood full # dev + freeze
+Rscript domains/river_flood/scripts/06_holdout_fresh.R domains/river_flood       # one-shot holdout + fresh
+Rscript domains/river_flood/scripts/07_analysis.R domains/river_flood            # tables
+quarto render domains/river_flood/reports/river_flood_report.qmd                 # HTML + PDF
+```
+
+Frozen protocol fingerprint `6571093a8a98c2ad88695ba96981eb72` (`outputs/protocol_frozen.txt`);
+holdout guard `outputs/holdout_guard.txt`. Shared-package functions reused: `walk_forward`-style
+expanding refits, `protocol_fingerprint`, `evaluate_holdout_once`, `assert_point_in_time`,
+`fit_quantile_linear`/`qra_predict`, `conformal_quantiles`, `adaptive_conformal_feedback`,
+`prob_exceed`, `newsvendor_action`, `giacomini_white`, `model_confidence_set`,
+`moving_block_p_value`, `feature_drift_report`, plus new additive `fit_gpd`, `qgpd`, `sgpd`,
+`gpd_tail_quantiles`, `prob_exceed_gpd`, `quantile_score_rows`, `brier_score`,
+`reliability_table`, `cost_loss_expense`, `sha256_file` (tests in `tests/run_all.R`).
+
+Data: NOAA National Water Model operational output (public domain, NOAA Open Data Dissemination);
+USGS National Water Information System (public domain).

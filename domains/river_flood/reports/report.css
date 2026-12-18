@@ -1,0 +1,5 @@
+body { font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; max-width: 980px; }
+h1, h2 { color: #0b3c5d; }
+.callout-note { border-left: 6px solid #009E73 !important; background: #f3faf7; }
+table { font-size: 0.85em; }
+figcaption { font-size: 0.85em; color: #444; }

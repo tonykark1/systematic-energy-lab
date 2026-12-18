@@ -14,7 +14,7 @@ if (installed) {
 } else {
   preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
                        "models.R", "walk_forward.R", "portfolio.R", "risk.R",
-                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R")
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R", "extremes.R")
   for (f in file.path("R", preferred_order)) source(f)
 }
 
@@ -293,6 +293,45 @@ test_that("PBO is high for pure noise and low for a genuinely better strategy", 
   expect_true(pbo_cscv(noise, S = 8)$pbo > .25)
   good <- noise; good[, 1] <- good[, 1] + .002
   expect_true(pbo_cscv(good, S = 8)$pbo < .05)
+})
+
+test_that("GPD fit recovers known parameters on a simulated sample (seeded fixture)", {
+  set.seed(42); u <- runif(5000); x <- qgpd(u, sigma = 2, xi = 0.2)
+  fit <- fit_gpd(x)
+  expect_true(abs(fit$sigma - 2) < 0.15 && abs(fit$xi - 0.2) < 0.06, "GPD MLE off")
+  expect_equal(sgpd(qgpd(0.9, 2, 0.2), 2, 0.2), 0.1, tolerance = 1e-10)
+  expect_equal(qgpd(0.5, 1, 0), log(2), tolerance = 1e-10)
+})
+
+test_that("GPD tail exceedance is continuous at the anchor and decreasing above it", {
+  taus <- c(0.1, 0.5, 0.9, 0.99); Q <- matrix(c(0, 1, 2, 3), 1)
+  p_at <- prob_exceed_gpd(Q, taus, 2, u_tau = 0.9, sigma = 1, xi = 0.1)
+  expect_equal(p_at, 0.1, tolerance = 1e-10)
+  p_hi <- prob_exceed_gpd(rbind(Q, Q), taus, c(2.5, 4), u_tau = 0.9, sigma = 1, xi = 0.1)
+  expect_true(p_hi[1] < 0.1 && p_hi[2] < p_hi[1] && p_hi[2] > 0)
+  expect_equal(prob_exceed_gpd(Q, taus, 1, 0.9, 1, 0.1), 0.5, tolerance = 1e-10)
+  tq <- gpd_tail_quantiles(Q, taus, 0.9, sigma = 1, xi = 0)
+  expect_equal(tq[1, 4], 2 + log(10), tolerance = 1e-10)
+})
+
+test_that("quantile score approximates CRPS of a normal forecast and rewards sharpness", {
+  taus <- seq(0.005, 0.995, by = 0.005); Q <- matrix(qnorm(taus), 1)
+  crps_exact <- function(y) y * (2 * pnorm(y) - 1) + 2 * dnorm(y) - 1 / sqrt(pi)
+  expect_equal(quantile_score_rows(0.3, Q, taus), crps_exact(0.3), tolerance = 0.02)
+  wide <- matrix(qnorm(taus, sd = 3), 1)
+  expect_true(quantile_score_rows(0, Q, taus) < quantile_score_rows(0, wide, taus))
+})
+
+test_that("cost-loss expense and Brier score are computed exactly", {
+  expect_equal(cost_loss_expense(c(1, 0, 0, 1), c(1, 1, 0, 0), cost = 0.1), 0.1 + 1 + 0 + 0.1)
+  expect_equal(brier_score(c(0, 1, 0.5), c(0, 1, 1)), 0.25 / 3)
+  rt <- reliability_table(c(0.01, 0.01, 0.9), c(0, 1, 1))
+  expect_equal(rt$observed_freq, c(0.5, 1))
+})
+
+test_that("sha256_file matches a known digest", {
+  f <- tempfile(); writeBin(charToRaw("abc"), f)
+  expect_equal(sha256_file(f), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
 })
 
 if (installed) {

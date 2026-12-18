@@ -1,0 +1,19 @@
+domain: river_flood
+frozen: TRUE
+frozen_at: 2026-12-18
+primary_forecast: qra_B
+primary_exceedance: qra_A
+benchmark: nwm_dressed, persist_dressed
+official: nwm_raw
+taus: 0.01, 0.025, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.975, 0.99
+u_tau: 0.9
+feats_a: x_f
+feats_b: x_f, x_absf, x_trend, x_d1, err7, sin_doy, cos_doy, flash
+refit: monthly expanding window, rows enter training only when the target is observed
+holdout: 2025-10-01, 2026-08-17 (last NWM v3.0 issue; v3.1 went operational 2026-08-18)
+fresh: NWM v3.1 issues 2026-08-18 .. 2026-12-10
+aci: 0.1, 0.005, delayed, lead
+decision_ratios: 0.02, 0.05, 0.1, 0.2, 0.3, 0.5
+decision_lead_headline: 3
+tests: DM (HAC, clustered by issue date) per lead vs nwm_raw, nwm_dressed, persist_dressed on QS and Brier(Q99); BH over the 42 confirmatory holdout tests; MCS over 6 methods
+fingerprint: 6571093a8a98c2ad88695ba96981eb72

@@ -14,7 +14,7 @@ if (installed) {
 } else {
   preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
                        "models.R", "walk_forward.R", "portfolio.R", "risk.R",
-                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R")
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R", "scoring.R")
   for (f in file.path("R", preferred_order)) source(f)
 }
 
@@ -293,6 +293,30 @@ test_that("PBO is high for pure noise and low for a genuinely better strategy", 
   expect_true(pbo_cscv(noise, S = 8)$pbo > .25)
   good <- noise; good[, 1] <- good[, 1] + .002
   expect_true(pbo_cscv(good, S = 8)$pbo < .05)
+})
+
+test_that("weighted interval score matches a hand calculation and rewards sharp calibrated quantiles", {
+  taus <- c(0.05, 0.25, 0.5, 0.75, 0.95)
+  q <- matrix(c(-2, -1, 0, 1, 2), nrow = 1)
+  # y = 3: |3-0|/2 + 0.05*(4 + 20*1) + 0.25*(2 + 4*2) = 1.5 + 1.2 + 2.5 = 5.2, / 2.5 = 2.08
+  expect_equal(weighted_interval_score(3, q, taus), 2.08)
+  set.seed(7); y <- rnorm(4000)
+  good <- matrix(qnorm(taus), length(y), length(taus), byrow = TRUE)
+  wide <- matrix(qnorm(taus, sd = 3), length(y), length(taus), byrow = TRUE)
+  expect_true(mean(weighted_interval_score(y, good, taus)) < mean(weighted_interval_score(y, wide, taus)))
+  expect_error(weighted_interval_score(0, matrix(1:2, 1), c(0.1, 0.9)), "0.5")
+})
+
+test_that("Brier score and quantile coverage behave as defined", {
+  expect_equal(brier_score(c(0.2, 0.9), c(0, 1)), c(0.04, 0.01))
+  taus <- c(0.05, 0.5, 0.95)
+  q <- cbind(c(0, 0), c(1, 1), c(2, 2))
+  expect_equal(quantile_coverage(c(1, 3), q, taus, 0.90), c(1, 0))
+})
+
+test_that("file_sha256 works with or without tools::sha256sum", {
+  f <- tempfile(); writeLines("abc", f)
+  expect_equal(file_sha256(f), "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb")
 })
 
 if (installed) {

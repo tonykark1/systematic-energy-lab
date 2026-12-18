@@ -1,0 +1,21 @@
+snapshot_version: "heat-mortality-2026-12-16"
+eurostat_updated: "2026-12-16T23:00:00+0100"
+retrieved_at: "2026-12-18 12:05:49 UTC"
+licence: Eurostat (reuse permitted with attribution); Open-Meteo CC BY 4.0
+generator: domains/heat_mortality/scripts/01_download.R + 02_build_panel.R
+files:
+  - path: domains/heat_mortality/data/processed/deaths_weekly.csv
+    sha256: 9ee13ff730be1b837844aa70972a54bb73ea616e72c8b40ae095fae5ca8f709d
+    rows: 44332
+  - path: domains/heat_mortality/data/processed/forecast_daily.csv
+    sha256: 0f2d70e3bc4d35ab418e7478b64a23df7c8a0ee4f7b0605c60293b23b3232d5a
+    rows: 262640
+  - path: domains/heat_mortality/data/processed/gsod_daily.csv
+    sha256: 38ed4e942cd1833b0c34722ab1ca93e70590b44a8dacbd729f6de60f8b80e01f
+    rows: 93494
+  - path: domains/heat_mortality/data/processed/population.csv
+    sha256: b8d7336ed2a6bfb6c84ceb669a9edc309755698bd993e69ac9490516f7e047b7
+    rows: 672
+  - path: domains/heat_mortality/data/processed/release_lag.csv
+    sha256: a160b53680e76d8253b54ec8c9b00a7cf973fc8e9aa3eee15c9d597dbdc38535
+    rows: 5

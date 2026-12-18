@@ -26,3 +26,6 @@ __pycache__/
 *.exe
 /data/raw/real_v3/*
 !/data/raw/real_v3/file_hashes_md5.csv
+
+# heat-mortality raw downloads (re-creatable with 01_download.R); processed snapshot is committed
+/domains/heat_mortality/data/raw/*

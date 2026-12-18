@@ -1,0 +1,57 @@
+geo,country,region_name,city,lat,lon
+CY00,CY,Kypros,Nicosia,35.17,33.36
+EL30,EL,Attiki,Athens,37.98,23.73
+EL41,EL,Voreio Aigaio,Mytilene,39.11,26.55
+EL42,EL,Notio Aigaio,Rhodes,36.43,28.22
+EL43,EL,Kriti,Heraklion,35.34,25.13
+EL51,EL,Anatoliki Makedonia Thraki,Alexandroupoli,40.85,25.87
+EL52,EL,Kentriki Makedonia,Thessaloniki,40.64,22.94
+EL53,EL,Dytiki Makedonia,Kozani,40.30,21.79
+EL54,EL,Ipeiros,Ioannina,39.66,20.85
+EL61,EL,Thessalia,Larissa,39.64,22.42
+EL62,EL,Ionia Nisia,Corfu,39.62,19.92
+EL63,EL,Dytiki Ellada,Patras,38.25,21.73
+EL64,EL,Sterea Ellada,Lamia,38.90,22.43
+EL65,EL,Peloponnisos,Kalamata,37.04,22.11
+ES11,ES,Galicia,Vigo,42.24,-8.72
+ES12,ES,Asturias,Gijon,43.54,-5.66
+ES13,ES,Cantabria,Santander,43.46,-3.80
+ES21,ES,Pais Vasco,Bilbao,43.26,-2.93
+ES22,ES,Navarra,Pamplona,42.81,-1.65
+ES23,ES,La Rioja,Logrono,42.47,-2.45
+ES24,ES,Aragon,Zaragoza,41.65,-0.89
+ES30,ES,Comunidad de Madrid,Madrid,40.42,-3.70
+ES41,ES,Castilla y Leon,Valladolid,41.65,-4.72
+ES42,ES,Castilla-La Mancha,Albacete,38.99,-1.86
+ES43,ES,Extremadura,Badajoz,38.88,-6.97
+ES51,ES,Cataluna,Barcelona,41.39,2.17
+ES52,ES,Comunitat Valenciana,Valencia,39.47,-0.38
+ES53,ES,Illes Balears,Palma,39.57,2.65
+ES61,ES,Andalucia,Seville,37.39,-5.98
+ES62,ES,Region de Murcia,Murcia,37.99,-1.13
+ES70,ES,Canarias,Las Palmas,28.12,-15.43
+ITC1,IT,Piemonte,Turin,45.07,7.69
+ITC3,IT,Liguria,Genoa,44.41,8.93
+ITC4,IT,Lombardia,Milan,45.46,9.19
+ITF1,IT,Abruzzo,Pescara,42.46,14.21
+ITF2,IT,Molise,Campobasso,41.56,14.66
+ITF3,IT,Campania,Naples,40.85,14.27
+ITF4,IT,Puglia,Bari,41.12,16.87
+ITF5,IT,Basilicata,Potenza,40.64,15.80
+ITF6,IT,Calabria,Reggio Calabria,38.11,15.65
+ITG1,IT,Sicilia,Palermo,38.12,13.36
+ITG2,IT,Sardegna,Cagliari,39.22,9.12
+ITH1,IT,Bolzano,Bolzano,46.50,11.35
+ITH2,IT,Trento,Trento,46.07,11.12
+ITH3,IT,Veneto,Verona,45.44,10.99
+ITH4,IT,Friuli-Venezia Giulia,Trieste,45.65,13.78
+ITH5,IT,Emilia-Romagna,Bologna,44.49,11.34
+ITI1,IT,Toscana,Florence,43.77,11.26
+ITI2,IT,Umbria,Perugia,43.11,12.39
+ITI3,IT,Marche,Ancona,43.62,13.52
+ITI4,IT,Lazio,Rome,41.90,12.50
+PT11,PT,Norte,Porto,41.15,-8.61
+PT15,PT,Algarve,Faro,37.02,-7.93
+PTXC,PT,Centro+Lisboa+Alentejo (PT16+PT17+PT18 = PT19+PT1A-1D),Lisbon,38.72,-9.14
+PT20,PT,Acores,Ponta Delgada,37.74,-25.67
+PT30,PT,Madeira,Funchal,32.65,-16.91

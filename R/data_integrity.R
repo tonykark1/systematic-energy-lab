@@ -12,7 +12,7 @@ verify_data_manifest <- function(root = ".") {
   actual <- vapply(names(expected), function(path) {
     full <- file.path(root, path)
     if (!file.exists(full)) return(NA_character_)
-    unname(tools::sha256sum(full))
+    file_sha256(full)
   }, character(1))
   ok <- !is.na(actual) & actual == unname(expected)
   result <- data.frame(path = names(expected), expected_sha256 = unname(expected),
@@ -21,3 +21,16 @@ verify_data_manifest <- function(root = ".") {
   result
 }
 
+
+# SHA-256 of one file. tools::sha256sum() exists only from R 4.5; older R falls back to the
+# system `sha256sum` (or `shasum -a 256`) binary so manifests verify on R >= 4.3 as documented.
+file_sha256 <- function(path) {
+  if (exists("sha256sum", envir = asNamespace("tools"), inherits = FALSE)) {
+    return(unname(get("sha256sum", envir = asNamespace("tools"))(path)))
+  }
+  tool <- Sys.which(c("sha256sum", "shasum"))
+  if (nzchar(tool[[1L]])) out <- system2(tool[[1L]], shQuote(path), stdout = TRUE)
+  else if (nzchar(tool[[2L]])) out <- system2(tool[[2L]], c("-a", "256", shQuote(path)), stdout = TRUE)
+  else stop("No SHA-256 implementation available (need R >= 4.5 or sha256sum)")
+  sub("\\s.*$", "", out[[1L]])
+}

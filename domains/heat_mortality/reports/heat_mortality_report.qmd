@@ -1,0 +1,202 @@
+---
+title: "Forecasting summer excess deaths one to two weeks ahead"
+subtitle: "Heat-mortality early warning for Southern Europe from as-issued temperature forecasts: verification report, summers 2017-2026"
+date: "18 December 2026"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    fig-align: center
+    css: report.css
+  typst:
+    toc: true
+    papersize: a4
+    margin: {x: 2cm, y: 2cm}
+    fontsize: 10pt
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+out <- "../outputs"
+rd <- function(f) read.csv(file.path(out, f), stringsAsFactors = FALSE)
+sm <- rd("eval_summary.csv"); tst <- rd("eval_tests.csv"); dec <- rd("eval_decision.csv"); dts <- rd("eval_decision_tests.csv")
+aci <- rd("eval_aci.csv"); mcs <- rd("eval_mcs.csv"); dev <- rd("dev_summary.csv"); rob <- rd("robustness.csv")
+lag <- read.csv("../data/processed/release_lag.csv"); sel <- readLines(file.path(out, "dev_selected_model.txt"))
+f1 <- function(x, d = 1) formatC(x, format = "f", digits = d); pct <- function(x, d = 1) paste0(f1(100 * x, d), "%")
+pv <- function(p) ifelse(p < 0.001, "<0.001", formatC(p, format = "f", digits = 3))
+g <- function(s, m, h = 1, md = "asissued", col = "swis") sm[sm$sample == s & sm$model == m & sm$h == h & sm$mode == md, col]
+skill <- function(s, m, h = 1, md = "asissued") 1 - g(s, m, h, md) / g(s, "baseline", h, md)
+tt <- function(s, m, ref, h = 1, metric = "swis", md = "asissued") tst[tst$sample == s & tst$model == m & tst$reference == ref & tst$h == h & tst$metric == metric & tst$mode == md, ]
+cost_rel <- function(s, m, r, h = 1) { x <- dec[dec$sample == s & dec$h == h & dec$ratio == r, ]; x$cost[x$model == m] / x$cost[x$model == "baseline"] }
+labm <- c(baseline = "Baseline", dlnm = "DLNM", dlnm_lc = "DLNM+LC", qr = "QR", boost_conf = "Boost+conf")
+```
+
+::: {.callout-note appearance="minimal"}
+## Bottom line
+
+```{r bl, results="asis"}
+s24 <- skill("holdout_2024", sel); d24 <- skill("holdout_2024", "dlnm"); x <- tt("holdout_2024", sel, "dlnm")
+cat(sprintf("* **Temperature forecasts carry real information about next week's deaths.** On the untouched summer-2024 holdout (56 regions x 16 weeks) the selected model (quantile regression, `%s`) cuts the scaled weighted interval score by %s versus the EuroMOMO-style seasonal baseline one week ahead (week-clustered DM p = %s, BH-adjusted %s), and by %s two weeks ahead.\n",
+            labm[sel], pct(s24), pv(tt("holdout_2024", sel, "baseline")$p_value), pv(tt("holdout_2024", sel, "baseline")$adjusted_p_value), pct(skill("holdout_2024", sel, 2))))
+cat(sprintf("* **That gain is the standard DLNM's, not the new model's**: the plain DLNM fed the same forecasts gets %s; the candidate-vs-DLNM difference is %s scaled-WIS points (p = %s). Three candidates are statistically indistinguishable (all inside the model confidence set).\n",
+            pct(d24), f1(x$mean_diff, 3), pv(x$p_value)))
+cat(sprintf("* **It does not hold every year.** Fresh 2025: skill %s (p < 0.001). Fresh 2026, a hot summer with provisional counts: the DLNM over-predicts by about 6 percentage points of baseline and is %s worse than the baseline; the selected model is %s.\n",
+            pct(skill("fresh_2025", sel)), pct(-skill("fresh_2026", "dlnm")), ifelse(skill("fresh_2026", sel) < 0, paste(pct(-skill("fresh_2026", sel)), "worse"), paste(pct(skill("fresh_2026", sel)), "better"))))
+cat(sprintf("* **Intervals are slightly narrow**: nominal 90%% intervals covered %s (2024), %s (2025), %s (2026); with a 7-11 week publication lag online recalibration (ACI) cannot react within a summer.\n",
+            pct(g("holdout_2024", sel, col = "cov90")), pct(g("fresh_2025", sel, col = "cov90")), pct(g("fresh_2026", sel, col = "cov90"))))
+cat(sprintf("* **Decision value exists only for cheap actions**: at c/L = 0.1 the newsvendor rule on the model costs %s, %s and %s of the seasonal-baseline rule (2024/2025/2026); at c/L >= 0.3 it is no better, and in 2026 clearly worse.\n",
+            pct(cost_rel("holdout_2024", sel, 0.1), 0), pct(cost_rel("fresh_2025", sel, 0.1), 0), pct(cost_rel("fresh_2026", sel, 0.1), 0)))
+```
+:::
+
+```{r keybox, results="asis"}
+k <- data.frame(
+  `Key number` = c("Regions x summers scored (holdout + fresh)", "Skill vs baseline, h = 1, holdout 2024", "Skill vs baseline, h = 1, fresh 2025 / 2026",
+                   "Skill vs DLNM benchmark, h = 1, holdout", "90% interval coverage, holdout", "Brier score (top-decile week), model vs baseline, holdout",
+                   "Decision cost vs seasonal rule, c/L = 0.1, holdout", "Eurostat publication lag (EL/IT/PT/CY | ES)"),
+  Value = c(sprintf("%d region-weeks", g("holdout_2024", sel, col = "n") + g("fresh_2025", sel, col = "n") + g("fresh_2026", sel, col = "n")),
+            pct(s24), paste(pct(skill("fresh_2025", sel)), "/", pct(skill("fresh_2026", sel))),
+            pct(1 - g("holdout_2024", sel) / g("holdout_2024", "dlnm")),
+            pct(g("holdout_2024", sel, col = "cov90")),
+            paste(f1(g("holdout_2024", sel, col = "brier"), 3), "vs", f1(g("holdout_2024", "baseline", col = "brier"), 3)),
+            pct(cost_rel("holdout_2024", sel, 0.1), 0),
+            paste(lag$lag_days[lag$country == "EL"], "days |", lag$lag_days[lag$country == "ES"], "days")), check.names = FALSE)
+knitr::kable(k, align = "lr", caption = "Key numbers")
+```
+
+**Verdict.** As-issued temperature forecasts carry genuine out-of-sample information about next week's deaths in Southern Europe: 28% better probabilistic scores than a seasonal baseline on the 2024 holdout and 12% in 2025, and a cheaper low-cost activation rule. But (i) a textbook DLNM fed the same forecasts captures essentially all of it, (ii) the edge reversed in 2026, and (iii) the 7-11 week Eurostat publication lag blocks within-season recalibration. This is a sound operational benchmark and a useful negative result on model complexity, not a methodological advance, and it has no commercial angle. The sensible operational recommendation is a DLNM on forecast temperature with annual recalibration, plus faster national death data, not a more complex model.
+
+# 1. Question and decision
+
+A regional health authority must decide each Sunday whether to activate surge measures (extra staffing, heat-health alert actions) for the coming week. Acting costs *c* per region-week; an unprepared week with unusually high mortality costs *L*. The event is a **top-decile excess week**: deaths above the region's 90th percentile of deaths/baseline over training summers. The newsvendor rule activates when the forecast probability of the event exceeds *c/L*.
+
+The forecasting question: can weekly all-cause deaths in summer be forecast 1-2 weeks ahead from **as-issued** temperature forecasts, with calibrated quantiles and exceedance probabilities, **given the real Eurostat publication lag**, better than a seasonal baseline? There is no official forecast to beat; the benchmarks are a EuroMOMO-style baseline and a DLNM temperature-mortality model fitted only on training data.
+
+# 2. Data
+
+```{r data-table}
+st <- read.csv("../data/stations.csv")
+knitr::kable(data.frame(
+  Source = c("Eurostat demo_r_mwk2_ts", "Eurostat demo_r_d2jan", "NOAA NCEI GSOD", "Open-Meteo previous-runs API", "Open-Meteo previous-runs (day 0)"),
+  Content = c("Weekly deaths, NUTS 2, both sexes, 2010-2026-W44", "Population on 1 January (descriptive only)",
+              sprintf("Daily mean/max temperature, %d stations (median %.0f km from city)", nrow(st), median(st$dist_km)),
+              "Hourly 2 m temperature forecasts issued 1-7 days earlier (best-match model), summers 2022-2026",
+              "Realised proxy after GSOD ends (2025-08-24), mapped to stations"),
+  Role = c("Target; baseline; level correction", "Rates", "Realised exposure (training, lags 1-2)", "Decision-time exposure (lag 0 / lag 1)", "Realised exposure late 2025, 2026")),
+  caption = "Data sources (frozen snapshot, SHA-256 manifest in data/processed/manifest.yml)")
+```
+
+![Information available at the Sunday-night decision](figures/fig_timing.png){width=95%}
+
+Release lag is the binding constraint: when the decision is taken, the latest published deaths are `r lag$lag_days[lag$country=="EL"]` days old for Greece, Italy, Portugal and Cyprus and `r lag$lag_days[lag$country=="ES"]` days old for Spain (measured on the 2026-12-16 Eurostat release and applied historically, because Eurostat keeps no vintages). Recent mortality therefore enters only as a spring level correction; the summer signal has to come from temperature.
+
+COVID years 2020-2022 are excluded from baselines and training: their summer excess mixes COVID waves with heat (summer 2022 combined record heat with an Omicron wave), which would contaminate both the baseline level and the temperature coefficients. EuroMOMO excludes the same years.
+
+# 3. Protocol
+
+* **Walk-forward development**: summers 2017, 2018, 2019 and 2023, each predicted by models trained only on earlier non-COVID summers (expanding window). No as-issued forecast archive exists before 2022, so 2017-2019 use realised temperature ("perfect prognosis", an upper bound); 2023 is scored both ways.
+* **Model selection** (frozen before the holdout): lowest development scaled WIS at h = 1 among the three candidates -> `r sel`.
+* **One-shot holdout**: summer 2024, as-issued forecasts, guarded by `evaluate_holdout_once()` (the protocol fingerprint is stored; a second evaluation is refused).
+* **Fresh checks**: summers 2025 and 2026 (2026 deaths are provisional).
+* **Scores**: weighted interval score (13 quantile levels, Bracher et al. 2021) scaled by sqrt(baseline) so large regions do not dominate; central-interval coverage; Brier score for the top-decile event. **Tests**: Diebold-Mariano with losses averaged across regions within each week (clustered by week) and Newey-West variance across weeks, a moving-block bootstrap p-value, Benjamini-Hochberg adjustment across all comparisons, and a model confidence set on weekly losses.
+
+# 4. Results
+
+## 4.1 Forecasts against the baseline
+
+![](figures/fig_holdout_regions.png){width=100%}
+
+```{r results-table}
+mk <- function(s) { x <- sm[sm$sample == s & sm$mode == "asissued", ]
+  x$skill <- 1 - x$swis / ave(ifelse(x$model == "baseline", x$swis, NA), x$h, FUN = function(z) max(z, na.rm = TRUE)); x }
+r <- do.call(rbind, lapply(c("holdout_2024", "fresh_2025", "fresh_2026"), mk))
+pv_b <- sapply(seq_len(nrow(r)), function(i) { z <- tst[tst$sample == r$sample[i] & tst$model == r$model[i] & tst$reference == "baseline" & tst$h == r$h[i] & tst$metric == "swis" & tst$mode == "asissued", ]; if (nrow(z)) pv(z$adjusted_p_value) else "-" })
+pv_d <- sapply(seq_len(nrow(r)), function(i) { z <- tst[tst$sample == r$sample[i] & tst$model == r$model[i] & tst$reference == "dlnm" & tst$h == r$h[i] & tst$metric == "swis" & tst$mode == "asissued", ]; if (nrow(z)) pv(z$adjusted_p_value) else "-" })
+sl <- c(holdout_2024 = "2024 holdout", fresh_2025 = "2025 fresh", fresh_2026 = "2026 fresh")
+tab <- data.frame(Sample = sl[r$sample], h = r$h, Model = labm[r$model], `Scaled WIS` = f1(r$swis, 3), `Skill vs baseline` = pct(r$skill),
+                  `BH p vs baseline` = pv_b, `BH p vs DLNM` = pv_d, `Cov. 80%` = pct(r$cov80, 0), `Cov. 90%` = pct(r$cov90, 0), Brier = f1(r$brier, 3), check.names = FALSE)
+knitr::kable(tab, align = "llrrrrrrrr", caption = "Out-of-sample scores, as-issued forecasts. Baseline = EuroMOMO-style seasonal baseline; DLNM+LC = DLNM with level correction; QR = quantile regression (selected); Boost+conf = boosted stumps with conformal intervals. p-values: week-clustered DM, BH-adjusted over all comparisons in the sample.")
+```
+
+![](figures/fig_skill.png){width=100%}
+
+The perfect-prognosis rows (right panels) show how much skill is lost to temperature forecast error: the comparison of as-issued with perfect-prognosis skill in 2024-2026 is the cost of imperfect forecasts at lead 1-7 days.
+
+## 4.2 Calibration
+
+![](figures/fig_coverage.png){width=90%}
+
+![](figures/fig_reliability.png){width=70%}
+
+```{r aci}
+a <- aci[aci$mode == "asissued", ]
+knitr::kable(data.frame(Sample = a$sample, h = a$h, `Static 90% coverage` = pct(a$covered_static), `ACI 90% coverage (delayed feedback)` = pct(a$covered_aci), check.names = FALSE),
+             caption = "Adaptive conformal layer with outcomes fed back only after publication")
+```
+
+With a 7-11 week publication lag, an online recalibration such as adaptive conformal inference cannot react within a 16-week summer: the outcomes of June arrive in August or September. Recalibration is effectively a once-a-year operation.
+
+## 4.3 Skill by country
+
+![](figures/fig_skill_country.png){width=85%}
+
+## 4.4 Decision value
+
+![](figures/fig_decision.png){width=100%}
+
+```{r dec-table}
+d <- dts[dts$h == 1, ]
+knitr::kable(data.frame(Sample = d$sample, Comparison = paste(labm[d$model], "vs", labm[d$reference]), `c/L` = d$ratio,
+                        `Cost change` = pct(d$rel_diff, 0), `Block-bootstrap p` = pv(d$p_block), `BH p` = pv(d$adjusted_p_value), check.names = FALSE),
+             caption = "Newsvendor rule, h = 1: total cost change relative to the reference rule (negative = cheaper)")
+```
+
+# 5. Robustness (post-holdout, does not change the headline)
+
+```{r rob}
+rb <- rob[rob$model %in% c("baseline", "dlnm", sel), ]
+rb$skill <- ave(seq_len(nrow(rb)), rb$variant, FUN = function(i) 1 - rb$swis[i] / rb$swis[i][rb$model[i] == "baseline"])
+knitr::kable(data.frame(Variant = rb$variant, Model = labm[rb$model], `Scaled WIS` = f1(rb$swis, 3), `Skill vs baseline` = pct(rb$skill),
+                        `Cov. 90%` = pct(rb$cov90, 0), Brier = f1(rb$brier, 3), `Event rate` = pct(rb$event, 0), check.names = FALSE),
+             caption = "Robustness, 2024-2026 pooled, h = 1, as-issued")
+```
+
+Two post-holdout findings matter. First, the per-region forecast bias correction (estimated from earlier forecast seasons against station observations) **hurts**: removing it improves every temperature model by about 3%. The station-vs-grid bias is not stable across seasons, so the correction adds noise; this was not known before the holdout and is not used to change the headline. Second, adding the COVID-era summer 2022 to training worsens all temperature models, supporting its exclusion. The release-lag assumption (+-4 weeks) barely matters, because recent deaths add little once temperature is known.
+
+**Why 2026 failed.** Summer 2026 was hot (GHCN-Daily, Sevilla: June-August mean 29.0 C vs 29.4 C in 2025), and the 2026 realised temperature comes from the forecast day-0 field mapped to stations; a check against GHCN at Sevilla shows the mapping runs ~0.6 C cooler than the station would, so exposure was not overstated. Observed deaths were about 3% above baseline against ~9% predicted. Candidate explanations, none testable with the available data: provisional 2026 counts that will be revised upward, a weaker heat response (adaptation, heat-health actions, depletion after 2024-2025), or regional exposure error. The failure appears with realised temperature too, so it is not forecast error.
+
+# 6. What is new relative to the literature
+
+* **DLNM and multi-country attribution** (Gasparrini et al. 2010, 2015) and the **2022 European heat-death estimate** (Ballester et al. 2023, 61,672 deaths from Eurostat weekly data) are retrospective: they use realised temperature and fully revised deaths.
+* **Forecast-driven mortality prediction is not new.** Lowe et al. (2015, 2016) evaluated a climate-driven mortality model and found skill with observed temperature but none beyond about one week with forecast temperature; Quijal-Zamorano et al. (2024, *Science Advances*) assessed the operational Forecaster.health system and found skilful daily temperature-related mortality forecasts at short leads.
+* **The increment here is narrow**: weekly all-cause counts with the *actual* Eurostat publication lag imposed, archived as-issued forecasts rather than reforecasts, proper scoring of full predictive distributions against a EuroMOMO-style baseline with week-clustered tests and multiple-testing control, a one-shot holdout, and an explicit cost-based decision evaluation. The finding that the DLNM already captures nearly all of the gain, and that publication lag makes online recalibration ineffective, is the useful negative result.
+
+# 7. Limitations
+
+* Exposure is one station per region (nearest to the largest city), not population-weighted; rural and inland heat is mismeasured.
+* Release lag is the 2026-12 lag applied to all years; Eurostat publishes no vintages, so revisions of provisional counts are not measured.
+* Realised temperature after 2025-08-24 is a mapped forecast day-0 field, not an observation.
+* The archive of as-issued forecasts starts in 2022, so development seasons 2017-2019 are perfect-prognosis and model selection used them.
+* One holdout summer of 56 regions x 16 weeks; weekly losses are strongly cross-sectionally correlated, so the effective sample is ~16 weeks per season.
+* All-cause, all-age counts; heat effects concentrate in the elderly, and age-specific weekly regional data were not used.
+* Decision costs are scenario inputs, not measured health-system costs; the event threshold is statistical, not clinical.
+
+# 8. Reproducibility
+
+```
+Rscript domains/heat_mortality/scripts/01_download.R            # raw data (Eurostat, GSOD, Open-Meteo)
+Rscript domains/heat_mortality/scripts/02_build_panel.R         # frozen processed snapshot + SHA-256 manifest
+Rscript domains/heat_mortality/scripts/03_dev_walkforward.R     # validation gate + development walk-forward
+Rscript domains/heat_mortality/scripts/04_holdout_fresh.R       # one-shot holdout 2024 + fresh 2025/2026
+Rscript domains/heat_mortality/scripts/05_robustness.R
+Rscript domains/heat_mortality/scripts/06_figures.R
+Rscript domains/heat_mortality/tests/test_heat_mortality.R
+quarto render domains/heat_mortality/reports/heat_mortality_report.qmd --to html,typst
+```
+
+**References** (each verified by web lookup on 2026-12-18): Gasparrini, Armstrong & Kenward (2010) *Stat Med* 29:2224-2234, doi:10.1002/sim.3940. Gasparrini et al. (2015) *Lancet* 386:369-375, doi:10.1016/S0140-6736(14)62114-0. Ballester et al. (2023) *Nat Med*, doi:10.1038/s41591-023-02419-z. Lowe et al. (2015) *IJERPH* 12:1279-1294, doi:10.3390/ijerph120201279. Lowe et al. (2016) *IJERPH* 13:206, doi:10.3390/ijerph13020206. Quijal-Zamorano et al. (2024) *Sci Adv* 10:eado5286, doi:10.1126/sciadv.ado5286. Bracher, Ray, Gneiting & Reich (2021) *PLoS Comput Biol* 17:e1008618, doi:10.1371/journal.pcbi.1008618. Gibbs & Candès (2021) *NeurIPS* 34, arXiv:2106.00170. EuroMOMO methods page (euromomo.eu/how-it-works/methods).

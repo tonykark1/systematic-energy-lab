@@ -381,3 +381,10 @@ and [reports/MODEL_CARD.md](reports/MODEL_CARD.md) before interpreting any resul
 ## Licence
 
 MIT; see [LICENSE](LICENSE).
+
+## Domain tracks
+
+- **Flu (US NHSN influenza admissions vs the CDC FluSight ensemble)**: `domains/flu/`.
+  Leakage-controlled, vintage-aware recalibration study with a one-shot 2025-26 holdout. The
+  result is negative for skill (CQR relative WIS 0.973, not significant) and positive for
+  coverage repair. Report: `domains/flu/reports/flu_report.html` / `.pdf`.

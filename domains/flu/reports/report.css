@@ -1,0 +1,8 @@
+:root { --ink:#1b1b1b; --accent:#0072B2; --warm:#D55E00; }
+body { color: var(--ink); max-width: 1180px; }
+.keybox table { border-left: 5px solid var(--accent); background:#f4f8fb; width:100%; }
+.keybox td:last-child { font-variant-numeric: tabular-nums; }
+table { font-size: 0.86em; font-variant-numeric: tabular-nums; }
+h1 { border-bottom: 2px solid #e6e6e6; padding-bottom: .2em; margin-top: 1.6em; }
+.callout-important { border-left-color: var(--warm) !important; }
+figcaption { font-size: .85em; color:#555; }

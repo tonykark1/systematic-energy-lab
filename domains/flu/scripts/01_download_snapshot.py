@@ -101,7 +101,7 @@ def main():
     lines = ["# Frozen flu snapshot. Rebuild: python3 domains/flu/scripts/01_download_snapshot.py",
              f"hub_repository: {HUB}", f"hub_commit: {HUB_COMMIT}",
              "delphi_endpoint: https://api.delphi.cmu.edu/epidata/fluview/ (lag=1,2; epiweeks 202330-202652)",
-             f"built_utc: {pd.Timestamp.utcnow().strftime('%Y-%m-%dT%H:%MZ')}", "files:"]
+             f"built_utc: {pd.Timestamp.now('UTC').strftime('%Y-%m-%dT%H:%MZ')}", "files:"]
     for name, df in files.items():
         p = os.path.join(OUT, name)
         # mtime=0 -> byte-identical gzip for identical content

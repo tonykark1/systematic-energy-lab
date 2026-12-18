@@ -1,0 +1,14 @@
+{
+ "cqr_rel_wis_holdout": 0.973,
+ "cqr_min_p": 0.436,
+ "ens_cov90_holdout": 0.86,
+ "cqr_cov90_holdout": 0.926,
+ "ens_cov50_holdout": 0.524,
+ "cqr_cov50_holdout": 0.53,
+ "ens_rel_wis_vs_base_holdout": 0.659,
+ "cqr_cost_h1_cp50": 0.858,
+ "cqr_cost_h2_cp50": 0.727,
+ "cqr_cost_p_h1_cp50": 0.505,
+ "cqr_cost_p_h2_cp50": 0.426,
+ "fresh_cqr_rel": 1.07
+}

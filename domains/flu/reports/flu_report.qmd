@@ -1,0 +1,264 @@
+---
+title: "Can the CDC FluSight ensemble be recalibrated?"
+subtitle: "Leakage-controlled post-processing of weekly influenza hospital-admission forecasts, 2023-24 to 2026-27"
+date: 2026-12-18
+author: "systematic-energy-lab, flu track"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    fig-cap-location: bottom
+    css: report.css
+---
+
+::: {.callout-important appearance="simple"}
+## Verdict
+**No.** The recalibrations here do not significantly improve the FluSight ensemble. The
+best method, split-conformal CQR, cut WIS by 2.7% on the one-shot 2025-26 holdout. No
+horizon is significant (p ≥ 0.44; Holm-adjusted p = 1). It also fixes the ensemble's
+under-coverage: 90% interval coverage rises from 0.86 to 0.93.
+In the first ten rounds of 2026-27 it is 7% worse, because it widens intervals that early
+in the season were already too wide.
+The surge-bed decision rule built on CQR costs 14-27% less than the ensemble rule when
+shortages are expensive (p/c = 50), but this is not significant (p ≈ 0.4-0.5) and reverses
+in the fresh season.
+:::
+
+# Executive summary {.unnumbered}
+
+::: {.keybox}
+| Key numbers (holdout 2025-26, 53 locations × 28 weeks × 4 horizons) | |
+|---|---:|
+| CQR relative WIS vs FluSight ensemble | **0.973** (DM p = 0.44-0.87 by horizon) |
+| FluSight ensemble relative WIS vs FluSight baseline | **0.659** (Holm p ≥ 0.09) |
+| 90% interval coverage: ensemble → CQR | **0.86 → 0.93** |
+| 50% interval coverage: ensemble → CQR | 0.52 → 0.53 |
+| Reserve-cost ratio CQR/ensemble at p/c = 50, h = 1 / h = 2 | **0.86 / 0.73** (p = 0.51 / 0.43) |
+| Fresh 2026-27 (10 rounds, unsettled) CQR relative WIS | **1.07** (worse) |
+| Waiting for settled data instead of using first reports | **worse** (dev rel. WIS 1.022 vs 0.982) |
+:::
+
+- **Question.** Can a post-processing step that uses only data available on each Wednesday
+  submission date improve the CDC FluSight ensemble's quantile forecasts of weekly confirmed
+  flu admissions? Does that help a per-state surge-bed decision?
+- **Answer for skill.** The ensemble is already hard to beat. Four registered candidates
+  (CQR, adaptive CQR, quantile-linear correction, QRA with NHSN/ILINet growth) are all in
+  the 90% model confidence set with the ensemble. None passes the pre-registered success
+  rule. The regression-based corrections (QLC, QRA) are worse than doing nothing.
+- **Answer for calibration.** The ensemble's 90% intervals under-cover in development
+  (0.82) and holdout (0.86). The problem is concentrated in high-activity weeks (0.76).
+  Conformal widening repairs coverage at almost no WIS cost. If the operational target is
+  coverage rather than WIS, this is the one usable result.
+- **Answer for decisions.** Gains appear only at extreme shortage penalties. The decision
+  test is a pinball-loss test at the critical quantile, so it inherits the tail-calibration
+  result and adds no independent evidence.
+- **Data revisions.** NHSN first reports understate national counts by about 5%. Recalibration
+  that learns from first reports, corrected later, is as good as an infeasible oracle that
+  sees settled data immediately. Waiting for settled data is worse.
+
+# Question and decision
+
+FluSight collects weekly probabilistic forecasts from dozens of teams and publishes a median
+ensemble. The ensemble is CDC's communication product. Evaluations rank it at or near the
+top: Mathis et al. (2024) for 2021-23, and the CDC 2023-24 season report, which found it
+better than 27 of 28 models. Recalibration of epidemic forecasts can improve skill in-sample
+(Rumack et al. 2022). We ask whether this survives a strictly causal, revision-aware,
+out-of-sample test against the ensemble itself.
+
+**Decision.** A state health department holds R reserve beds for the coming week. Each
+reserved bed costs c. Each admission above R costs p (surge staffing, diversion). The
+optimal reserve is the (1 − c/p) quantile of the admissions forecast. Total cost
+c·R + p·(y − R)⁺ is evaluated for p/c ∈ {2, 4, 10, 20, 50} at horizons 1 and 2, summed over
+52 jurisdictions (the national series is excluded).
+
+# Data
+
+```{=html}
+<div class="figrow"><img src="figures/fig0_timing.svg" alt="Timing diagram" style="width:100%"></div>
+```
+```{=typst}
+#figure(image("figures/fig0_timing.png", width: 100%), caption: [Information timing for forecast round r.])
+```
+
+- **Forecasts.** FluSight-ensemble and FluSight-baseline, 23 quantiles, horizons 0-3, 96
+  rounds (hub commit `46de8ca`).
+- **Outcomes and vintages.** The hub's `time-series.csv` holds 107 weekly NHSN vintages. For
+  each round we use only the vintage released by the Wednesday decision time; it ends at week
+  r − 7 in all 96 rounds. Scoring uses the latest series ("settled").
+- **Exogenous data.** ILINet %wILI first and second releases (Delphi Epidata, `lag` = 1, 2).
+  Wastewater was excluded because there is no vintage archive and leakage cannot be ruled out.
+- **Revisions.** First reports are revised up: median +4.9% nationally, and state P90
+  |log revision| is 0.25. Revisions settle after about 5 weeks, which defines the "settled"
+  label used by the feedback methods.
+
+![NHSN revisions by weeks since first report.](figures/fig7_revisions.png){width=70%}
+
+# Protocol
+
+1. **Snapshot.** 8 MB of processed files with a SHA-256 manifest, rebuilt from the pinned
+   commit (`scripts/01_download_snapshot.py`).
+2. **Point-in-time panel.** `assert_point_in_time` checks every input's publication time
+   against the decision time. Perturbation tests show that corrupting data published after
+   the decision leaves forecasts unchanged.
+3. **Walk-forward.** Each round's correction is fitted on past rounds with labels from the
+   current vintage. Methods are fitted on the log1p scale, pooled over locations, per
+   horizon. A validation gate on 4 rounds checks the output before the full run.
+4. **Development.** 2023-24 and 2024-25 (52 rounds after a 5-round warm-up). Each family's
+   best configuration is selected and the protocol frozen. The frozen protocol was committed
+   to git before any holdout scoring.
+5. **Holdout.** 2025-26 (28 rounds), opened once via `evaluate_holdout_once`.
+6. **Fresh check.** 2026-27 rounds to 2026-12-12 (10 rounds, mostly unsettled outcomes).
+7. **Tests.** Diebold-Mariano with losses averaged over locations within each week and a
+   Newey-West (lag 4) t-test on the weekly series. Holm and BH adjustments over candidates ×
+   horizons. MCS on weekly mean WIS.
+8. **Success rule (pre-registered).** Relative WIS < 1 with Holm p < 0.05 at two or more
+   horizons, and 90% coverage no worse than the ensemble's minus 0.02.
+
+# Results
+
+## Holdout skill (2025-26)
+
+{{< include _tables/headline_holdout.md >}}
+
+: Holdout scores against settled NHSN values. The DM test is clustered by week, with Holm
+adjustment over 16 candidate × horizon tests. {#tbl-headline}
+
+![National 1-week-ahead forecasts: ensemble (top) vs CQR (bottom). Shading marks the evaluation samples.](figures/fig1_national_fan.png)
+
+![WIS relative to the ensemble by horizon (log scale; below 1 is better).](figures/fig2_relwis_by_horizon.png)
+
+{{< include _tables/dm_holdout.md >}}
+
+: Per-horizon holdout tests vs the ensemble. {#tbl-dm}
+
+The ensemble's advantage over the FluSight baseline is large but statistically fragile with
+28 clusters:
+
+{{< include _tables/ens_vs_base.md >}}
+
+{{< include _tables/mcs.md >}}
+
+: 90% model confidence set on weekly mean WIS (holdout). Only the baseline is excluded. {#tbl-mcs}
+
+## Calibration
+
+![Empirical coverage of 50% and 90% intervals by horizon. Dashed lines show nominal coverage.](figures/fig3_coverage.png)
+
+![PIT histograms, holdout. The ensemble puts too much mass in the top bin: outcomes exceed its upper quantiles too often (under-prediction in the upper tail). CQR flattens the top bin but shifts mass toward the upper-middle range.](figures/fig4_pit_holdout.png){width=95%}
+
+The ensemble's coverage falls with horizon: 0.90 at h = 0 and 0.84 at h = 3 for 90%
+intervals. CQR restores 0.92-0.93 at every horizon. Most of its WIS gain comes from lower
+under-prediction (h = 3: 84.6 → 71.4), partly offset by higher dispersion (38.6 → 51.0).
+
+## Skill by location and over time
+
+![CQR vs ensemble by jurisdiction (holdout). CQR is better in 39 of 53, with a median ratio of 0.981.](figures/fig5_location_relwis.png)
+
+![Week-by-week relative WIS. Gains cluster in the growth and peak weeks and reverse in quiet weeks.](figures/fig8_relwis_over_time.png)
+
+## Decision cost
+
+![Total per-state reserve cost relative to the ensemble-based rule, h = 1.](figures/fig6_decision_cost.png)
+
+{{< include _tables/decision.md >}}
+
+: Relative total reserve cost vs the ensemble rule. Each p-value is a clustered DM test on
+per-case cost differences. {#tbl-decision}
+
+At p/c ≤ 4 the critical quantile sits at 0.5-0.75, where the ensemble is roughly calibrated,
+and all rules cost the same. At p/c = 20-50 the critical quantile is 0.95-0.98, where the
+ensemble under-covers. Here CQR saves 7-29% in development and holdout, but the saving is
+never significant and reverses in early 2026-27. The cost function equals p·pinball +
+c·y, so this decision evidence is tail-quantile skill restated, not a separate finding.
+
+# Robustness
+
+{{< include _tables/robustness.md >}}
+
+: Holdout robustness: first-report truth, states only, and split by national activity level. {#tbl-robust}
+
+{{< include _tables/regimes.md >}}
+
+: Feedback regimes for adaptive CQR and leaky final-label training (the FINALLABELS rows). {#tbl-regimes}
+
+- **First-report truth.** Scoring against first reports instead of settled values leaves
+  the ranking unchanged (CQR 0.981).
+- **Activity level.** CQR gains in high-activity weeks (0.965; ensemble 90% coverage 0.76)
+  and loses in low-activity weeks (1.057; ensemble 90% coverage 0.95). This is the
+  mechanism behind both the holdout gain and the fresh-season loss.
+- **Feedback timing.** Corrected ≈ provisional ≈ oracle. Waiting for settled data
+  ("delayed") is worse: 1.022 in development, 1.002 in the holdout. Using first reports
+  costs nothing because revisions (about 5%) are small next to forecast errors.
+- **Leaky labels.** Training on the final revised series does not help (CQR 121.9 vs 121.8
+  development WIS). NHSN revisions are not what limits post-processing.
+- **Gamma.** Faster adaptation (γ = 0.05) is clearly worse (development 1.14) because it
+  chases noise in 50-60 pooled weekly steps.
+- **Feature drift.** NHSN and ILINet growth features show no drift alert between
+  development and holdout. The standardised mean shift is −0.13 and −0.20.
+
+## Fresh season (2026-27 to date)
+
+{{< include _tables/fresh.md >}}
+
+: Fresh-season scores against latest (mostly unsettled) values. Only 7-10 weekly clusters,
+so p-values are descriptive. {#tbl-fresh}
+
+# What is new relative to the literature
+
+- **Bracher et al. (2021)** define the WIS used here. **Cramer et al. (2022)** and **Mathis
+  et al. (2024)** document that hub ensembles are the most consistently accurate forecasts,
+  using latest-available truth and no post-processing. **Bosse et al. (2023)** motivate the
+  log-scale secondary score.
+- **Rumack et al. (2022)** recalibrate FluSight-network forecasts via the PIT, with gains
+  that are guaranteed in-sample. Our contribution is narrower and more stringent. First, a
+  strictly causal, vintage-aware test against the current FluSight ensemble, training only on
+  outcomes as they stood at each submission date. Second, a one-shot holdout with
+  multiplicity control and week-clustered inference. Third, an explicit comparison of
+  outcome-feedback regimes for adaptive conformal recalibration under NHSN revisions, which
+  extends Gibbs & Candès (2021) and CQR (Romano et al. 2019) to delayed and revised labels.
+- **Incremental value, plainly stated.** This is a well-identified negative result for skill,
+  plus a modest coverage repair. It is not a new forecasting method and not monetisable as
+  such. The feedback-regime result (provisional data is as good as settled) is the most
+  transferable finding for agencies running online recalibration.
+
+# Limitations
+
+{{< include _tables/limitations_body.md >}}
+
+# Reproducibility appendix
+
+```
+python3 domains/flu/scripts/01_download_snapshot.py   # snapshot + manifest (pinned hub commit)
+Rscript domains/flu/scripts/02_build_panel.R          # vintages, timing gate, features, revision profile
+Rscript domains/flu/scripts/03_walk_forward.R         # validation gate, then all variants (checkpointed)
+Rscript domains/flu/scripts/04_dev_select.R           # dev scores, selection, protocol freeze
+Rscript domains/flu/scripts/05_holdout.R              # one-shot holdout (guarded)
+Rscript domains/flu/scripts/06_decision_robustness_fresh.R
+python3 domains/flu/scripts/07_charts.py && python3 domains/flu/scripts/08_tables.py
+quarto render domains/flu/reports/flu_report.qmd
+Rscript tests/run_all.R && Rscript domains/flu/tests/test_flu.R
+```
+
+Runtime is about 20 minutes on one core, mostly the IRLS quantile regressions. The shared
+functions added to `R/epi_forecast.R` are `wis_quantiles`, `interval_coverage`,
+`quantile_pit`, `clustered_dm_test`, `newsvendor_quantity`, `newsvendor_cost`,
+`quantile_linear_recalibrate`, `cqr_scores`, `cqr_correction`, `apply_cqr_correction`,
+`adaptive_cqr_feedback` and `sort_quantile_rows`. `sha256_file` was added to
+`R/data_integrity.R`. All are covered by `tests/run_all.R`.
+
+{{< include _tables/dev_summary.md >}}
+
+: Development (2023-25) scores for all registered variants, including diagnostic variants. {#tbl-dev}
+
+**References.**
+Bosse NI, Abbott S, Cori A, van Leeuwen E, Bracher J, Funk S (2023). Scoring epidemiological forecasts on transformed scales. *PLOS Comput Biol* 19(8): e1011393.
+Bracher J, Ray EL, Gneiting T, Reich NG (2021). Evaluating epidemic forecasts in an interval format. *PLOS Comput Biol* 17(2): e1008618.
+Cramer EY et al. (2022). Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States. *PNAS* 119(15): e2113561119.
+Gibbs I, Candès E (2021). Adaptive conformal inference under distribution shift. *NeurIPS 34*.
+Mathis SM et al. (2024). Evaluation of FluSight influenza forecasting in the 2021-22 and 2022-23 seasons with a new target laboratory-confirmed influenza hospitalizations. *Nat Commun* 15: 6289.
+Romano Y, Patterson E, Candès E (2019). Conformalized quantile regression. *NeurIPS 32*.
+Rumack A, Tibshirani RJ, Rosenfeld R (2022). Recalibrating probabilistic forecasts of epidemics. *PLOS Comput Biol* 18(12): e1010771.
+CDC (2024). FluSight 2023-2024 Evaluation. cdc.gov/flu-forecasting/evaluation/2023-2024-report.html.

@@ -6,13 +6,22 @@ read_manifest_hashes <- function(path) {
   setNames(hashes, paths)
 }
 
-verify_data_manifest <- function(root = ".") {
-  manifest <- file.path(root, "data", "raw", "data_manifest.yml")
+sha256_file <- function(path) {
+  # tools::sha256sum exists only in R >= 4.5; fall back to the system utility.
+  if (exists("sha256sum", envir = asNamespace("tools"), inherits = FALSE)) {
+    return(unname(get("sha256sum", envir = asNamespace("tools"))(path)))
+  }
+  out <- system2("sha256sum", shQuote(path), stdout = TRUE)
+  sub("\\s.*$", "", out)
+}
+
+verify_data_manifest <- function(root = ".", manifest = NULL) {
+  if (is.null(manifest)) manifest <- file.path(root, "data", "raw", "data_manifest.yml")
   expected <- read_manifest_hashes(manifest)
   actual <- vapply(names(expected), function(path) {
     full <- file.path(root, path)
     if (!file.exists(full)) return(NA_character_)
-    unname(tools::sha256sum(full))
+    sha256_file(full)
   }, character(1))
   ok <- !is.na(actual) & actual == unname(expected)
   result <- data.frame(path = names(expected), expected_sha256 = unname(expected),

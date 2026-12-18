@@ -1,0 +1,1816 @@
+area_id,pollutant,dev_days_both,dev_exceed,h,eligible,lat,lon,selected
+E San Bernardino|CA,OZONE,1093,325,287.0,True,34.0588,-117.1477,True
+W San Bernardino M|CA,OZONE,1084,300,217.0,True,34.244,-117.5328,True
+C San Bernardino|CA,OZONE,1091,297,265.0,True,34.113,-117.371,False
+Big Bear Lake|CA,OZONE,1083,294,160.0,True,34.1734,-116.8851,False
+C San Bernardino M|CA,OZONE,1083,294,266.0,True,34.2413,-117.2755,False
+San Gabriel Mts|CA,OZONE,1093,284,157.0,True,34.3927,-118.1152,True
+NW San Bernardino|CA,OZONE,1031,252,194.0,True,34.1038,-117.6291,False
+Norco and Corona|CA,OZONE,1093,241,146.0,True,33.8584,-117.5285,True
+Metro Riverside CO|CA,OZONE,1091,241,194.0,True,34.0005,-117.4152,False
+E San Gabriel Vly|CA,OZONE,1056,226,168.0,True,34.13,-117.89,False
+Santa Clarita Vly|CA,OZONE,1080,214,172.0,True,34.3833,-118.5283,False
+Sequoia and Kings Canyon National Parks|CA,OZONE,984,210,59.0,True,36.4894,-118.8269,True
+Pomona Walnut Vly|CA,OZONE,1088,198,138.0,True,34.0666,-117.75,False
+SW San Bernardino|CA,OZONE,1088,198,142.0,True,34.0017,-117.6585,False
+Banning|CA,OZONE,1061,179,142.0,True,33.9208,-116.8583,False
+Hesperia|CA,OZONE,1038,164,104.0,True,34.4163,-117.2855,False
+Phelan|CA,OZONE,1068,159,97.0,True,34.425,-117.5897,False
+Visalia|CA,OZONE,574,137,105.0,True,36.3254,-119.3206,True
+Coachella Vly|CA,OZONE,1075,134,77.0,True,33.7684,-116.375,True
+Phoenix|AZ,OZONE,750,129,70.0,True,33.543,-112.071,True
+Anza Vly|CA,OZONE,1092,121,28.0,True,33.577,-116.789,True
+Temecula Vly|CA,OZONE,1092,121,15.0,True,33.537,-117.064,False
+Victorville|CA,OZONE,1049,120,51.0,True,34.5108,-117.3255,False
+Lake Elsinore|CA,OZONE,1057,119,79.0,True,33.6763,-117.3308,False
+E San Fernando Vly|CA,OZONE,1092,116,40.0,True,34.1758,-118.3169,False
+Antelope Vly|CA,OZONE,1071,112,27.0,True,34.6694,-118.1305,False
+Central LA CO|CA,OZONE,1093,106,8.0,True,34.0663,-118.2266,False
+W San Gabriel Vly|CA,OZONE,1093,97,62.0,True,34.1327,-118.1272,False
+W San Fernando Vly|CA,OZONE,1046,96,50.0,True,34.1991,-118.5327,True
+Fresno|CA,OZONE,553,95,77.0,True,36.7806,-119.7929,True
+San Diego Foothills|CA,OZONE,836,77,41.0,True,33.008,-116.903,True
+Imperial Valley|CA,OZONE,697,72,22.0,True,32.7919,-115.5637,True
+Calexico|CA,OZONE,672,56,20.0,True,32.6761,-115.4833,False
+Barstow|CA,OZONE,1049,54,10.0,True,34.8938,-117.0244,True
+Twentynine Palms|CA,OZONE,1049,54,0.0,True,34.3167,-116.0944,True
+Bakersfield|CA,OZONE,588,46,40.0,True,35.3577,-119.0046,True
+Baton Rouge Area|LA,OZONE,1089,44,16.0,True,30.449,-91.126,True
+Dona Ana County|NM,OZONE,1011,44,1.0,True,31.9187,-106.633,True
+Madera|CA,OZONE,625,43,26.0,True,36.968,-120.077,False
+Pinal County|AZ,OZONE,659,38,6.0,True,32.954,-111.7622,True
+Auburn|CA,OZONE,536,35,27.0,True,38.8963,-121.0784,True
+Kansas City|MO,OZONE,731,34,11.0,True,39.122,-94.552,True
+El Centro|CA,OZONE,647,33,13.0,True,32.6761,-115.4833,False
+Memphis|TN,OZONE,633,32,11.0,True,35.106,-90.001,True
+Tulsa|OK,OZONE,519,31,15.0,True,36.128,-95.916,True
+Modesto|CA,OZONE,562,29,15.0,True,37.6598,-120.9939,True
+Salmon|ID,PM2.5,590,28,20.0,True,45.1819,-113.8903,True
+Queen Valley|AZ,OZONE,634,27,4.0,True,33.29,-111.29,True
+Simi Valley|CA,OZONE,677,26,11.0,True,34.2764,-118.6838,False
+Arden Arcade-Del Paso Manor|CA,OZONE,516,26,16.0,True,38.6138,-121.368,False
+Roseville-Rocklin|CA,OZONE,544,25,17.0,True,38.7712,-121.2631,False
+Southeast LA CO|CA,OZONE,1091,23,3.0,True,33.9345,-118.0916,False
+Placerville|CA,OZONE,554,23,14.0,True,38.7296,-120.7992,False
+Cool|CA,OZONE,529,23,14.0,True,38.8909,-121.0034,False
+North Orange CO|CA,OZONE,1090,22,7.0,True,33.869,-117.8903,False
+S San Gabriel Vly|CA,OZONE,1031,22,9.0,True,34.0102,-118.0686,False
+Imperial Valley|CA,PM2.5,1089,21,2.0,True,32.7919,-115.5637,True
+Susquehanna Valley|PA,PM2.5,758,21,9.0,True,39.94,-76.623,True
+Nashville|TN,OZONE,727,20,8.0,True,36.171,-86.785,False
+Tucson|AZ,OZONE,732,18,1.0,True,32.222,-110.9265,False
+Idaho City|ID,PM2.5,719,18,11.0,True,43.823,-115.8386,True
+Norco and Corona|CA,PM2.5,1093,17,8.0,True,33.8584,-117.5285,True
+Omaha|NE,OZONE,719,17,8.0,True,41.2655,-95.9836,False
+Apache Junction|AZ,OZONE,633,17,2.0,True,33.4214,-111.5436,False
+Riverline|NJ,OZONE,541,17,4.0,True,39.909,-75.076,False
+Central|NJ,OZONE,542,16,3.0,True,40.401,-74.325,False
+Central LA CO|CA,PM2.5,1093,15,2.0,True,34.0663,-118.2266,True
+Metro Riverside CO|CA,PM2.5,1093,15,12.0,True,34.0005,-117.4152,True
+Liberty-Clairton Area|PA,PM2.5,748,15,7.0,True,40.3239,-79.8683,True
+St. Maries|ID,PM2.5,704,14,4.0,True,47.3166,-116.5703,True
+Northeast Urban|NJ,OZONE,536,14,3.0,True,40.692,-74.187,False
+Death Valley National Park|CA,OZONE,974,13,0.0,True,36.5092,-116.8481,False
+Calexico|CA,PM2.5,1025,12,2.0,True,32.6761,-115.4833,True
+San Diego Mesa and Inland Valley|CA,OZONE,841,12,3.0,True,32.967,-117.049,False
+Sandpoint|ID,PM2.5,669,12,8.0,True,48.2918,-116.5566,True
+Hernando|MS,OZONE,668,12,3.0,True,34.8275,-89.9889,False
+Hemet and San Jacinto|CA,OZONE,1066,11,9.0,True,33.7783,-116.9127,False
+Perris Vly|CA,OZONE,1066,11,9.0,True,33.7888,-117.2277,False
+Saddleback Vly|CA,OZONE,1057,11,6.0,True,33.6302,-117.675,False
+S Central LA CO|CA,PM2.5,1053,11,3.0,True,33.9288,-118.2108,True
+Trona|CA,OZONE,1016,11,3.0,True,35.7744,-117.3722,False
+Rocky Mountain National Park|CO,OZONE,983,11,7.0,True,40.2778,-105.5453,False
+Lewiston|ID,PM2.5,692,11,5.0,True,46.4047,-117.0178,True
+Mecklenburg County|NC,OZONE,658,11,4.0,True,35.227,-80.843,False
+C San Bernardino|CA,PM2.5,1046,10,5.0,True,34.113,-117.371,True
+E San Bernardino|CA,PM2.5,1041,10,4.0,True,34.0588,-117.1477,True
+NW San Bernardino|CA,PM2.5,1027,10,5.0,True,34.1038,-117.6291,True
+Columbus|OH,OZONE,656,10,2.0,True,39.989,-82.987,False
+New Orleans|LA,OZONE,1089,9,2.0,True,30.066,-89.931,False
+Vermont Mountain Valley Locations|VT,PM2.5,1012,9,2.0,True,44.26,-72.58,True
+San Juan County|NM,OZONE,1011,9,0.0,True,36.898,-108.342,False
+Philadelphia|PA,PM2.5,759,9,5.0,True,39.95,-75.151,True
+Coeur d'Alene|ID,PM2.5,714,9,3.0,True,47.6822,-116.7653,True
+McCall|ID,PM2.5,711,9,5.0,True,44.9069,-116.1065,True
+Knoxville|TN,OZONE,672,9,4.0,True,35.975,-83.946,False
+Pinehurst|ID,PM2.5,672,9,4.0,True,47.5364,-116.2367,True
+Red Hills|CA,OZONE,609,9,0.0,True,35.65,-120.38,False
+Brawley|CA,PM2.5,1067,8,0.0,True,32.9783,-115.5383,True
+Bennington|VT,PM2.5,1004,8,3.0,True,42.8975,-73.2508,True
+Big Bear Lake|CA,PM2.5,883,8,7.0,True,34.1734,-116.8851,True
+San Diego Coast|CA,OZONE,853,8,0.0,True,32.902,-117.223,False
+Eastern Lake Ontario Region|NY,PM2.5,782,8,6.0,True,43.5263,-76.8398,True
+New York City Region|NY,PM2.5,782,8,5.0,True,40.8419,-73.8359,True
+Western New York Region|NY,PM2.5,782,8,5.0,True,42.6595,-79.0628,True
+Lehigh Valley|PA,PM2.5,758,8,4.0,True,40.614,-75.59,True
+Winchester|VA,PM2.5,751,8,4.0,True,39.15,-78.15,True
+Phoenix|AZ,PM2.5,750,8,5.0,True,33.543,-112.071,True
+Birmingham|AL,PM2.5,725,8,0.0,True,33.56,-86.75,True
+Ketchum|ID,PM2.5,696,8,2.0,True,43.6826,-114.3711,True
+Grangeville|ID,PM2.5,693,8,5.0,True,45.9274,-116.1059,True
+Westmorland|CA,OZONE,680,8,5.0,True,33.0325,-115.6225,False
+Great Smoky Mtns. Natl. Park - TN|TN,OZONE,672,8,4.0,True,35.6331,-83.9415,False
+Casa Grande|AZ,OZONE,633,8,0.0,True,32.8775,-111.8522,False
+Colfax|CA,PM2.5,622,8,8.0,True,39.1003,-120.9528,True
+Central New York Region|NY,PM2.5,585,8,5.0,True,42.8049,-76.3589,True
+Metropolitan Washington|DC,PM2.5,578,8,6.0,True,38.919,-77.013,True
+North Central|NJ,OZONE,540,8,0.0,True,40.767,-74.632,False
+Folsom|CA,OZONE,512,8,6.0,True,38.6767,-121.1461,False
+Greenville-Spartanburg|SC,OZONE,504,8,1.0,True,34.919,-82.149,False
+San Gabriel Mts|CA,PM2.5,1093,7,1.0,True,34.3927,-118.1152,True
+Forsyth County-Winston-Salem-Greensboro-High Point|NC,PM2.5,1069,7,3.0,True,36.051,-80.144,True
+Youngstown|OH,PM2.5,1066,7,6.0,True,41.0992,-80.6464,True
+Columbus|OH,PM2.5,1064,7,4.0,True,39.989,-82.987,True
+E San Gabriel Vly|CA,PM2.5,1051,7,4.0,True,34.13,-117.89,False
+Pittsburgh|PA,PM2.5,768,7,5.0,True,40.434,-79.984,False
+Northern Virginia|VA,PM2.5,754,7,6.0,True,38.834,-77.276,False
+Dayton|OH,PM2.5,706,7,7.0,True,39.7591,-84.1913,False
+Mississippi Gulf Coast|MS,OZONE,691,7,0.0,True,30.37,-89.1,False
+Piru|CA,OZONE,679,7,2.0,True,34.4043,-118.8099,False
+Northeast Urban|NJ,PM2.5,651,7,3.0,True,40.692,-74.187,False
+Auburn|CA,PM2.5,597,7,7.0,True,38.8963,-121.0784,False
+San Jose|CA,OZONE,553,7,5.0,True,37.33,-121.9,False
+Sacramento|CA,OZONE,551,7,7.0,True,38.567,-121.467,False
+Niland|CA,OZONE,537,7,3.0,True,33.2136,-115.5444,False
+Sloughhouse|CA,OZONE,537,7,6.0,True,38.4945,-121.2111,False
+Lake Charles|LA,OZONE,1088,6,0.0,True,30.2278,-93.5797,False
+Central Orange|CA,OZONE,1052,6,2.0,True,33.813,-117.964,False
+W San Gabriel Vly|CA,PM2.5,1050,6,2.0,True,34.1327,-118.1272,False
+Yosemite National Park|CA,OZONE,999,6,0.0,True,37.7133,-119.7061,False
+Lower Hudson Valley Region|NY,PM2.5,758,6,3.0,True,41.74,-73.7654,False
+Upper Hudson Valley Region|NY,PM2.5,757,6,3.0,True,42.5884,-73.5646,False
+Twin Falls|ID,PM2.5,688,6,1.0,True,42.5641,-114.4462,False
+Forsyth County-Winston-Salem-Greensboro-High Point|NC,OZONE,655,6,1.0,True,36.051,-80.144,False
+Graham County|NC,OZONE,649,6,0.0,True,35.3501,-83.833,False
+South Coastal|NJ,PM2.5,648,6,2.0,True,39.372,-74.553,False
+Adirondacks Region|NY,PM2.5,607,6,2.0,True,44.271,-74.2693,False
+E San Fernando Vly|CA,PM2.5,1093,5,1.0,True,34.1758,-118.3169,False
+Lafayette|LA,OZONE,1087,5,0.0,True,30.2258,-92.0428,False
+Saddleback Vly|CA,PM2.5,1044,5,1.0,True,33.6302,-117.675,False
+Central Orange|CA,PM2.5,1042,5,3.0,True,33.813,-117.964,False
+North Orange CO|CA,PM2.5,1042,5,2.0,True,33.869,-117.8903,False
+Southeast LA CO|CA,PM2.5,1042,5,3.0,True,33.9345,-118.0916,False
+Wake County|NC,PM2.5,1041,5,1.0,True,35.878,-78.787,False
+Burlington|VT,PM2.5,1008,5,0.0,True,44.467,-73.201,False
+Cincinnati|OH,PM2.5,793,5,5.0,True,39.104,-84.523,False
+Oakland|CA,PM2.5,734,5,2.0,True,37.8,-122.27,False
+Bridgeport|CT,PM2.5,721,5,3.0,True,41.184,-73.19,False
+Stratford|CT,PM2.5,720,5,3.0,True,41.1519,-73.1036,False
+Yuma|AZ,OZONE,719,5,0.0,True,32.6902,-114.6144,False
+Nogales|AZ,PM2.5,708,5,2.0,True,31.3372,-110.9367,False
+Franklin County|ID,PM2.5,696,5,4.0,True,42.0133,-111.8092,False
+Little Rock-North Little Rock|AR,OZONE,683,5,0.0,True,34.722,-92.354,False
+Hagerstown Region|MD,PM2.5,669,5,3.0,True,39.6116,-77.9143,False
+Chattanooga|TN,OZONE,658,5,3.0,True,35.0433,-85.31,False
+Riverline|NJ,PM2.5,637,5,3.0,True,39.909,-75.076,False
+Delaware Water Gap|NJ,PM2.5,585,5,2.0,True,40.991,-74.939,False
+Knoxville|TN,PM2.5,1083,4,0.0,True,35.975,-83.946,False
+Baton Rouge Area|LA,PM2.5,1080,4,3.0,True,30.449,-91.126,False
+Chattanooga|TN,PM2.5,1080,4,0.0,True,35.0433,-85.31,False
+Mammoth Cave National Park|KY,OZONE,993,4,0.0,True,37.1319,-86.1478,False
+Portland|OR,PM2.5,981,4,0.0,True,45.538,-122.656,False
+Portland|OR,OZONE,891,4,2.0,True,45.538,-122.656,False
+Richmond|VA,PM2.5,753,4,1.0,True,37.531,-77.475,False
+Roanoke|VA,PM2.5,749,4,1.0,True,37.278,-79.958,False
+Hartford|CT,PM2.5,721,4,3.0,True,41.785,-72.63,False
+New London-Groton|CT,PM2.5,721,4,3.0,True,41.343,-72.03,False
+Danbury|CT,PM2.5,718,4,3.0,True,41.4014,-73.4464,False
+Torrington|CT,PM2.5,713,4,3.0,True,41.82,-73.2956,False
+New Haven|CT,PM2.5,712,4,3.0,True,41.3392,-72.9214,False
+Northeast Maryland|MD,PM2.5,709,4,3.0,True,39.546,-75.9574,False
+Little Rock-North Little Rock|AR,PM2.5,707,4,0.0,True,34.722,-92.354,False
+Suburban DC|MD,PM2.5,707,4,3.0,True,39.0402,-76.9777,False
+Moscow|ID,PM2.5,694,4,2.0,True,46.728,-116.9557,False
+Long Island|NY,PM2.5,693,4,4.0,True,40.768,-73.6202,False
+Lower Eastern Shore|MD,PM2.5,691,4,3.0,True,38.6894,-75.9989,False
+Upper Eastern Shore|MD,PM2.5,691,4,3.0,True,39.1557,-76.0535,False
+Northern Baltimore|MD,PM2.5,684,4,3.0,True,39.693,-76.5112,False
+Metro Baltimore|MD,PM2.5,679,4,3.0,True,39.1876,-76.5904,False
+Pocatello|ID,PM2.5,672,4,0.0,True,42.8767,-112.4472,False
+Springdale (Springdale-Fayetteville-Bentonville)|AR,OZONE,652,4,0.0,True,36.1796,-94.1166,False
+Central|NJ,PM2.5,651,4,2.0,True,40.401,-74.325,False
+Haywood County|NC,OZONE,650,4,0.0,True,35.5558,-82.9821,False
+Arden Arcade-Del Paso Manor|CA,PM2.5,621,4,1.0,True,38.6138,-121.368,False
+Monmouth County|NJ,PM2.5,608,4,2.0,True,40.356,-74.23,False
+Southeast Burlington and Ocean Counties|NJ,PM2.5,608,4,2.0,True,39.798,-74.214,False
+Youngstown|OH,OZONE,596,4,0.0,True,41.0992,-80.6464,False
+Anza Vly|CA,PM2.5,1092,3,1.0,True,33.577,-116.789,False
+Temecula Vly|CA,PM2.5,1092,3,1.0,True,33.537,-117.064,False
+New Orleans|LA,PM2.5,1089,3,2.0,True,30.066,-89.931,False
+Mecklenburg County|NC,PM2.5,1082,3,2.0,True,35.227,-80.843,False
+Shreveport|LA,OZONE,1082,3,0.0,True,32.5364,-93.749,False
+Lake Elsinore|CA,PM2.5,1075,3,1.0,True,33.6763,-117.3308,False
+Great Smoky Mtns. Natl. Park - TN|TN,PM2.5,1066,3,0.0,True,35.6331,-83.9415,False
+Banning|CA,PM2.5,1037,3,0.0,True,33.9208,-116.8583,False
+Lincoln County|NC,PM2.5,1036,3,2.0,True,35.4856,-81.2235,False
+Southern Ute Indian Reservation|CO,OZONE,1003,3,0.0,True,37.298,-108.135,False
+Rowan County|NC,PM2.5,1000,3,2.0,True,35.6399,-80.5252,False
+Thibodaux|LA,PM2.5,993,3,1.0,True,29.7639,-90.7653,False
+Alexander County|NC,PM2.5,954,3,2.0,True,35.9208,-81.1773,False
+Caldwell County|NC,PM2.5,954,3,2.0,True,35.953,-81.5466,False
+Catawba County|NC,PM2.5,954,3,2.0,True,35.739,-81.326,False
+Memphis|TN,PM2.5,733,3,0.0,True,35.106,-90.001,False
+Clarksville-Montgomery County|TN,OZONE,722,3,0.0,True,36.53,-87.36,False
+Tulsa|OK,PM2.5,691,3,0.0,True,36.128,-95.916,False
+Granville County|NC,OZONE,651,3,1.0,True,36.3039,-78.653,False
+North Central|NJ,PM2.5,623,3,1.0,True,40.767,-74.632,False
+Pinal Air Park|AZ,OZONE,615,3,0.0,True,32.5083,-111.308,False
+Livermore|CA,OZONE,614,3,2.0,True,37.68,-121.77,False
+Fairfield|CA,OZONE,607,3,3.0,True,38.25,-122.04,False
+Southern Bay|NJ,PM2.5,606,3,1.0,True,39.459,-75.282,False
+Southern Bay|NJ,OZONE,519,3,0.0,True,39.459,-75.282,False
+Columbia|SC,OZONE,505,3,0.0,True,34.039,-80.886,False
+"York, Chester, and Lancaster|SC",OZONE,503,3,0.0,True,34.9392,-81.0283,False
+Clarksville-Montgomery County|TN,PM2.5,1087,2,0.0,True,36.53,-87.36,False
+W San Bernardino M|CA,PM2.5,1071,2,1.0,True,34.244,-117.5328,False
+Lake Charles|LA,PM2.5,1070,2,0.0,True,30.2278,-93.5797,False
+Antelope Vly|CA,PM2.5,1064,2,0.0,True,34.6694,-118.1305,False
+W San Fernando Vly|CA,PM2.5,1059,2,0.0,True,34.1991,-118.5327,False
+N Coastal Orange|CA,OZONE,1056,2,0.0,True,33.6738,-117.9258,False
+S Central LA CO|CA,OZONE,1056,2,0.0,True,33.9288,-118.2108,False
+South Coastal LA|CA,OZONE,1056,2,0.0,True,33.8236,-118.1886,False
+Tri-Cities|TN,PM2.5,1050,2,0.0,True,36.53,-82.557,False
+Rutland|VT,PM2.5,1005,2,0.0,True,43.6083,-72.9822,False
+Durham County|NC,PM2.5,1001,2,0.0,True,36.0359,-78.8768,False
+Granville County|NC,PM2.5,1001,2,0.0,True,36.3039,-78.653,False
+Person County|NC,PM2.5,1001,2,0.0,True,36.39,-78.9718,False
+Shreveport|LA,PM2.5,996,2,1.0,True,32.5364,-93.749,False
+Cumberland County|NC,PM2.5,955,2,0.0,True,35.072,-78.9,False
+Montgomery County|NC,PM2.5,945,2,1.0,True,35.3324,-79.9057,False
+Vermont Mountain Valley Locations|VT,OZONE,859,2,0.0,True,44.26,-72.58,False
+Bennington|VT,OZONE,849,2,0.0,True,42.8975,-73.2508,False
+Hampton Roads|VA,PM2.5,749,2,1.0,True,36.9,-76.19,False
+Western Maryland|MD,PM2.5,722,2,2.0,True,39.5655,-77.7219,False
+Omaha|NE,PM2.5,714,2,1.0,True,41.2655,-95.9836,False
+Yuma|AZ,PM2.5,697,2,0.0,True,32.6902,-114.6144,False
+Jackson|MS,OZONE,692,2,0.0,True,32.3302,-90.166,False
+Flagstaff|AZ,OZONE,675,2,0.0,True,35.2061,-111.6528,False
+Springdale (Springdale-Fayetteville-Bentonville)|AR,PM2.5,673,2,0.0,True,36.1796,-94.1166,False
+Carteret County|NC,OZONE,659,2,0.0,True,34.8273,-76.6551,False
+Lenoir County|NC,OZONE,653,2,0.0,True,35.2387,-77.6411,False
+Wake County|NC,OZONE,640,2,0.0,True,35.878,-78.787,False
+Hidden Valley|AZ,PM2.5,638,2,0.0,True,32.8848,-112.037,False
+Woodland|CA,PM2.5,638,2,0.0,True,38.6784,-121.7741,False
+Rio Vista|CA,PM2.5,613,2,1.0,True,38.2183,-121.77,False
+Sacramento|CA,PM2.5,611,2,2.0,True,38.567,-121.467,False
+Carrizo Plains|CA,OZONE,610,2,0.0,True,35.32,-120.0,False
+Paso Robles|CA,OZONE,600,2,0.0,True,35.63,-120.66,False
+Folsom|CA,PM2.5,563,2,1.0,True,38.6767,-121.1461,False
+Colfax|CA,OZONE,538,2,1.0,True,39.1003,-120.9528,False
+Woodland|CA,OZONE,529,2,0.0,True,38.6784,-121.7741,False
+Charleston|SC,OZONE,505,2,0.0,True,32.8,-79.95,False
+Nashville|TN,PM2.5,1087,1,0.0,True,36.171,-86.785,False
+Phelan|CA,PM2.5,1077,1,0.0,True,34.425,-117.5897,False
+Victorville|CA,PM2.5,1077,1,0.0,True,34.5108,-117.3255,False
+N Coastal Orange|CA,PM2.5,1060,1,1.0,True,33.6738,-117.9258,False
+South Coastal LA|CA,PM2.5,1060,1,1.0,True,33.8236,-118.1886,False
+Carteret County|NC,PM2.5,1049,1,0.0,True,34.8273,-76.6551,False
+Lenoir County|NC,PM2.5,1049,1,0.0,True,35.2387,-77.6411,False
+Martin County|NC,PM2.5,1049,1,0.0,True,35.8426,-77.108,False
+Pitt County|NC,PM2.5,1049,1,0.0,True,35.6376,-77.3818,False
+SW Coastal LA|CA,PM2.5,1047,1,0.0,True,33.9541,-118.4302,False
+Thibodaux|LA,OZONE,1043,1,0.0,True,29.7639,-90.7653,False
+Northampton County|NC,PM2.5,1033,1,0.0,True,36.4181,-77.3973,False
+Lafayette|LA,PM2.5,1029,1,1.0,True,30.2258,-92.0428,False
+Avery County|NC,PM2.5,1019,1,1.0,True,36.0768,-81.9226,False
+Mitchell County|NC,PM2.5,1019,1,1.0,True,36.0131,-82.1639,False
+New Hanover County|NC,PM2.5,1019,1,1.0,True,34.273,-77.9079,False
+Yancey County|NC,PM2.5,1019,1,1.0,True,35.8985,-82.3081,False
+Graham County|NC,PM2.5,1011,1,1.0,True,35.3501,-83.833,False
+Macon County|NC,PM2.5,1011,1,1.0,True,35.1504,-83.4226,False
+Swain County|NC,PM2.5,1011,1,1.0,True,35.4868,-83.4923,False
+Johnston County|NC,PM2.5,983,1,0.0,True,35.5184,-78.3651,False
+SW Coastal LA|CA,OZONE,924,1,0.0,True,33.9541,-118.4302,False
+C San Bernardino M|CA,PM2.5,883,1,1.0,True,34.2413,-117.2755,False
+San Diego Coast|CA,PM2.5,856,1,0.0,True,32.902,-117.223,False
+Burlington|VT,OZONE,842,1,0.0,True,44.467,-73.201,False
+El Centro|CA,PM2.5,764,1,0.0,True,32.6761,-115.4833,False
+Prescott|AZ,OZONE,733,1,0.0,True,34.6121,-112.4632,False
+Oklahoma City|OK,PM2.5,684,1,0.0,True,35.467,-97.513,False
+Ojai|CA,OZONE,681,1,0.0,True,34.448,-119.2313,False
+Oxnard|CA,PM2.5,661,1,0.0,True,34.2524,-119.1432,False
+Alexander County|NC,OZONE,651,1,0.0,True,35.9208,-81.1773,False
+Union County|NC,OZONE,651,1,0.0,True,34.9883,-80.5307,False
+Person County|NC,OZONE,650,1,0.0,True,36.39,-78.9718,False
+Cumberland County|NC,OZONE,642,1,0.0,True,35.072,-78.9,False
+Rowan County|NC,OZONE,640,1,0.0,True,35.6399,-80.5252,False
+San Francisco|CA,PM2.5,640,1,0.0,True,37.75,-122.43,False
+Johnston County|NC,OZONE,639,1,0.0,True,35.5184,-78.3651,False
+Lincoln County|NC,OZONE,627,1,0.0,True,35.4856,-81.2235,False
+Roseville-Rocklin|CA,PM2.5,618,1,1.0,True,38.7712,-121.2631,False
+South Ridges|NC,OZONE,615,1,0.0,True,35.5847,-83.0623,False
+Idaho Falls|ID,PM2.5,590,1,0.0,True,43.5183,-111.9792,False
+Fremont|CA,OZONE,574,1,0.0,True,37.55,-122.03,False
+Lincoln|CA,OZONE,536,1,1.0,True,38.89,-121.3,False
+Davis|CA,OZONE,523,1,0.0,True,38.5448,-121.7411,False
+Elk Grove|CA,OZONE,520,1,1.0,True,38.4086,-121.3733,False
+Delaware Water Gap|NJ,OZONE,502,1,0.0,True,40.991,-74.939,False
+Santa Clarita Vly|CA,PM2.5,1081,0,0.0,True,34.3833,-118.5283,False
+Hemet and San Jacinto|CA,PM2.5,1079,0,0.0,True,33.7783,-116.9127,False
+Perris Vly|CA,PM2.5,1079,0,0.0,True,33.7888,-117.2277,False
+NW Coastal LA|CA,OZONE,1058,0,0.0,True,34.0505,-118.4566,False
+Monroe|LA,OZONE,1056,0,0.0,True,32.5097,-92.0461,False
+Buncombe County|NC,PM2.5,1038,0,0.0,True,35.595,-82.551,False
+Haywood County|NC,PM2.5,1038,0,0.0,True,35.5558,-82.9821,False
+Edgecombe County|NC,PM2.5,1007,0,0.0,True,35.9382,-77.7905,False
+San Diego Mesa and Inland Valley|CA,PM2.5,858,0,0.0,True,32.967,-117.049,False
+San Diego Foothills|CA,PM2.5,847,0,0.0,True,33.008,-116.903,False
+Lassen Volcanic National Park|CA,OZONE,839,0,0.0,True,40.5403,-121.5764,False
+Rutland|VT,OZONE,800,0,0.0,True,43.6083,-72.9822,False
+Tucson|AZ,PM2.5,733,0,0.0,True,32.222,-110.9265,False
+Huntsville|AL,PM2.5,711,0,0.0,True,34.69,-86.59,False
+Thousand Oaks|CA,OZONE,678,0,0.0,True,34.2101,-118.8705,False
+Oxnard|CA,OZONE,677,0,0.0,True,34.2524,-119.1432,False
+Ojai|CA,PM2.5,674,0,0.0,True,34.448,-119.2313,False
+Simi Valley|CA,PM2.5,672,0,0.0,True,34.2764,-118.6838,False
+Thousand Oaks|CA,PM2.5,672,0,0.0,True,34.2101,-118.8705,False
+Piru|CA,PM2.5,670,0,0.0,True,34.4043,-118.8099,False
+Macon County|NC,OZONE,656,0,0.0,True,35.1504,-83.4226,False
+Tri-Cities|TN,OZONE,654,0,0.0,True,36.53,-82.557,False
+Martin County|NC,OZONE,650,0,0.0,True,35.8426,-77.108,False
+Edgecombe County|NC,OZONE,647,0,0.0,True,35.9382,-77.7905,False
+Pitt County|NC,OZONE,647,0,0.0,True,35.6376,-77.3818,False
+Buncombe County|NC,OZONE,644,0,0.0,True,35.595,-82.551,False
+Vacaville|CA,PM2.5,642,0,0.0,True,38.3525,-121.9617,False
+Durham County|NC,OZONE,641,0,0.0,True,36.0359,-78.8768,False
+Swain County|NC,OZONE,639,0,0.0,True,35.4868,-83.4923,False
+New Hanover County|NC,OZONE,637,0,0.0,True,34.273,-77.9079,False
+Caldwell County|NC,OZONE,628,0,0.0,True,35.953,-81.5466,False
+Catawba County|NC,OZONE,628,0,0.0,True,35.739,-81.326,False
+Lawton|OK,PM2.5,627,0,0.0,True,34.6,-98.423,False
+Elk Grove|CA,PM2.5,623,0,0.0,True,38.4086,-121.3733,False
+Montgomery County|NC,OZONE,623,0,0.0,True,35.3324,-79.9057,False
+Sloughhouse|CA,PM2.5,622,0,0.0,True,38.4945,-121.2111,False
+Pinal County|AZ,PM2.5,618,0,0.0,True,32.954,-111.7622,False
+Union County|NC,PM2.5,616,0,0.0,True,34.9883,-80.5307,False
+Davis|CA,PM2.5,613,0,0.0,True,38.5448,-121.7411,False
+San Luis Obispo|CA,PM2.5,612,0,0.0,True,35.27,-120.66,False
+Atascadero|CA,PM2.5,606,0,0.0,True,35.49,-120.69,False
+Casa Grande|AZ,PM2.5,606,0,0.0,True,32.8775,-111.8522,False
+Morro Bay|CA,OZONE,604,0,0.0,True,35.36,-120.83,False
+Avery County|NC,OZONE,599,0,0.0,True,36.0768,-81.9226,False
+Nipomo|CA,OZONE,599,0,0.0,True,35.03,-120.48,False
+Atascadero|CA,OZONE,586,0,0.0,True,35.49,-120.69,False
+Redwood City|CA,OZONE,560,0,0.0,True,37.48,-122.22,False
+Vacaville|CA,OZONE,548,0,0.0,True,38.3525,-121.9617,False
+South Coastal|NJ,OZONE,531,0,0.0,True,39.372,-74.553,False
+Lincoln|CA,PM2.5,517,0,0.0,True,38.89,-121.3,False
+Aiken-Augusta - SC and GA|SC,OZONE,506,0,0.0,True,33.37,-81.97,False
+Concord|CA,OZONE,506,0,0.0,True,37.97,-122.03,False
+Florence and Darlington|SC,OZONE,505,0,0.0,True,34.18,-79.72,False
+Bakersfield|CA,PM2.5,403,59,52.0,False,35.3577,-119.0046,False
+Hanford|CA,OZONE,498,46,28.0,False,36.325,-119.647,False
+Hanford|CA,PM2.5,414,46,23.0,False,36.325,-119.647,False
+Mexicali|MX,PM2.5,266,44,22.0,False,32.6245,-115.4523,False
+Merced|CA,OZONE,485,33,12.0,False,37.2963,-120.4844,False
+Greenwich|CT,OZONE,294,31,15.0,False,41.0036,-73.5853,False
+Westport|CT,OZONE,297,29,11.0,False,41.1189,-73.3369,False
+Oklahoma City|OK,OZONE,426,28,14.0,False,35.467,-97.513,False
+New York City Region|NY,OZONE,385,27,11.0,False,40.8419,-73.8359,False
+Fresno|CA,PM2.5,457,26,24.0,False,36.7806,-119.7929,False
+Cincinnati|OH,OZONE,484,24,13.0,False,39.104,-84.523,False
+Bridgeport|CT,OZONE,304,23,8.0,False,41.184,-73.19,False
+Stratford|CT,OZONE,304,23,8.0,False,41.1519,-73.1036,False
+Northern Virginia|VA,OZONE,317,22,6.0,False,38.834,-77.276,False
+Philadelphia|PA,OZONE,319,21,10.0,False,39.95,-75.151,False
+Long Island|NY,OZONE,385,20,5.0,False,40.768,-73.6202,False
+Visalia|CA,PM2.5,342,19,8.0,False,36.3254,-119.3206,False
+Birmingham|AL,OZONE,465,18,7.0,False,33.56,-86.75,False
+Portola|CA,PM2.5,404,18,0.0,False,39.8083,-120.4717,False
+Stockton|CA,PM2.5,464,17,5.0,False,37.9699,-121.3067,False
+Boise|ID,OZONE,347,17,6.0,False,43.6361,-116.2033,False
+Darrington|WA,PM2.5,313,17,8.0,False,48.248,-121.6032,False
+Metropolitan Washington|DC,OZONE,207,17,5.0,False,38.919,-77.013,False
+Pittsburgh|PA,OZONE,322,16,1.0,False,40.434,-79.984,False
+Danbury|CT,OZONE,299,16,4.0,False,41.4014,-73.4464,False
+Modesto|CA,PM2.5,422,15,3.0,False,37.6598,-120.9939,False
+Boise|ID,PM2.5,384,14,8.0,False,43.6361,-116.2033,False
+Metro Baltimore|MD,OZONE,333,14,6.0,False,39.1876,-76.5904,False
+Atlanta|GA,OZONE,230,14,9.0,False,33.65,-84.43,False
+Suburban DC|MD,OZONE,334,13,4.0,False,39.0402,-76.9777,False
+Northeast Maryland|MD,OZONE,333,13,4.0,False,39.546,-75.9574,False
+Madison|CT,OZONE,300,13,2.0,False,41.2583,-72.5506,False
+Southeast Burlington and Ocean Counties|NJ,OZONE,426,12,2.0,False,39.798,-74.214,False
+Hartford|CT,OZONE,296,12,1.0,False,41.785,-72.63,False
+New Haven|CT,OZONE,291,12,7.0,False,41.3392,-72.9214,False
+Ardmore|OK,OZONE,151,12,0.0,False,34.174,-97.144,False
+Lehigh Valley|PA,OZONE,318,11,1.0,False,40.614,-75.59,False
+Dayton|OH,OZONE,483,10,2.0,False,39.7591,-84.1913,False
+Southwestern Minnesota|MN,PM2.5,395,10,8.0,False,44.7525,-95.5677,False
+Lower Hudson Valley Region|NY,OZONE,383,10,5.0,False,41.74,-73.7654,False
+South Central Minnesota|MN,PM2.5,374,10,6.0,False,44.256,-94.094,False
+Porthill (seasonal)|ID,PM2.5,349,10,5.0,False,48.9983,-116.4981,False
+Susquehanna Valley|PA,OZONE,318,10,0.0,False,39.94,-76.623,False
+Torrington|CT,OZONE,294,10,0.0,False,41.82,-73.2956,False
+Northern Twin Cities Metro|MN,OZONE,279,10,7.0,False,45.21,-93.28,False
+Middletown|CT,OZONE,200,10,2.0,False,41.5519,-72.6308,False
+Twin Cities|MN,PM2.5,403,9,5.0,False,44.955,-93.185,False
+Red River Valley South|MN,PM2.5,392,9,7.0,False,46.9095,-96.6489,False
+Red River Valley North|MN,PM2.5,389,9,7.0,False,48.3714,-97.0337,False
+Western New York Region|NY,OZONE,384,9,1.0,False,42.6595,-79.0628,False
+Tacoma-Puyallup|WA,PM2.5,328,9,3.0,False,47.1864,-122.4517,False
+New London-Groton|CT,OZONE,298,9,1.0,False,41.343,-72.03,False
+Lawton|OK,OZONE,378,8,1.0,False,34.6,-98.423,False
+Mount Hall (seasonal)|ID,PM2.5,365,8,4.0,False,48.894,-116.3594,False
+Madera|CA,PM2.5,350,8,6.0,False,36.968,-120.077,False
+Northern Baltimore|MD,OZONE,330,8,2.0,False,39.693,-76.5112,False
+Seattle-Bellevue-Kent Valley|WA,PM2.5,328,8,7.0,False,47.562,-122.3405,False
+Everett-Marysville-Lynnwood|WA,PM2.5,317,8,6.0,False,48.0551,-122.1758,False
+Stafford|CT,OZONE,302,8,1.0,False,41.9756,-72.3867,False
+Southern Twin Cities Metro|MN,OZONE,277,8,6.0,False,44.71,-93.25,False
+Greater New Castle County|DE,PM2.5,273,8,6.0,False,39.58,-75.68,False
+Narragansett|RI,OZONE,405,7,1.0,False,41.4942,-71.4219,False
+Northwestern Minnesota|MN,PM2.5,404,7,5.0,False,47.9437,-95.6024,False
+Southern Twin Cities Metro|MN,PM2.5,403,7,4.0,False,44.71,-93.25,False
+Lower Eastern Shore|MD,OZONE,333,7,1.0,False,38.6894,-75.9989,False
+Upper Eastern Shore|MD,OZONE,332,7,1.0,False,39.1557,-76.0535,False
+Wilmington Area|DE,OZONE,296,7,0.0,False,39.7391,-75.5398,False
+Kent County|DE,PM2.5,272,7,6.0,False,39.0647,-75.579,False
+Rochester Area|MN,OZONE,272,7,6.0,False,43.9969,-92.4504,False
+Northern Twin Cities Metro|MN,PM2.5,403,6,4.0,False,45.21,-93.28,False
+Rochester Area|MN,PM2.5,399,6,4.0,False,43.9969,-92.4504,False
+NW Oklahoma|OK,OZONE,389,6,0.0,False,36.1584,-98.9319,False
+Indiana County|PA,PM2.5,385,6,4.0,False,40.6851,-79.1097,False
+Merced|CA,PM2.5,335,6,2.0,False,37.2963,-120.4844,False
+Maryland Piedmont|MD,OZONE,334,6,3.0,False,39.4732,-77.3139,False
+Twin Cities|MN,OZONE,277,6,5.0,False,44.955,-93.185,False
+Sussex County|DE,PM2.5,272,6,5.0,False,38.69,-75.38,False
+Waterbury|CT,OZONE,196,6,1.0,False,41.56,-73.05,False
+Monmouth County|NJ,OZONE,429,5,0.0,False,40.356,-74.23,False
+Minnesota Arrowhead|MN,PM2.5,404,5,1.0,False,47.8303,-91.0281,False
+West Central Minnesota|MN,PM2.5,397,5,4.0,False,46.4603,-95.5234,False
+Altoona|PA,PM2.5,388,5,4.0,False,40.5187,-78.3947,False
+Erie|PA,PM2.5,388,5,3.0,False,42.1292,-80.0851,False
+State College|PA,PM2.5,386,5,4.0,False,40.7934,-77.86,False
+Eastern Lake Ontario Region|NY,OZONE,384,5,1.0,False,43.5263,-76.8398,False
+Scranton and Wilkes-Barre|PA,PM2.5,378,5,3.0,False,41.3363,-75.7274,False
+Mercer County|PA,OZONE,313,5,0.0,False,41.262,-80.1875,False
+Wilmington Area|DE,PM2.5,274,5,5.0,False,39.7391,-75.5398,False
+St. Cloud Area|MN,OZONE,271,5,4.0,False,45.5498,-94.1335,False
+Cascade foothills of east King-Pierce counties|WA,PM2.5,233,5,4.0,False,47.1411,-121.9367,False
+Capistrano Vly|CA,OZONE,211,5,0.0,False,33.5493,-117.5715,False
+Central Coastal|CA,OZONE,211,5,0.0,False,33.5924,-117.7724,False
+Northern Virginia/DC|DC,OZONE,104,5,1.0,False,38.919,-77.013,False
+Aquinnah|MA,OZONE,55,5,0.0,False,41.33,-70.79,False
+Westport|CT,PM2.5,463,4,3.0,False,41.1189,-73.3369,False
+Waterbury|CT,PM2.5,458,4,3.0,False,41.56,-73.05,False
+Middletown|CT,PM2.5,440,4,3.0,False,41.5519,-72.6308,False
+St. Cloud Area|MN,PM2.5,403,4,1.0,False,45.5498,-94.1335,False
+Duluth Area|MN,PM2.5,402,4,1.0,False,46.7137,-92.5117,False
+Mercer County|PA,PM2.5,383,4,2.0,False,41.262,-80.1875,False
+Minneapolis-St. Paul|MN,PM2.5,346,4,2.0,False,44.955,-93.185,False
+South Twin Cities Metro|MN,PM2.5,341,4,2.0,False,44.71,-93.25,False
+Southern Maryland|MD,OZONE,333,4,0.0,False,38.3815,-76.7801,False
+Bremerton-Silverdale-Bainbridge Island|WA,PM2.5,325,4,2.0,False,47.64,-122.647,False
+Winchester|VA,OZONE,316,4,1.0,False,39.15,-78.15,False
+East Central Minnesota|MN,OZONE,274,4,4.0,False,45.6842,-93.1604,False
+Southwestern Minnesota|MN,OZONE,274,4,2.0,False,44.7525,-95.5677,False
+South Central Minnesota|MN,OZONE,272,4,2.0,False,44.256,-94.094,False
+Central Minnesota|MN,OZONE,271,4,3.0,False,46.5444,-94.0916,False
+Mississippi River Valley|MN,PM2.5,145,4,2.0,False,44.05,-91.8695,False
+Cascade foothills of east King-Pierce counties|WA,OZONE,139,4,4.0,False,47.1411,-121.9367,False
+Border Area|CA,PM2.5,136,4,0.0,False,32.55,-116.95,False
+Pittsfield|MA,PM2.5,97,4,3.0,False,42.448,-73.2553,False
+Fall River|MA,OZONE,74,4,0.0,False,41.6853,-71.1664,False
+Greenfield|MA,PM2.5,72,4,2.0,False,42.6058,-72.5967,False
+Narragansett|RI,PM2.5,469,3,3.0,False,41.4942,-71.4219,False
+Stockton|CA,OZONE,420,3,0.0,False,37.9699,-121.3067,False
+Central Minnesota|MN,PM2.5,404,3,3.0,False,46.5444,-94.0916,False
+San Rafael|CA,PM2.5,402,3,1.0,False,37.97,-122.52,False
+Central New York Region|NY,OZONE,385,3,1.0,False,42.8049,-76.3589,False
+McAlester|OK,OZONE,376,3,0.0,False,34.8856,-95.7844,False
+Johnstown|PA,PM2.5,340,3,2.0,False,40.3267,-78.922,False
+Scranton and Wilkes-Barre|PA,OZONE,313,3,0.0,False,41.3363,-75.7274,False
+Erie|PA,OZONE,304,3,0.0,False,42.1292,-80.0851,False
+Williamsport|PA,OZONE,302,3,0.0,False,41.2412,-77.0011,False
+Indiana County|PA,OZONE,300,3,0.0,False,40.6851,-79.1097,False
+San Jose|CA,PM2.5,296,3,2.0,False,37.33,-121.9,False
+Greater New Castle County|DE,OZONE,288,3,0.0,False,39.58,-75.68,False
+Kent County|DE,OZONE,288,3,0.0,False,39.0647,-75.579,False
+Providence|RI,OZONE,278,3,1.0,False,41.817,-71.401,False
+Mississippi River Valley|MN,OZONE,244,3,2.0,False,44.05,-91.8695,False
+Border Area|CA,OZONE,133,3,0.0,False,32.55,-116.95,False
+Milton - Blue Hill Observatory|MA,OZONE,76,3,0.0,False,42.2122,-71.1158,False
+North Adams|MA,PM2.5,69,3,2.0,False,42.7022,-73.1104,False
+Fairhaven|MA,OZONE,63,3,0.0,False,41.6353,-70.8814,False
+Ware - Quabbin Summit|MA,OZONE,56,3,2.0,False,42.2983,-72.3347,False
+Springfield|MA,OZONE,41,3,2.0,False,42.1,-72.584,False
+McAlester|OK,PM2.5,481,2,0.0,False,34.8856,-95.7844,False
+Huntsville|AL,OZONE,452,2,0.0,False,34.69,-86.59,False
+West Greenwich|RI,PM2.5,435,2,2.0,False,41.615,-71.7197,False
+East Central Minnesota|MN,PM2.5,403,2,0.0,False,45.6842,-93.1604,False
+North Central Minnesota|MN,PM2.5,403,2,1.0,False,47.8177,-93.1076,False
+West Greenwich|RI,OZONE,397,2,1.0,False,41.615,-71.7197,False
+Upper Hudson Valley Region|NY,OZONE,383,2,0.0,False,42.5884,-73.5646,False
+Santa Rosa|CA,PM2.5,379,2,1.0,False,38.45,-122.7,False
+North Twin Cities Metro|MN,PM2.5,346,2,2.0,False,45.21,-93.28,False
+Moorhead|MN,PM2.5,336,2,1.0,False,46.8738,-96.7678,False
+Hagerstown Region|MD,OZONE,323,2,1.0,False,39.6116,-77.9143,False
+Hampton Roads|VA,OZONE,315,2,0.0,False,36.9,-76.19,False
+Richmond|VA,OZONE,315,2,0.0,False,37.531,-77.475,False
+State College|PA,OZONE,311,2,0.0,False,40.7934,-77.86,False
+Sussex County|DE,OZONE,296,2,0.0,False,38.69,-75.38,False
+Northwestern Minnesota|MN,OZONE,274,2,0.0,False,47.9437,-95.6024,False
+West Central Minnesota|MN,OZONE,274,2,2.0,False,46.4603,-95.5234,False
+Concord|CA,PM2.5,222,2,0.0,False,37.97,-122.03,False
+Worcester|MA,PM2.5,107,2,0.0,False,42.1908,-71.8761,False
+Springfield|MA,PM2.5,104,2,1.0,False,42.1,-72.584,False
+Fall River|MA,PM2.5,78,2,0.0,False,41.6853,-71.1664,False
+Ware - Quabbin Summit|MA,PM2.5,78,2,1.0,False,42.2983,-72.3347,False
+Lynn|MA,OZONE,68,2,0.0,False,42.4744,-70.9725,False
+Truro|MA,OZONE,46,2,0.0,False,41.98,-70.02,False
+NW Oklahoma|OK,PM2.5,474,1,0.0,False,36.1584,-98.9319,False
+Providence|RI,PM2.5,462,1,1.0,False,41.817,-71.401,False
+Pomona Walnut Vly|CA,PM2.5,454,1,1.0,False,34.0666,-117.75,False
+SW San Bernardino|CA,PM2.5,454,1,1.0,False,34.0017,-117.6585,False
+Mobile|AL,OZONE,451,1,0.0,False,30.695,-88.039,False
+Shelton|WA,PM2.5,403,1,0.0,False,47.2256,-123.115,False
+Port Angeles|WA,PM2.5,401,1,0.0,False,48.1164,-123.4644,False
+Napa|CA,OZONE,383,1,0.0,False,38.33,-122.28,False
+Cheeka Peak|WA,PM2.5,378,1,0.0,False,48.3,-124.6263,False
+Greenwich|CT,PM2.5,371,1,1.0,False,41.0036,-73.5853,False
+Williamsport|PA,PM2.5,337,1,0.0,False,41.2412,-77.0011,False
+Johnstown|PA,OZONE,305,1,0.0,False,40.3267,-78.922,False
+Altoona|PA,OZONE,296,1,0.0,False,40.5187,-78.3947,False
+Miami|FL,OZONE,292,1,0.0,False,25.776,-80.211,False
+Red River Valley South|MN,OZONE,251,1,0.0,False,46.9095,-96.6489,False
+Red River Valley North|MN,OZONE,250,1,0.0,False,48.3714,-97.0337,False
+Fremont|CA,PM2.5,237,1,0.0,False,37.55,-122.03,False
+Redwood City|CA,PM2.5,237,1,0.0,False,37.48,-122.22,False
+Livermore|CA,PM2.5,228,1,0.0,False,37.68,-121.77,False
+Miami|FL,PM2.5,208,1,0.0,False,25.776,-80.211,False
+Mille Lacs|MN,OZONE,197,1,0.0,False,46.21,-93.76,False
+Ardmore|OK,PM2.5,171,1,0.0,False,34.174,-97.144,False
+Keene|NH,PM2.5,143,1,1.0,False,42.9306,-72.2778,False
+Napa|CA,PM2.5,139,1,0.0,False,38.33,-122.28,False
+Tampa|FL,PM2.5,90,1,0.0,False,27.959,-82.482,False
+Fairfield|CA,PM2.5,81,1,0.0,False,38.25,-122.04,False
+Brockton|MA,PM2.5,79,1,0.0,False,42.065,-71.013,False
+Haverhill|MA,PM2.5,72,1,0.0,False,42.7736,-71.105,False
+Brockton|MA,OZONE,69,1,0.0,False,42.065,-71.013,False
+Laconia|NH,PM2.5,60,1,0.0,False,43.5728,-71.4189,False
+Chelmsford|MA,OZONE,53,1,0.0,False,42.5998,-71.3673,False
+Conway|NH,PM2.5,50,1,0.0,False,44.0507,-71.2853,False
+Uxbridge|MA,OZONE,47,1,1.0,False,42.0997,-71.62,False
+St. Petersburg|FL,OZONE,2,1,0.0,False,27.791,-82.74,False
+San Rafael|CA,OZONE,443,0,0.0,False,37.97,-122.52,False
+Yuba City and Marysville|CA,OZONE,425,0,0.0,False,39.1389,-121.6175,False
+Aberdeen|WA,PM2.5,408,0,0.0,False,46.9725,-123.8317,False
+Nipomo|CA,PM2.5,401,0,0.0,False,35.03,-120.48,False
+Olympia-Lacey-Tumwater|WA,PM2.5,396,0,0.0,False,47.0292,-122.8213,False
+Port Townsend|WA,PM2.5,396,0,0.0,False,48.1292,-122.7794,False
+Paso Robles|CA,PM2.5,389,0,0.0,False,35.63,-120.66,False
+Adirondacks Region|NY,OZONE,380,0,0.0,False,44.271,-74.2693,False
+Santa Rosa|CA,OZONE,379,0,0.0,False,38.45,-122.7,False
+Apache Junction|AZ,PM2.5,368,0,0.0,False,33.4214,-111.5436,False
+Raymond|WA,PM2.5,356,0,0.0,False,46.6855,-123.7272,False
+Pocatello|ID,OZONE,352,0,0.0,False,42.8767,-112.4472,False
+Marshall|MN,PM2.5,344,0,0.0,False,44.4572,-95.835,False
+Winona|MN,PM2.5,343,0,0.0,False,44.0554,-91.6664,False
+Duluth|MN,PM2.5,342,0,0.0,False,46.7438,-92.1669,False
+Leech Lake Nation: Cass Lake|MN,PM2.5,337,0,0.0,False,47.3505,-94.2624,False
+Red Lake|MN,PM2.5,336,0,0.0,False,47.8781,-95.0291,False
+Fond du Lac|MN,PM2.5,332,0,0.0,False,46.71,-92.51,False
+Brainerd|MN,PM2.5,330,0,0.0,False,46.3944,-94.1433,False
+Rochester|MN,PM2.5,325,0,0.0,False,43.9947,-92.4497,False
+Atlanta|GA,PM2.5,321,0,0.0,False,33.65,-84.43,False
+Yuba City and Marysville|CA,PM2.5,321,0,0.0,False,39.1389,-121.6175,False
+Detroit Lakes|MN,PM2.5,319,0,0.0,False,46.8511,-95.8467,False
+Western Maryland|MD,OZONE,319,0,0.0,False,39.5655,-77.7219,False
+Ely|MN,PM2.5,316,0,0.0,False,47.9464,-91.4953,False
+Roanoke|VA,OZONE,314,0,0.0,False,37.278,-79.958,False
+Virginia|MN,PM2.5,313,0,0.0,False,47.5212,-92.5393,False
+Columbus-Phenix City - GA and AL|GA,PM2.5,308,0,0.0,False,32.521,-84.9446,False
+North Ridges|NC,OZONE,307,0,0.0,False,36.1111,-81.8114,False
+Yancey County|NC,OZONE,307,0,0.0,False,35.8985,-82.3081,False
+St. Cloud|MN,PM2.5,284,0,0.0,False,45.55,-94.1333,False
+Duluth Area|MN,OZONE,274,0,0.0,False,46.7137,-92.5117,False
+North Central Minnesota|MN,OZONE,267,0,0.0,False,47.8177,-93.1076,False
+Coachella Vly|CA,PM2.5,264,0,0.0,False,33.7684,-116.375,False
+Minnesota Arrowhead|MN,OZONE,264,0,0.0,False,47.8303,-91.0281,False
+Grand Portage|MN,PM2.5,258,0,0.0,False,47.9721,-89.6908,False
+Pinnacles National Monument|CA,OZONE,248,0,0.0,False,36.485,-121.1556,False
+Macon|GA,OZONE,222,0,0.0,False,32.8408,-83.6325,False
+Columbus-Phenix City - GA and AL|AL,PM2.5,217,0,0.0,False,32.521,-84.9446,False
+Nipomo CDF|CA,PM2.5,214,0,0.0,False,35.041,-120.6031,False
+Nipomo Mesa2|CA,PM2.5,204,0,0.0,False,35.04,-120.5599,False
+Detroit Lakes|MN,OZONE,198,0,0.0,False,46.8511,-95.8467,False
+South Twin Cities Metro|MN,OZONE,198,0,0.0,False,44.71,-93.25,False
+North Twin Cities Metro|MN,OZONE,197,0,0.0,False,45.21,-93.28,False
+Brainerd|MN,OZONE,196,0,0.0,False,46.3944,-94.1433,False
+Duluth|MN,OZONE,196,0,0.0,False,46.7438,-92.1669,False
+Marshall|MN,OZONE,195,0,0.0,False,44.4572,-95.835,False
+Minneapolis-St. Paul|MN,OZONE,194,0,0.0,False,44.955,-93.185,False
+Moorhead|MN,OZONE,193,0,0.0,False,46.8738,-96.7678,False
+Rochester|MN,OZONE,192,0,0.0,False,43.9947,-92.4497,False
+Fond du Lac|MN,OZONE,189,0,0.0,False,46.71,-92.51,False
+Ely|MN,OZONE,188,0,0.0,False,47.9464,-91.4953,False
+Winona|MN,OZONE,178,0,0.0,False,44.0554,-91.6664,False
+Northern Virginia/DC|DC,PM2.5,167,0,0.0,False,38.919,-77.013,False
+Capistrano Vly|CA,PM2.5,162,0,0.0,False,33.5493,-117.5715,False
+Central Coastal|CA,PM2.5,162,0,0.0,False,33.5924,-117.7724,False
+Mexicali|MX,OZONE,148,0,0.0,False,32.6245,-115.4523,False
+Pensacola|FL,OZONE,140,0,0.0,False,30.59,-87.33,False
+Seattle-Bellevue-Kent Valley|WA,OZONE,136,0,0.0,False,47.562,-122.3405,False
+St. Cloud|MN,OZONE,132,0,0.0,False,45.55,-94.1333,False
+NW Coastal LA|CA,PM2.5,124,0,0.0,False,34.0505,-118.4566,False
+Bay and Gulf Counties|FL,OZONE,120,0,0.0,False,30.104,-85.467,False
+Delaware|DE,OZONE,115,0,0.0,False,39.0647,-75.579,False
+Wilmington|DE,OZONE,115,0,0.0,False,39.7391,-75.5398,False
+Boston|MA,PM2.5,114,0,0.0,False,42.351,-71.051,False
+Oakland|CA,OZONE,113,0,0.0,False,37.8,-122.27,False
+Chelsea|MA,PM2.5,110,0,0.0,False,42.387,-71.026,False
+San Francisco|CA,OZONE,108,0,0.0,False,37.75,-122.43,False
+Portsmouth|NH,PM2.5,100,0,0.0,False,43.0149,-70.9047,False
+Londonderry|NH,PM2.5,94,0,0.0,False,42.8674,-71.3401,False
+North Highlands|CA,OZONE,87,0,0.0,False,38.7121,-121.3811,False
+Lynn|MA,PM2.5,83,0,0.0,False,42.4744,-70.9725,False
+Lebanon|NH,PM2.5,79,0,0.0,False,43.6274,-72.3102,False
+Chelmsford|MA,PM2.5,77,0,0.0,False,42.5998,-71.3673,False
+Fort Lee|NJ,PM2.5,74,0,0.0,False,40.8544,-73.9683,False
+Newark|NJ,PM2.5,74,0,0.0,False,40.7267,-74.1442,False
+Rider University|NJ,PM2.5,74,0,0.0,False,40.2828,-74.7467,False
+Chester|NJ,OZONE,73,0,0.0,False,40.7872,-74.6775,False
+New Brunswick|NJ,OZONE,73,0,0.0,False,40.4728,-74.4225,False
+New Jersey Highlands|NJ,OZONE,73,0,0.0,False,41.0,-74.75,False
+Newark|NJ,OZONE,73,0,0.0,False,40.7267,-74.1442,False
+Camden|NJ,PM2.5,72,0,0.0,False,39.9228,-75.0972,False
+New Brunswick|NJ,PM2.5,72,0,0.0,False,40.4728,-74.4225,False
+New Jersey Highlands|NJ,PM2.5,72,0,0.0,False,41.0,-74.75,False
+Rider University|NJ,OZONE,72,0,0.0,False,40.2828,-74.7467,False
+Brigantine|NJ,PM2.5,71,0,0.0,False,39.4647,-74.4489,False
+Camden|NJ,OZONE,71,0,0.0,False,39.9228,-75.0972,False
+Chester|NJ,PM2.5,71,0,0.0,False,40.7872,-74.6775,False
+Millville|NJ,OZONE,71,0,0.0,False,39.4222,-75.0258,False
+Flemington|NJ,OZONE,70,0,0.0,False,40.5167,-74.81,False
+Brigantine|NJ,OZONE,69,0,0.0,False,39.4647,-74.4489,False
+Millville|NJ,PM2.5,68,0,0.0,False,39.4222,-75.0258,False
+Flemington|NJ,PM2.5,67,0,0.0,False,40.5167,-74.81,False
+Boston|MA,OZONE,62,0,0.0,False,42.351,-71.051,False
+Weymouth|MA,PM2.5,62,0,0.0,False,42.2459,-70.9628,False
+Portsmouth|NH,OZONE,60,0,0.0,False,43.0149,-70.9047,False
+Fort Myers|FL,OZONE,58,0,0.0,False,26.6317,-81.8572,False
+Melbourne|FL,OZONE,58,0,0.0,False,28.115,-80.6319,False
+Fort Pierce|FL,OZONE,57,0,0.0,False,27.4389,-80.3356,False
+Holiday|FL,OZONE,56,0,0.0,False,28.3789,-82.4288,False
+Daytona Beach|FL,OZONE,55,0,0.0,False,29.2072,-81.0378,False
+Eastern Shore|MD,PM2.5,55,0,0.0,False,39.0423,-75.8619,False
+Lake County|FL,OZONE,55,0,0.0,False,28.703,-81.779,False
+Metropolitan Baltimore|MD,PM2.5,55,0,0.0,False,39.301,-76.611,False
+Metropolitan Washington|MD,PM2.5,55,0,0.0,False,38.9545,-76.9681,False
+Osceola County|FL,OZONE,55,0,0.0,False,28.102,-81.0755,False
+Sarasota|FL,OZONE,55,0,0.0,False,27.3259,-82.5499,False
+Seminole County|FL,OZONE,55,0,0.0,False,28.803,-81.27,False
+Gainesville|FL,OZONE,54,0,0.0,False,29.6519,-82.325,False
+Naples|FL,OZONE,54,0,0.0,False,26.142,-81.7948,False
+Londonderry|NH,OZONE,53,0,0.0,False,42.8674,-71.3401,False
+Lakeland|FL,OZONE,52,0,0.0,False,28.0292,-81.9722,False
+Ocala|FL,OZONE,52,0,0.0,False,29.1871,-82.1404,False
+Ramapo|NJ,OZONE,51,0,0.0,False,41.0522,-74.0258,False
+Fort Lee|NJ,OZONE,50,0,0.0,False,40.8544,-73.9683,False
+Ocean County and Colliers Mills|NJ,OZONE,50,0,0.0,False,40.0653,-74.4456,False
+Tallahassee|FL,OZONE,50,0,0.0,False,30.4517,-84.2685,False
+Monmouth|NJ,OZONE,49,0,0.0,False,40.1881,-74.0061,False
+Clarksboro|NJ,OZONE,47,0,0.0,False,39.7992,-75.2183,False
+Worcester|MA,OZONE,47,0,0.0,False,42.1908,-71.8761,False
+Nashua|NH,OZONE,42,0,0.0,False,42.7019,-71.445,False
+Weymouth|MA,OZONE,41,0,0.0,False,42.2459,-70.9628,False
+Chelsea|MA,OZONE,40,0,0.0,False,42.387,-71.026,False
+Manchester|NH,OZONE,40,0,0.0,False,42.9928,-71.4594,False
+West Pinal|AZ,PM2.5,39,0,0.0,False,32.954,-111.7622,False
+West Pinal|AZ,OZONE,38,0,0.0,False,32.954,-111.7622,False
+Haverhill|MA,OZONE,36,0,0.0,False,42.7736,-71.105,False
+Pittsfield|MA,OZONE,35,0,0.0,False,42.448,-73.2553,False
+Greenfield|MA,OZONE,33,0,0.0,False,42.6058,-72.5967,False
+Des Moines|IA,PM2.5,27,0,0.0,False,41.535,-93.66,False
+Keene|NH,OZONE,22,0,0.0,False,42.9306,-72.2778,False
+Carson City|NV,OZONE,19,0,0.0,False,39.1448,-119.7664,False
+Fernley|NV,OZONE,19,0,0.0,False,39.6027,-119.2479,False
+Fallon|NV,OZONE,18,0,0.0,False,39.4725,-118.7836,False
+Concord|NH,OZONE,15,0,0.0,False,43.2069,-71.5342,False
+Des Moines|IA,OZONE,14,0,0.0,False,41.535,-93.66,False
+Lebanon|NH,OZONE,12,0,0.0,False,43.6274,-72.3102,False
+Carmel Valley|CA,OZONE,11,0,0.0,False,36.4833,-121.7319,False
+Salinas|CA,PM2.5,11,0,0.0,False,36.6947,-121.6222,False
+Watsonville|CA,PM2.5,11,0,0.0,False,36.9153,-121.7607,False
+Davenport|CA,PM2.5,10,0,0.0,False,37.0119,-122.1933,False
+Hollister|CA,OZONE,10,0,0.0,False,36.8442,-121.361,False
+King City|CA,OZONE,10,0,0.0,False,36.2092,-121.126,False
+Laconia|NH,OZONE,10,0,0.0,False,43.5728,-71.4189,False
+Santa Cruz|CA,PM2.5,10,0,0.0,False,36.9858,-121.9931,False
+Davenport|CA,OZONE,9,0,0.0,False,37.0119,-122.1933,False
+Hollister|CA,PM2.5,9,0,0.0,False,36.8442,-121.361,False
+Marina and Seaside|CA,PM2.5,9,0,0.0,False,36.6271,-121.83,False
+Orlando|FL,OZONE,9,0,0.0,False,28.505,-81.374,False
+San Lorenzo Valley|CA,PM2.5,9,0,0.0,False,37.0881,-122.0844,False
+Scotts Valley|CA,PM2.5,9,0,0.0,False,37.0457,-122.0248,False
+Watsonville|CA,OZONE,9,0,0.0,False,36.9153,-121.7607,False
+King City|CA,PM2.5,8,0,0.0,False,36.2092,-121.126,False
+Monterey Peninsula|CA,PM2.5,8,0,0.0,False,36.6136,-121.9097,False
+Salinas|CA,OZONE,8,0,0.0,False,36.6947,-121.6222,False
+Santa Cruz|CA,OZONE,8,0,0.0,False,36.9858,-121.9931,False
+Carmel Valley|CA,PM2.5,7,0,0.0,False,36.4833,-121.7319,False
+Marina and Seaside|CA,OZONE,7,0,0.0,False,36.6271,-121.83,False
+Monterey Peninsula|CA,OZONE,7,0,0.0,False,36.6136,-121.9097,False
+Conway|NH,OZONE,5,0,0.0,False,44.0507,-71.2853,False
+Columbus-Phenix City - GA and AL|AL,OZONE,4,0,0.0,False,32.521,-84.9446,False
+Jacksonville|FL,OZONE,3,0,0.0,False,30.335,-81.658,False
+Beaumont-Port Arthur|TX,OZONE,2,0,0.0,False,30.083,-94.1,False
+Cheeka Peak|WA,OZONE,2,0,0.0,False,48.3,-124.6263,False
+Delaware|DE,PM2.5,2,0,0.0,False,39.0647,-75.579,False
+Denver-Boulder|CO,PM2.5,2,0,0.0,False,39.9003,-105.042,False
+Houghton Lake|MI,OZONE,2,0,0.0,False,44.3147,-84.7647,False
+Jacksonville|FL,PM2.5,2,0,0.0,False,30.335,-81.658,False
+Olympia-Lacey-Tumwater|WA,OZONE,2,0,0.0,False,47.0292,-122.8213,False
+South and West Suburbs (Chicago)|IL,OZONE,2,0,0.0,False,41.7608,-87.8932,False
+Wilmington|DE,PM2.5,2,0,0.0,False,39.7391,-75.5398,False
+Bay and Gulf Counties|FL,PM2.5,1,0,0.0,False,30.104,-85.467,False
+Columbia|SC,PM2.5,1,0,0.0,False,34.039,-80.886,False
+Florence and Darlington|SC,PM2.5,1,0,0.0,False,34.18,-79.72,False
+Grand Rapids|MI,OZONE,1,0,0.0,False,42.833,-85.517,False
+Greenville-Spartanburg|SC,PM2.5,1,0,0.0,False,34.919,-82.149,False
+Hammond-Gary|IN,PM2.5,1,0,0.0,False,41.631,-87.087,False
+Houghton Lake|MI,PM2.5,1,0,0.0,False,44.3147,-84.7647,False
+Kalamazoo|MI,PM2.5,1,0,0.0,False,42.2747,-85.5883,False
+Lansing|MI,PM2.5,1,0,0.0,False,42.7408,-84.5447,False
+Ludington|MI,PM2.5,1,0,0.0,False,43.9553,-86.4525,False
+Maple Falls|WA,PM2.5,1,0,0.0,False,48.9477,-122.1471,False
+Myrtle Beach-Conway|SC,PM2.5,1,0,0.0,False,33.8005,-78.9941,False
+Redding|CA,OZONE,1,0,0.0,False,40.5497,-122.3792,False
+Redding|CA,PM2.5,1,0,0.0,False,40.5497,-122.3792,False
+Saginaw|MI,PM2.5,1,0,0.0,False,43.4196,-83.9495,False
+Aberdeen|SD,OZONE,0,0,,False,45.468,-98.494,False
+Aberdeen|SD,PM2.5,0,0,,False,45.468,-98.494,False
+Aberdeen|WA,OZONE,0,0,,False,46.9725,-123.8317,False
+Abidjan|,OZONE,0,0,,False,5.3351,-3.976,False
+Abidjan|,PM2.5,0,0,,False,5.3351,-3.976,False
+Abu Dhabi|,OZONE,0,0,,False,24.4243,54.4339,False
+Abu Dhabi|,PM2.5,0,0,,False,24.4243,54.4339,False
+Abuja|,PM2.5,0,0,,False,9.0407,7.4752,False
+Accra|,PM2.5,0,0,,False,5.579,-0.171,False
+Addis Ababa Central|,PM2.5,0,0,,False,9.0585,38.7616,False
+Addis Ababa School|,PM2.5,0,0,,False,8.9965,38.7254,False
+Aguascalientes|MX,OZONE,0,0,,False,21.88,-102.29,False
+Aguascalientes|MX,PM2.5,0,0,,False,21.88,-102.29,False
+Aiken-Augusta - SC and GA|SC,PM2.5,0,0,,False,33.37,-81.97,False
+Alamo Lake State Park|AZ,OZONE,0,0,,False,34.2439,-113.5586,False
+Alamo Lake State Park|AZ,PM2.5,0,0,,False,34.2439,-113.5586,False
+Albany|GA,PM2.5,0,0,,False,31.5776,-84.0998,False
+Albany|OR,PM2.5,0,0,,False,44.6157,-123.0915,False
+Alba|MO,OZONE,0,0,,False,37.2385,-94.4247,False
+Albuquerque|NM,OZONE,0,0,,False,35.0833,-106.6511,False
+Albuquerque|NM,PM2.5,0,0,,False,35.0833,-106.6511,False
+Alexandria|LA,OZONE,0,0,,False,31.3101,-92.4401,False
+Alexandria|LA,PM2.5,0,0,,False,31.3101,-92.4401,False
+Algiers|,PM2.5,0,0,,False,36.7558,3.0391,False
+Alleghany County|NC,OZONE,0,0,,False,36.4912,-81.1287,False
+Alleghany County|NC,PM2.5,0,0,,False,36.4912,-81.1287,False
+Almaty|,PM2.5,0,0,,False,43.23,76.95,False
+Amarillo|TX,OZONE,0,0,,False,35.222,-101.8313,False
+Amarillo|TX,PM2.5,0,0,,False,35.222,-101.8313,False
+Amman|,OZONE,0,0,,False,31.945,35.8805,False
+Amman|,PM2.5,0,0,,False,31.945,35.8805,False
+Anacortes|WA,OZONE,0,0,,False,48.5205,-122.6142,False
+Anacortes|WA,PM2.5,0,0,,False,48.5205,-122.6142,False
+Anchorage|AK,PM2.5,0,0,,False,61.2167,-149.9,False
+Ann Arbor|MI,OZONE,0,0,,False,42.2754,-83.7308,False
+Ann Arbor|MI,PM2.5,0,0,,False,42.2754,-83.7308,False
+Anson County|NC,OZONE,0,0,,False,34.9736,-80.1025,False
+Anson County|NC,PM2.5,0,0,,False,34.9736,-80.1025,False
+Antananarivo|,PM2.5,0,0,,False,-18.9085,47.5375,False
+Applegate Valley|OR,PM2.5,0,0,,False,42.2901,-123.2321,False
+Aquinnah|MA,PM2.5,0,0,,False,41.33,-70.79,False
+Arkadelphia-Caddo Valley|AR,OZONE,0,0,,False,34.18,-93.1,False
+Ashe County|NC,OZONE,0,0,,False,36.4343,-81.5007,False
+Ashe County|NC,PM2.5,0,0,,False,36.4343,-81.5007,False
+Ashgabat|,PM2.5,0,0,,False,37.94,58.39,False
+Ashland County|WI,OZONE,0,0,,False,46.6023,-90.6561,False
+Ashland County|WI,PM2.5,0,0,,False,46.6023,-90.6561,False
+Ashland|KY,OZONE,0,0,,False,38.4784,-82.6379,False
+Ashland|KY,PM2.5,0,0,,False,38.4784,-82.6379,False
+Ashland|OR,OZONE,0,0,,False,42.1941,-122.7086,False
+Ashland|OR,PM2.5,0,0,,False,42.1941,-122.7086,False
+Aspen|CO,OZONE,0,0,,False,39.19,-106.82,False
+Aspen|CO,PM2.5,0,0,,False,39.19,-106.82,False
+Astana|,PM2.5,0,0,,False,51.1253,71.4672,False
+Asuncion|,PM2.5,0,0,,False,-25.2931,-57.604,False
+Athens-Clarke County|GA,OZONE,0,0,,False,33.918,-83.3445,False
+Athens-Clarke County|GA,PM2.5,0,0,,False,33.918,-83.3445,False
+Athens|TN,PM2.5,0,0,,False,35.44,-84.59,False
+Athol (seasonal)|ID,PM2.5,0,0,,False,47.949,-116.7109,False
+Aurora and Elgin|IL,OZONE,0,0,,False,41.9151,-88.3059,False
+Aurora and Elgin|IL,PM2.5,0,0,,False,41.9151,-88.3059,False
+Austin|TX,OZONE,0,0,,False,30.267,-97.734,False
+Austin|TX,PM2.5,0,0,,False,30.267,-97.734,False
+Badlands|SD,OZONE,0,0,,False,43.7456,-101.9412,False
+Badlands|SD,PM2.5,0,0,,False,43.7456,-101.9412,False
+Baghdad|,PM2.5,0,0,,False,33.3128,44.3615,False
+Baker City|OR,PM2.5,0,0,,False,44.7882,-117.8446,False
+Baker County|FL,OZONE,0,0,,False,30.3931,-82.3018,False
+Baker County|FL,PM2.5,0,0,,False,30.3931,-82.3018,False
+Baku|,PM2.5,0,0,,False,40.387,49.843,False
+Bamako|,PM2.5,0,0,,False,12.6298,-8.0189,False
+Banja Luka|,PM2.5,0,0,,False,44.772,17.186,False
+Barstow|CA,PM2.5,0,0,,False,34.8938,-117.0244,False
+Bayamon|PR,PM2.5,0,0,,False,18.4192,-66.1504,False
+Beatrice|NE,PM2.5,0,0,,False,40.29,-96.82,False
+Beaufort County|NC,OZONE,0,0,,False,35.4941,-76.8591,False
+Beaufort County|NC,PM2.5,0,0,,False,35.4941,-76.8591,False
+Beaumont-Port Arthur|TX,PM2.5,0,0,,False,30.083,-94.1,False
+Beaverton|OR,PM2.5,0,0,,False,45.4702,-122.8159,False
+Beijing|,OZONE,0,0,,False,39.9534,116.4663,False
+Beijing|,PM2.5,0,0,,False,39.9534,116.4663,False
+Belle Glade|FL,OZONE,0,0,,False,26.7241,-80.663,False
+Belle Glade|FL,PM2.5,0,0,,False,26.7241,-80.663,False
+Bellingham|WA,OZONE,0,0,,False,48.7625,-122.4419,False
+Bellingham|WA,PM2.5,0,0,,False,48.7625,-122.4419,False
+Belmopan|,PM2.5,0,0,,False,17.2617,-88.771,False
+Bend and Redmond|OR,PM2.5,0,0,,False,44.0639,-121.3126,False
+Benton Harbor|MI,OZONE,0,0,,False,42.1167,-86.4542,False
+Benton Harbor|MI,PM2.5,0,0,,False,42.1167,-86.4542,False
+Bertie County|NC,OZONE,0,0,,False,36.0659,-76.9767,False
+Bertie County|NC,PM2.5,0,0,,False,36.0659,-76.9767,False
+Beulah|ND,OZONE,0,0,,False,47.2986,-101.7669,False
+Beulah|ND,PM2.5,0,0,,False,47.2986,-101.7669,False
+Big Bend|TX,OZONE,0,0,,False,29.3025,-103.1781,False
+Big Bend|TX,PM2.5,0,0,,False,29.3025,-103.1781,False
+Big Horn County|WY,OZONE,0,0,,False,44.28,-108.04,False
+Big Piney|WY,OZONE,0,0,,False,42.49,-110.1,False
+Billings|MT,PM2.5,0,0,,False,45.7822,-108.5115,False
+Bishkek|,PM2.5,0,0,,False,42.8276,74.5838,False
+Bishop|CA,OZONE,0,0,,False,37.3615,-118.3952,False
+Bishop|CA,PM2.5,0,0,,False,37.3615,-118.3952,False
+Bismarck|ND,OZONE,0,0,,False,46.8253,-100.7681,False
+Bismarck|ND,PM2.5,0,0,,False,46.8253,-100.7681,False
+Bladen County|NC,OZONE,0,0,,False,34.6147,-78.5632,False
+Bladen County|NC,PM2.5,0,0,,False,34.6147,-78.5632,False
+Bloomington and Normal|IL,OZONE,0,0,,False,40.493,-88.9803,False
+Bloomington and Normal|IL,PM2.5,0,0,,False,40.493,-88.9803,False
+Bloomington|IN,OZONE,0,0,,False,39.1594,-86.5047,False
+Bloomington|IN,PM2.5,0,0,,False,39.1594,-86.5047,False
+Bogota|,PM2.5,0,0,,False,4.6377,-74.0949,False
+Bonne Terre|MO,OZONE,0,0,,False,37.9008,-90.4239,False
+Boulder City|NV,OZONE,0,0,,False,35.9698,-114.835,False
+Boulder City|NV,PM2.5,0,0,,False,35.9698,-114.835,False
+Boulder|WY,OZONE,0,0,,False,42.7462,-109.7206,False
+Bowling Green|KY,OZONE,0,0,,False,36.9685,-86.4808,False
+Bowling Green|KY,PM2.5,0,0,,False,36.9685,-86.4808,False
+Bozeman|MT,PM2.5,0,0,,False,45.6838,-111.0563,False
+Brawley|CA,OZONE,0,0,,False,32.9783,-115.5383,False
+Bremerton-Silverdale-Bainbridge Island|WA,OZONE,0,0,,False,47.64,-122.647,False
+Brigham City|UT,OZONE,0,0,,False,41.5102,-112.0156,False
+Brigham City|UT,PM2.5,0,0,,False,41.5102,-112.0156,False
+Broadus|MT,OZONE,0,0,,False,45.4403,-105.3703,False
+Broadus|MT,PM2.5,0,0,,False,45.4403,-105.3703,False
+Brookings|OR,PM2.5,0,0,,False,42.05,-124.29,False
+Brookings|SD,OZONE,0,0,,False,44.3486,-96.8073,False
+Brookings|SD,PM2.5,0,0,,False,44.3486,-96.8073,False
+Broward County|FL,OZONE,0,0,,False,26.0102,-80.1951,False
+Broward County|FL,PM2.5,0,0,,False,26.0102,-80.1951,False
+Brownsville-McAllen|TX,OZONE,0,0,,False,26.19,-97.69,False
+Brownsville-McAllen|TX,PM2.5,0,0,,False,26.19,-97.69,False
+Brunswick County|NC,OZONE,0,0,,False,34.0705,-78.2378,False
+Brunswick County|NC,PM2.5,0,0,,False,34.0705,-78.2378,False
+Brunswick|GA,OZONE,0,0,,False,31.1696,-81.4952,False
+Brunswick|GA,PM2.5,0,0,,False,31.1696,-81.4952,False
+Bryan-College Station|TX,OZONE,0,0,,False,30.6199,-96.326,False
+Bryan-College Station|TX,PM2.5,0,0,,False,30.6199,-96.326,False
+Buenos Aires|,PM2.5,0,0,,False,-34.5773,-58.4176,False
+Burke County|NC,OZONE,0,0,,False,35.7494,-81.7052,False
+Burke County|NC,PM2.5,0,0,,False,35.7494,-81.7052,False
+Burns|OR,PM2.5,0,0,,False,43.5893,-119.0487,False
+Butte|AK,PM2.5,0,0,,False,61.548,-149.0267,False
+Butte|MT,PM2.5,0,0,,False,46.0024,-112.5009,False
+Cabarrus County|NC,OZONE,0,0,,False,35.3873,-80.5513,False
+Cabarrus County|NC,PM2.5,0,0,,False,35.3873,-80.5513,False
+Cairo|,PM2.5,0,0,,False,30.041,31.233,False
+Calaveras County|CA,OZONE,0,0,,False,38.2019,-120.6803,False
+Calaveras County|CA,PM2.5,0,0,,False,38.2019,-120.6803,False
+Camden County|NC,OZONE,0,0,,False,36.3866,-76.2055,False
+Camden County|NC,PM2.5,0,0,,False,36.3866,-76.2055,False
+Canton and Massillon|OH,OZONE,0,0,,False,40.7949,-81.4576,False
+Canton and Massillon|OH,PM2.5,0,0,,False,40.7949,-81.4576,False
+Canyonlands National Park|UT,OZONE,0,0,,False,38.4583,-109.8211,False
+Carlsbad|NM,OZONE,0,0,,False,32.38,-104.2622,False
+Carpinteria|CA,OZONE,0,0,,False,34.4027,-119.4575,False
+Carpinteria|CA,PM2.5,0,0,,False,34.4027,-119.4575,False
+Carrizo Plains|CA,PM2.5,0,0,,False,35.32,-120.0,False
+Carson City|NV,PM2.5,0,0,,False,39.1448,-119.7664,False
+Cascade foothills of King County|WA,OZONE,0,0,,False,47.4902,-121.7727,False
+Cascade foothills of King County|WA,PM2.5,0,0,,False,47.4902,-121.7727,False
+Casper|WY,OZONE,0,0,,False,42.82,-106.37,False
+Casper|WY,PM2.5,0,0,,False,42.82,-106.37,False
+Catano|PR,PM2.5,0,0,,False,18.4284,-66.1417,False
+Catawba Indian Nation|SC,OZONE,0,0,,False,34.9126,-80.8743,False
+Catawba Indian Nation|SC,PM2.5,0,0,,False,34.9126,-80.8743,False
+Cave Junction|OR,PM2.5,0,0,,False,42.1617,-123.6484,False
+Cedar Bluff|KS,OZONE,0,0,,False,38.7703,-99.7636,False
+Cedar Bluff|KS,PM2.5,0,0,,False,38.7703,-99.7636,False
+Chaco Culture National Historical Park|NM,OZONE,0,0,,False,36.035,-107.9042,False
+Champaign|IL,OZONE,0,0,,False,40.1112,-88.2559,False
+Champaign|IL,PM2.5,0,0,,False,40.1112,-88.2559,False
+Chanute|KS,OZONE,0,0,,False,37.677,-95.4759,False
+Chanute|KS,PM2.5,0,0,,False,37.677,-95.4759,False
+Charleston|SC,PM2.5,0,0,,False,32.8,-79.95,False
+Charleston|WV,OZONE,0,0,,False,38.3458,-81.6283,False
+Charleston|WV,PM2.5,0,0,,False,38.3458,-81.6283,False
+Charlottesville|VA,OZONE,0,0,,False,38.03,-78.48,False
+Charlottesville|VA,PM2.5,0,0,,False,38.03,-78.48,False
+Chatham County|NC,OZONE,0,0,,False,35.7027,-79.2555,False
+Chatham County|NC,PM2.5,0,0,,False,35.7027,-79.2555,False
+Chehalis|WA,PM2.5,0,0,,False,46.6641,-122.9673,False
+Chelan|WA,PM2.5,0,0,,False,47.8386,-120.0231,False
+Chennai|,PM2.5,0,0,,False,13.0878,80.2785,False
+Cherokee County|NC,OZONE,0,0,,False,35.1338,-84.0639,False
+Cherokee County|NC,PM2.5,0,0,,False,35.1338,-84.0639,False
+Chester|CA,PM2.5,0,0,,False,40.3019,-121.235,False
+Cheyenne|WY,OZONE,0,0,,False,41.18,-104.78,False
+Cheyenne|WY,PM2.5,0,0,,False,41.18,-104.78,False
+Chicago|IL,OZONE,0,0,,False,41.964,-87.659,False
+Chicago|IL,PM2.5,0,0,,False,41.964,-87.659,False
+Chico|CA,OZONE,0,0,,False,39.7575,-121.8422,False
+Chico|CA,PM2.5,0,0,,False,39.7575,-121.8422,False
+Chiloquin|OR,PM2.5,0,0,,False,42.5776,-121.8661,False
+Chiricahua National Park|AZ,OZONE,0,0,,False,32.0092,-109.3891,False
+Chisinau|,PM2.5,0,0,,False,47.0218,28.8191,False
+Choteau|MT,PM2.5,0,0,,False,47.8203,-112.1936,False
+Chowan County|NC,OZONE,0,0,,False,36.1491,-76.6078,False
+Chowan County|NC,PM2.5,0,0,,False,36.1491,-76.6078,False
+Citrus County|FL,OZONE,0,0,,False,28.88,-82.52,False
+Citrus County|FL,PM2.5,0,0,,False,28.88,-82.52,False
+City of Maricopa|AZ,OZONE,0,0,,False,33.0589,-112.0469,False
+City of Maricopa|AZ,PM2.5,0,0,,False,33.0589,-112.0469,False
+City of North Miami|FL,OZONE,0,0,,False,25.895,-80.1858,False
+City of North Miami|FL,PM2.5,0,0,,False,25.895,-80.1858,False
+Clackamas|OR,OZONE,0,0,,False,45.41,-122.57,False
+Clackamas|OR,PM2.5,0,0,,False,45.41,-122.57,False
+Claremont|NH,OZONE,0,0,,False,43.3644,-72.3383,False
+Claremont|NH,PM2.5,0,0,,False,43.3644,-72.3383,False
+Clarksboro|NJ,PM2.5,0,0,,False,39.7992,-75.2183,False
+Clarkston|WA,PM2.5,0,0,,False,46.4255,-117.0597,False
+Clay County|NC,OZONE,0,0,,False,35.0575,-83.7505,False
+Clay County|NC,PM2.5,0,0,,False,35.0575,-83.7505,False
+Cleveland County|NC,OZONE,0,0,,False,35.3339,-81.5555,False
+Cleveland County|NC,PM2.5,0,0,,False,35.3339,-81.5555,False
+Cleveland-Akron-Lorain|OH,OZONE,0,0,,False,41.0814,-81.519,False
+Cleveland-Akron-Lorain|OH,PM2.5,0,0,,False,41.0814,-81.519,False
+Cleveland|MS,OZONE,0,0,,False,33.744,-90.7248,False
+Cleveland|MS,PM2.5,0,0,,False,33.744,-90.7248,False
+Clinton|IA,OZONE,0,0,,False,41.844,-90.189,False
+Clinton|IA,PM2.5,0,0,,False,41.844,-90.189,False
+Cody|WY,PM2.5,0,0,,False,44.5263,-109.0565,False
+Coeur d'Alene Reservation|ID,PM2.5,0,0,,False,47.3387,-116.8846,False
+Colombo|,PM2.5,0,0,,False,6.9094,79.8753,False
+Colorado River Valley|CO,OZONE,0,0,,False,39.497,-107.939,False
+Colorado River Valley|CO,PM2.5,0,0,,False,39.497,-107.939,False
+Colorado Springs|CO,OZONE,0,0,,False,38.7789,-104.792,False
+Colorado Springs|CO,PM2.5,0,0,,False,38.7789,-104.792,False
+Columbia and Suwannee Counties|FL,OZONE,0,0,,False,30.174,-82.793,False
+Columbia and Suwannee Counties|FL,PM2.5,0,0,,False,30.174,-82.793,False
+Columbia|MO,OZONE,0,0,,False,39.078,-92.3163,False
+Columbus County|NC,OZONE,0,0,,False,34.2659,-78.6552,False
+Columbus County|NC,PM2.5,0,0,,False,34.2659,-78.6552,False
+Columbus-Phenix City - GA and AL|GA,OZONE,0,0,,False,32.521,-84.9446,False
+Columbus|IN,OZONE,0,0,,False,39.2375,-85.8913,False
+Columbus|IN,PM2.5,0,0,,False,39.2375,-85.8913,False
+Colville|WA,PM2.5,0,0,,False,48.5447,-117.9036,False
+Concord|NH,PM2.5,0,0,,False,43.2069,-71.5342,False
+Confederated Tribes and Bands of Yakama Nations|WA,PM2.5,0,0,,False,46.3802,-120.3327,False
+Cookeville|TN,OZONE,0,0,,False,36.16,-85.5,False
+Cookeville|TN,PM2.5,0,0,,False,36.16,-85.5,False
+Cool|CA,PM2.5,0,0,,False,38.8909,-121.0034,False
+"Coos, Lower Umpqua, and Siuslaw Indians of Oregon|OR",PM2.5,0,0,,False,43.3819,-124.2639,False
+Corpus Christi|TX,OZONE,0,0,,False,27.8,-97.384,False
+Corpus Christi|TX,PM2.5,0,0,,False,27.8,-97.384,False
+Corvallis|OR,PM2.5,0,0,,False,44.5884,-123.2673,False
+Cottage Grove|OR,OZONE,0,0,,False,43.7995,-123.0535,False
+Cottage Grove|OR,PM2.5,0,0,,False,43.7995,-123.0535,False
+Cottonwood (seasonal)|ID,PM2.5,0,0,,False,46.0632,-116.3482,False
+Cove|OR,PM2.5,0,0,,False,45.3009,-117.8129,False
+Coyote|NM,OZONE,0,0,,False,36.1877,-106.6984,False
+Crater Lake|OR,PM2.5,0,0,,False,42.896,-122.1359,False
+Craters of the Moon National Monument|ID,OZONE,0,0,,False,43.4606,-113.5622,False
+Craven County|NC,OZONE,0,0,,False,35.1235,-77.0913,False
+Craven County|NC,PM2.5,0,0,,False,35.1235,-77.0913,False
+Crescent City|CA,PM2.5,0,0,,False,41.7561,-124.2035,False
+Curacao|,OZONE,0,0,,False,12.1696,-68.99,False
+Curacao|,PM2.5,0,0,,False,12.1696,-68.99,False
+Currituck County|NC,OZONE,0,0,,False,36.4032,-76.0041,False
+Currituck County|NC,PM2.5,0,0,,False,36.4032,-76.0041,False
+Custer|WA,OZONE,0,0,,False,48.916,-122.639,False
+Custer|WA,PM2.5,0,0,,False,48.916,-122.639,False
+Cut Bank (seasonal)|MT,PM2.5,0,0,,False,48.6,-112.36,False
+Dakar|,PM2.5,0,0,,False,14.745,-17.526,False
+Dallas-Fort Worth|TX,OZONE,0,0,,False,32.767,-96.783,False
+Dallas-Fort Worth|TX,PM2.5,0,0,,False,32.767,-96.783,False
+Dallas|OR,PM2.5,0,0,,False,44.92,-123.32,False
+Dalton|GA,OZONE,0,0,,False,34.7851,-84.6265,False
+"Dane, Columbia, and Sauk Counties|WI",OZONE,0,0,,False,43.2314,-89.3956,False
+"Dane, Columbia, and Sauk Counties|WI",PM2.5,0,0,,False,43.2314,-89.3956,False
+Daniel South|WY,OZONE,0,0,,False,42.79,-110.05,False
+Dare County|NC,OZONE,0,0,,False,35.7632,-75.7824,False
+Dare County|NC,PM2.5,0,0,,False,35.7632,-75.7824,False
+Darrington|WA,OZONE,0,0,,False,48.248,-121.6032,False
+Davenport|IA,OZONE,0,0,,False,41.522,-90.576,False
+Davenport|IA,PM2.5,0,0,,False,41.522,-90.576,False
+Daytona Beach|FL,PM2.5,0,0,,False,29.2072,-81.0378,False
+Dayton|WA,OZONE,0,0,,False,46.318,-117.985,False
+Dayton|WA,PM2.5,0,0,,False,46.318,-117.985,False
+Death Valley|CA,OZONE,0,0,,False,36.2637,-116.8412,False
+Decatur|AL,OZONE,0,0,,False,34.5286,-86.9706,False
+Decatur|AL,PM2.5,0,0,,False,34.5286,-86.9706,False
+Decatur|IL,OZONE,0,0,,False,39.8529,-88.9369,False
+Decatur|IL,PM2.5,0,0,,False,39.8529,-88.9369,False
+Denver-Boulder|CO,OZONE,0,0,,False,39.9003,-105.042,False
+Detroit|MI,OZONE,0,0,,False,42.233,-83.333,False
+Detroit|MI,PM2.5,0,0,,False,42.233,-83.333,False
+Dhahran|,PM2.5,0,0,,False,26.28,50.15,False
+Dhaka|,OZONE,0,0,,False,23.7964,90.4246,False
+Dhaka|,PM2.5,0,0,,False,23.7964,90.4246,False
+Dillon (seasonal)|MT,PM2.5,0,0,,False,45.2,-112.64,False
+Dinosaur National Monument|UT,OZONE,0,0,,False,40.4372,-109.3047,False
+Dodge City|KS,PM2.5,0,0,,False,37.7667,-100.0333,False
+Dodge and Fond du Lac Counties|WI,OZONE,0,0,,False,43.5768,-88.5216,False
+Dodge and Fond du Lac Counties|WI,PM2.5,0,0,,False,43.5768,-88.5216,False
+Doha|,OZONE,0,0,,False,25.303,51.471,False
+Doha|,PM2.5,0,0,,False,25.303,51.471,False
+Dona Ana County|NM,PM2.5,0,0,,False,31.9187,-106.633,False
+Door County|WI,OZONE,0,0,,False,45.2384,-86.994,False
+Douglas|GA,PM2.5,0,0,,False,31.5131,-82.7503,False
+Douglas|WY,OZONE,0,0,,False,42.76,-105.38,False
+Downeast Coast|ME,OZONE,0,0,,False,44.5319,-67.5959,False
+Downeast Coast|ME,PM2.5,0,0,,False,44.5319,-67.5959,False
+Dubai|,OZONE,0,0,,False,25.2585,55.3092,False
+Dubai|,PM2.5,0,0,,False,25.2585,55.3092,False
+Duplin County|NC,OZONE,0,0,,False,34.9365,-77.9329,False
+Duplin County|NC,PM2.5,0,0,,False,34.9365,-77.9329,False
+Dushanbe|,PM2.5,0,0,,False,38.56,68.78,False
+Dyersburg|TN,PM2.5,0,0,,False,36.03,-89.38,False
+East Riverside CO|CA,OZONE,0,0,,False,33.8077,-115.457,False
+East Riverside CO|CA,PM2.5,0,0,,False,33.8077,-115.457,False
+Eastern Interior|ME,OZONE,0,0,,False,45.022,-68.7723,False
+Eastern Interior|ME,PM2.5,0,0,,False,45.022,-68.7723,False
+Eastern Shore|MD,OZONE,0,0,,False,39.0423,-75.8619,False
+Eastern U.P.|MI,OZONE,0,0,,False,46.3456,-85.9453,False
+Eastern U.P.|MI,PM2.5,0,0,,False,46.3456,-85.9453,False
+Eau Claire County|WI,OZONE,0,0,,False,44.7625,-91.4145,False
+Eau Claire County|WI,PM2.5,0,0,,False,44.7625,-91.4145,False
+El Dorado Springs|MO,OZONE,0,0,,False,37.701,-94.0347,False
+El Dorado Springs|MO,PM2.5,0,0,,False,37.701,-94.0347,False
+El Paso|TX,OZONE,0,0,,False,31.8493,-106.4375,False
+El Paso|TX,PM2.5,0,0,,False,31.8493,-106.4375,False
+Elizabethtown|KY,OZONE,0,0,,False,37.71,-85.85,False
+Elizabethtown|KY,PM2.5,0,0,,False,37.71,-85.85,False
+Elko|NV,PM2.5,0,0,,False,40.8324,-115.7631,False
+Ellensburg|WA,PM2.5,0,0,,False,46.9936,-120.545,False
+Eloy|AZ,OZONE,0,0,,False,32.7576,-111.5549,False
+Eloy|AZ,PM2.5,0,0,,False,32.7576,-111.5549,False
+Embassy Kathmandu|,OZONE,0,0,,False,27.7387,85.3362,False
+Embassy Kathmandu|,PM2.5,0,0,,False,27.7387,85.3362,False
+Emmetsburg|IA,OZONE,0,0,,False,43.112,-94.679,False
+Emmetsburg|IA,PM2.5,0,0,,False,43.112,-94.679,False
+Enoch|UT,OZONE,0,0,,False,37.7432,-113.0549,False
+Enoch|UT,PM2.5,0,0,,False,37.7432,-113.0549,False
+Enterprise|OR,PM2.5,0,0,,False,45.4264,-117.2961,False
+EnviroFlash Test|NC,OZONE,0,0,,False,0.0,0.0,False
+EnviroFlash Test|NC,PM2.5,0,0,,False,0.0,0.0,False
+Estacada|OR,PM2.5,0,0,,False,45.29,-122.33,False
+Eugene and Springfield|OR,OZONE,0,0,,False,44.0264,-123.0822,False
+Eugene and Springfield|OR,PM2.5,0,0,,False,44.0264,-123.0822,False
+Eureka|CA,OZONE,0,0,,False,40.8021,-124.1637,False
+Eureka|CA,PM2.5,0,0,,False,40.8021,-124.1637,False
+Evansville|IN,OZONE,0,0,,False,38.022,-87.569,False
+Evansville|IN,PM2.5,0,0,,False,38.022,-87.569,False
+Everett-Marysville-Lynnwood|WA,OZONE,0,0,,False,48.0551,-122.1758,False
+Fairbanks|AK,OZONE,0,0,,False,64.8436,-147.7231,False
+Fairbanks|AK,PM2.5,0,0,,False,64.8436,-147.7231,False
+Fairhaven|MA,PM2.5,0,0,,False,41.6353,-70.8814,False
+Fargo|ND,OZONE,0,0,,False,46.9336,-96.8547,False
+Fargo|ND,PM2.5,0,0,,False,46.9336,-96.8547,False
+Farrar|MO,OZONE,0,0,,False,37.7026,-89.6986,False
+Flathead Valley|MT,PM2.5,0,0,,False,48.3637,-114.1893,False
+Flint|MI,OZONE,0,0,,False,43.0146,-83.6959,False
+Flint|MI,PM2.5,0,0,,False,43.0146,-83.6959,False
+Florence|OR,PM2.5,0,0,,False,43.9896,-124.1093,False
+Fort Bragg|CA,OZONE,0,0,,False,39.4373,-123.7877,False
+Fort Collins|CO,OZONE,0,0,,False,40.4988,-105.034,False
+Fort Collins|CO,PM2.5,0,0,,False,40.4988,-105.034,False
+Fort Myers|FL,PM2.5,0,0,,False,26.6317,-81.8572,False
+Fort Pierce|FL,PM2.5,0,0,,False,27.4389,-80.3356,False
+Fort Wayne|IN,OZONE,0,0,,False,41.095,-85.1,False
+Fort Wayne|IN,PM2.5,0,0,,False,41.095,-85.1,False
+Four Corners Area|CO,OZONE,0,0,,False,37.299,-108.637,False
+Four Corners Area|CO,PM2.5,0,0,,False,37.299,-108.637,False
+Franklin County|ID,OZONE,0,0,,False,42.0133,-111.8092,False
+Franklin County|NC,OZONE,0,0,,False,36.0827,-78.2854,False
+Franklin County|NC,PM2.5,0,0,,False,36.0827,-78.2854,False
+Fredericksburg|VA,OZONE,0,0,,False,38.3,-77.46,False
+Gadsden|AL,OZONE,0,0,,False,34.0129,-86.0254,False
+Gadsden|AL,PM2.5,0,0,,False,34.0129,-86.0254,False
+Gainesville|FL,PM2.5,0,0,,False,29.6519,-82.325,False
+Gainesville|GA,OZONE,0,0,,False,34.2993,-83.8134,False
+Gainesville|GA,PM2.5,0,0,,False,34.2993,-83.8134,False
+Garden Valley|ID,PM2.5,0,0,,False,44.1047,-115.9731,False
+Gardnerville|NV,PM2.5,0,0,,False,38.8976,-119.7321,False
+Garwood (seasonal)|ID,PM2.5,0,0,,False,47.8309,-116.8074,False
+Gaston County|NC,OZONE,0,0,,False,35.2943,-81.1801,False
+Gaston County|NC,PM2.5,0,0,,False,35.2943,-81.1801,False
+Gates County|NC,OZONE,0,0,,False,36.4447,-76.7003,False
+Gates County|NC,PM2.5,0,0,,False,36.4447,-76.7003,False
+Gaviota Coast|CA,OZONE,0,0,,False,34.4897,-120.0469,False
+Gila River Indian Community|AZ,OZONE,0,0,,False,33.0695,-111.7601,False
+Giles Co.|VA,OZONE,0,0,,False,37.33,-80.74,False
+Gillette|WY,OZONE,0,0,,False,44.29,-105.5,False
+Gillette|WY,PM2.5,0,0,,False,44.29,-105.5,False
+Glacier National Park|MT,OZONE,0,0,,False,48.51,-113.99,False
+Glasgow|MT,PM2.5,0,0,,False,48.2118,-106.6415,False
+Glendive|MT,PM2.5,0,0,,False,47.1207,-104.7517,False
+Goleta|CA,OZONE,0,0,,False,34.4453,-119.8277,False
+Goleta|CA,PM2.5,0,0,,False,34.4453,-119.8277,False
+Goodland|KS,PM2.5,0,0,,False,39.3428,-101.703,False
+Grand Canyon National Park|AZ,OZONE,0,0,,False,36.055,-112.1531,False
+Grand Island|NE,PM2.5,0,0,,False,40.9183,-98.3789,False
+Grand Junction|CO,OZONE,0,0,,False,39.0666,-108.5625,False
+Grand Junction|CO,PM2.5,0,0,,False,39.0666,-108.5625,False
+Grand Portage|MN,OZONE,0,0,,False,47.9721,-89.6908,False
+Grand Rapids|MI,PM2.5,0,0,,False,42.833,-85.517,False
+Grant County|WI,PM2.5,0,0,,False,42.693,-90.9681,False
+Grants Pass|OR,PM2.5,0,0,,False,42.434,-123.348,False
+Great Basin National Park|NV,OZONE,0,0,,False,39.0053,-114.2158,False
+Great Falls|MT,PM2.5,0,0,,False,47.4943,-111.3033,False
+Greeley|CO,OZONE,0,0,,False,40.4667,-104.7225,False
+Greeley|CO,PM2.5,0,0,,False,40.4667,-104.7225,False
+Greenbrier County|WV,OZONE,0,0,,False,37.9081,-80.6328,False
+Greene County|NC,OZONE,0,0,,False,35.485,-77.6759,False
+Greene County|NC,PM2.5,0,0,,False,35.485,-77.6759,False
+Gridley|CA,OZONE,0,0,,False,39.3083,-121.7583,False
+Gridley|CA,PM2.5,0,0,,False,39.3083,-121.7583,False
+Guanajuato|MX,OZONE,0,0,,False,20.58,-101.2,False
+Guanajuato|MX,PM2.5,0,0,,False,20.58,-101.2,False
+Guangzhou|,OZONE,0,0,,False,23.1168,113.3181,False
+Guangzhou|,PM2.5,0,0,,False,23.1168,113.3181,False
+Guatemala City|,OZONE,0,0,,False,14.6068,-90.5147,False
+Guatemala City|,PM2.5,0,0,,False,14.6068,-90.5147,False
+Halifax County|NC,OZONE,0,0,,False,36.2573,-77.6513,False
+Halifax County|NC,PM2.5,0,0,,False,36.2573,-77.6513,False
+Hamilton County|FL,OZONE,0,0,,False,30.476,-82.95,False
+Hamilton County|FL,PM2.5,0,0,,False,30.476,-82.95,False
+Hamilton|MT,PM2.5,0,0,,False,46.2436,-114.1589,False
+Hammond-Gary|IN,OZONE,0,0,,False,41.631,-87.087,False
+Hannover|ND,OZONE,0,0,,False,47.1858,-101.4281,False
+Hannover|ND,PM2.5,0,0,,False,47.1858,-101.4281,False
+Hanoi|,PM2.5,0,0,,False,21.0219,105.8188,False
+Harnett County|NC,OZONE,0,0,,False,35.3688,-78.8698,False
+Harnett County|NC,PM2.5,0,0,,False,35.3688,-78.8698,False
+Harrisonburg|VA,OZONE,0,0,,False,38.45,-78.87,False
+Harrisonburg|VA,PM2.5,0,0,,False,38.45,-78.87,False
+Hattiesburg|MS,PM2.5,0,0,,False,31.3271,-89.2903,False
+Havre (seasonal)|MT,PM2.5,0,0,,False,48.55,-109.67,False
+Hazard|KY,OZONE,0,0,,False,37.28,-83.22,False
+Hazard|KY,PM2.5,0,0,,False,37.28,-83.22,False
+Helena|MT,OZONE,0,0,,False,46.596,-112.027,False
+Helena|MT,PM2.5,0,0,,False,46.596,-112.027,False
+Henderson County|NC,OZONE,0,0,,False,35.3363,-82.4805,False
+Henderson County|NC,PM2.5,0,0,,False,35.3363,-82.4805,False
+Hermiston|OR,OZONE,0,0,,False,45.84,-119.29,False
+Hermiston|OR,PM2.5,0,0,,False,45.84,-119.29,False
+Hernando|MS,PM2.5,0,0,,False,34.8275,-89.9889,False
+Hertford County|NC,OZONE,0,0,,False,36.3589,-76.9821,False
+Hertford County|NC,PM2.5,0,0,,False,36.3589,-76.9821,False
+Hesperia|CA,PM2.5,0,0,,False,34.4163,-117.2855,False
+High Elevations of Acadia National Park|ME,OZONE,0,0,,False,44.3127,-68.2069,False
+High Elevations of Acadia National Park|ME,PM2.5,0,0,,False,44.3127,-68.2069,False
+Highlands County|FL,OZONE,0,0,,False,27.34,-81.34,False
+Highlands County|FL,PM2.5,0,0,,False,27.34,-81.34,False
+Hillsboro|OR,OZONE,0,0,,False,45.5285,-122.9724,False
+Hillsboro|OR,PM2.5,0,0,,False,45.5285,-122.9724,False
+Hilo|HI,PM2.5,0,0,,False,19.7175,-155.1103,False
+Ho Chi Minh City|,PM2.5,0,0,,False,10.7828,106.7,False
+Hobbs|NM,OZONE,0,0,,False,32.7268,-103.123,False
+Hobbs|NM,PM2.5,0,0,,False,32.7268,-103.123,False
+Hoke County|NC,OZONE,0,0,,False,35.0177,-79.2371,False
+Hoke County|NC,PM2.5,0,0,,False,35.0177,-79.2371,False
+Holiday|FL,PM2.5,0,0,,False,28.3789,-82.4288,False
+"Holmes, Jackson, and Washington Counties|FL",OZONE,0,0,,False,30.732,-85.571,False
+"Holmes, Jackson, and Washington Counties|FL",PM2.5,0,0,,False,30.732,-85.571,False
+Honolulu|HI,OZONE,0,0,,False,21.3046,-157.8601,False
+Honolulu|HI,PM2.5,0,0,,False,21.3046,-157.8601,False
+Hood River|OR,PM2.5,0,0,,False,45.7,-121.53,False
+Houston-Galveston-Brazoria|TX,OZONE,0,0,,False,29.751,-95.351,False
+Houston-Galveston-Brazoria|TX,PM2.5,0,0,,False,29.751,-95.351,False
+Huntington|WV,OZONE,0,0,,False,38.4253,-82.4253,False
+Huntington|WV,PM2.5,0,0,,False,38.4253,-82.4253,False
+Hurricane|UT,OZONE,0,0,,False,37.1786,-113.305,False
+Hurricane|UT,PM2.5,0,0,,False,37.1786,-113.305,False
+Hyde County|NC,OZONE,0,0,,False,35.5193,-76.2464,False
+Hyde County|NC,PM2.5,0,0,,False,35.5193,-76.2464,False
+Hyderabad|,PM2.5,0,0,,False,17.384,78.4564,False
+Indian Springs|NV,OZONE,0,0,,False,36.5693,-115.6767,False
+Indianapolis|IN,OZONE,0,0,,False,39.749,-86.186,False
+Indianapolis|IN,PM2.5,0,0,,False,39.749,-86.186,False
+Indio - Twenty Nine Palms Reservation|CA,OZONE,0,0,,False,33.7197,-116.1897,False
+Indio - Twenty Nine Palms Reservation|CA,PM2.5,0,0,,False,33.7197,-116.1897,False
+Iowa City|IA,PM2.5,0,0,,False,41.6606,-91.5634,False
+Iredell County|NC,OZONE,0,0,,False,35.8066,-80.8735,False
+Iredell County|NC,PM2.5,0,0,,False,35.8066,-80.8735,False
+Islamabad|,PM2.5,0,0,,False,33.7235,73.1182,False
+Jackson County|NC,OZONE,0,0,,False,35.2875,-83.141,False
+Jackson County|NC,PM2.5,0,0,,False,35.2875,-83.141,False
+Jackson|MS,PM2.5,0,0,,False,32.3302,-90.166,False
+Jackson|TN,PM2.5,0,0,,False,35.61,-88.81,False
+Jackson|WY,OZONE,0,0,,False,43.4799,-110.7624,False
+Jackson|WY,PM2.5,0,0,,False,43.4799,-110.7624,False
+Jakarta Central|,OZONE,0,0,,False,-6.1825,106.8342,False
+Jakarta Central|,PM2.5,0,0,,False,-6.1825,106.8342,False
+Jakarta South|,PM2.5,0,0,,False,-6.2367,106.7932,False
+Jean|NV,OZONE,0,0,,False,35.7857,-115.3571,False
+Jean|NV,PM2.5,0,0,,False,35.7857,-115.3571,False
+Jeddah|,PM2.5,0,0,,False,21.5435,39.173,False
+Jefferson City|MO,OZONE,0,0,,False,38.7061,-92.0931,False
+John Day|OR,PM2.5,0,0,,False,44.418,-118.9513,False
+Johnson County|WY,OZONE,0,0,,False,43.87,-106.51,False
+Joliet and Will County|IL,OZONE,0,0,,False,41.4681,-87.9734,False
+Joliet and Will County|IL,PM2.5,0,0,,False,41.4681,-87.9734,False
+Jones County|NC,OZONE,0,0,,False,35.0222,-77.3559,False
+Jones County|NC,PM2.5,0,0,,False,35.0222,-77.3559,False
+Joshua Tree National Park|CA,OZONE,0,0,,False,34.0714,-116.3906,False
+Juel Spring|WY,OZONE,0,0,,False,42.37,-109.56,False
+Juliaetta (seasonal)|ID,PM2.5,0,0,,False,46.6129,-116.6593,False
+Juneau|AK,PM2.5,0,0,,False,58.3,-134.4167,False
+KS Hawaii|HI,PM2.5,0,0,,False,19.61,-155.06,False
+Kahului|HI,PM2.5,0,0,,False,20.8695,-156.4924,False
+Kailua-Kona|HI,PM2.5,0,0,,False,19.62,-155.97,False
+Kalamazoo|MI,OZONE,0,0,,False,42.2747,-85.5883,False
+Kamiah - Nez Perce Reservation|ID,PM2.5,0,0,,False,46.2094,-116.0274,False
+Kampala|,PM2.5,0,0,,False,0.3002,32.5916,False
+Kansas City|MO,PM2.5,0,0,,False,39.122,-94.552,False
+Kapolei|HI,PM2.5,0,0,,False,21.3236,-158.0886,False
+Karachi|,PM2.5,0,0,,False,24.8415,67.0091,False
+Keaau|HI,PM2.5,0,0,,False,19.61,-155.06,False
+Kemmerer|WY,OZONE,0,0,,False,41.78,-110.54,False
+Kemmerer|WY,PM2.5,0,0,,False,41.78,-110.54,False
+Kennewick|WA,OZONE,0,0,,False,46.2183,-119.2015,False
+Kennewick|WA,PM2.5,0,0,,False,46.2183,-119.2015,False
+Kenosha and Racine Counties|WI,OZONE,0,0,,False,42.6258,-87.8306,False
+Kenosha and Racine Counties|WI,PM2.5,0,0,,False,42.6258,-87.8306,False
+Khartoum|,PM2.5,0,0,,False,15.5262,32.6076,False
+Kigali|,PM2.5,0,0,,False,-1.9355,30.0781,False
+Kihei|HI,PM2.5,0,0,,False,20.7808,-156.4461,False
+Kinshasa|,PM2.5,0,0,,False,-4.3,15.314,False
+Klamath Falls|OR,PM2.5,0,0,,False,42.1904,-121.7313,False
+Kokomo|IN,OZONE,0,0,,False,40.6929,-86.1219,False
+Kokomo|IN,PM2.5,0,0,,False,40.6929,-86.1219,False
+Kolkata|,PM2.5,0,0,,False,22.5626,88.363,False
+Kona|HI,PM2.5,0,0,,False,19.5097,-155.9133,False
+Kootenai Tribe|ID,PM2.5,0,0,,False,48.7056,-116.3689,False
+Kuala Lumpur|,PM2.5,0,0,,False,3.155,101.7226,False
+Kuwait City|,PM2.5,0,0,,False,29.2923,48.0477,False
+La Crosse County|WI,OZONE,0,0,,False,43.7775,-91.2269,False
+La Crosse County|WI,PM2.5,0,0,,False,43.7775,-91.2269,False
+La Grande|OR,PM2.5,0,0,,False,45.3239,-118.0939,False
+La Pine|OR,PM2.5,0,0,,False,43.67,-121.5,False
+Lacrosse|WA,PM2.5,0,0,,False,46.8153,-117.8739,False
+Lafayette|IN,OZONE,0,0,,False,40.4317,-86.8525,False
+Lafayette|IN,PM2.5,0,0,,False,40.4317,-86.8525,False
+Lagos|,PM2.5,0,0,,False,6.4408,3.4071,False
+Lahaina|HI,PM2.5,0,0,,False,20.88,-156.68,False
+Lahore|,PM2.5,0,0,,False,31.5601,74.3359,False
+Lake County|FL,PM2.5,0,0,,False,28.703,-81.779,False
+Lake County|IL,OZONE,0,0,,False,42.3243,-87.9317,False
+Lake County|IL,PM2.5,0,0,,False,42.3243,-87.9317,False
+Lake Sugema|IA,OZONE,0,0,,False,40.69,-92.01,False
+Lake Sugema|IA,PM2.5,0,0,,False,40.69,-92.01,False
+Lakeland|FL,PM2.5,0,0,,False,28.0292,-81.9722,False
+Lakeview|OR,PM2.5,0,0,,False,42.1892,-120.354,False
+Lamar|CO,PM2.5,0,0,,False,38.0847,-102.6186,False
+Lander|WY,PM2.5,0,0,,False,42.833,-108.7307,False
+Lansing|MI,OZONE,0,0,,False,42.7408,-84.5447,False
+Lapwai - Nez Perce Reservation|ID,PM2.5,0,0,,False,46.3972,-116.8061,False
+Laramie|WY,OZONE,0,0,,False,41.3,-105.59,False
+Laramie|WY,PM2.5,0,0,,False,41.3,-105.59,False
+Laredo|TX,OZONE,0,0,,False,27.5069,-99.5079,False
+Laredo|TX,PM2.5,0,0,,False,27.5069,-99.5079,False
+Las Cruces|NM,OZONE,0,0,,False,32.3123,-106.7783,False
+Las Cruces|NM,PM2.5,0,0,,False,32.3123,-106.7783,False
+Las Vegas|NV,OZONE,0,0,,False,36.206,-115.223,False
+Las Vegas|NV,PM2.5,0,0,,False,36.206,-115.223,False
+Leavenworth|WA,PM2.5,0,0,,False,47.5988,-120.6647,False
+Lee County|NC,OZONE,0,0,,False,35.4751,-79.1716,False
+Lee County|NC,PM2.5,0,0,,False,35.4751,-79.1716,False
+Lee Vining|CA,PM2.5,0,0,,False,37.9608,-119.121,False
+Leech Lake Nation: Cass Lake|MN,OZONE,0,0,,False,47.3505,-94.2624,False
+Leslie|GA,OZONE,0,0,,False,31.9541,-84.0811,False
+Lewistown|MT,OZONE,0,0,,False,47.0485,-109.4553,False
+Lewistown|MT,PM2.5,0,0,,False,47.0485,-109.4553,False
+Lexington|KY,OZONE,0,0,,False,38.0491,-84.4999,False
+Lexington|KY,PM2.5,0,0,,False,38.0491,-84.4999,False
+Libby|MT,PM2.5,0,0,,False,48.388,-115.554,False
+Liberty-Clairton Area|PA,OZONE,0,0,,False,40.3239,-79.8683,False
+Lima|,PM2.5,0,0,,False,-12.0994,-76.9689,False
+Lima|OH,OZONE,0,0,,False,40.771,-84.0538,False
+Lima|OH,PM2.5,0,0,,False,40.771,-84.0538,False
+Lincoln|NE,OZONE,0,0,,False,40.8125,-96.6756,False
+Lincoln|NE,PM2.5,0,0,,False,40.8125,-96.6756,False
+Logan|UT,OZONE,0,0,,False,41.7391,-111.8164,False
+Logan|UT,PM2.5,0,0,,False,41.7391,-111.8164,False
+Lome|,PM2.5,0,0,,False,6.1855,1.2142,False
+Lompoc|CA,OZONE,0,0,,False,34.6375,-120.4564,False
+Lompoc|CA,PM2.5,0,0,,False,34.6375,-120.4564,False
+Lone Pine|CA,PM2.5,0,0,,False,36.6106,-118.0596,False
+Longview|WA,PM2.5,0,0,,False,46.1427,-122.9556,False
+Loretto|TN,PM2.5,0,0,,False,35.08,-87.44,False
+Lostwood|ND,OZONE,0,0,,False,48.6419,-102.4022,False
+Lostwood|ND,PM2.5,0,0,,False,48.6419,-102.4022,False
+Louisville|KY,OZONE,0,0,,False,38.264,-85.712,False
+Louisville|KY,PM2.5,0,0,,False,38.264,-85.712,False
+Lubbock|TX,OZONE,0,0,,False,33.5961,-101.8539,False
+Lubbock|TX,PM2.5,0,0,,False,33.5961,-101.8539,False
+Ludington|MI,OZONE,0,0,,False,43.9553,-86.4525,False
+Lyons|OR,PM2.5,0,0,,False,44.7787,-122.617,False
+Macon|GA,PM2.5,0,0,,False,32.8408,-83.6325,False
+Madison County|NC,OZONE,0,0,,False,35.858,-82.7061,False
+Madison County|NC,PM2.5,0,0,,False,35.858,-82.7061,False
+Madison|CT,PM2.5,0,0,,False,41.2583,-72.5506,False
+Madras|OR,PM2.5,0,0,,False,44.6306,-121.1317,False
+Makah Indian Tribe of Makah Indian Reservation|WA,OZONE,0,0,,False,48.3661,-124.61,False
+Makah Indian Tribe of Makah Indian Reservation|WA,PM2.5,0,0,,False,48.3661,-124.61,False
+Malta|MT,OZONE,0,0,,False,48.3175,-107.8625,False
+Malta|MT,PM2.5,0,0,,False,48.3175,-107.8625,False
+Mammoth Cave National Park|KY,PM2.5,0,0,,False,37.1319,-86.1478,False
+Mammoth Lakes|CA,PM2.5,0,0,,False,37.6481,-118.9733,False
+Manama|,OZONE,0,0,,False,26.2047,50.5708,False
+Manama|,PM2.5,0,0,,False,26.2047,50.5708,False
+Manchester|NH,PM2.5,0,0,,False,42.9928,-71.4594,False
+Manila|,PM2.5,0,0,,False,14.5769,120.9777,False
+Manitowoc and Kewaunee Counties|WI,OZONE,0,0,,False,44.2909,-87.5607,False
+Mankato|MN,OZONE,0,0,,False,44.16,-93.99,False
+Mankato|MN,PM2.5,0,0,,False,44.16,-93.99,False
+Maputo|,OZONE,0,0,,False,-25.96,32.6,False
+Maputo|,PM2.5,0,0,,False,-25.96,32.6,False
+Marathon and Taylor Counties|WI,OZONE,0,0,,False,44.957,-90.1846,False
+Marathon and Taylor Counties|WI,PM2.5,0,0,,False,44.957,-90.1846,False
+Mark Twain State Park|MO,OZONE,0,0,,False,39.4751,-91.789,False
+Martinsburg|WV,OZONE,0,0,,False,39.4656,-77.9583,False
+Maryland Piedmont|MD,PM2.5,0,0,,False,39.4732,-77.3139,False
+Mattawa|WA,PM2.5,0,0,,False,46.74,-119.89,False
+Mayaguez|PR,PM2.5,0,0,,False,18.2141,-67.1443,False
+McDowell County|NC,OZONE,0,0,,False,35.6816,-82.0491,False
+McDowell County|NC,PM2.5,0,0,,False,35.6816,-82.0491,False
+McDowell|AZ,OZONE,0,0,,False,33.7241,-111.6933,False
+Medford|OR,OZONE,0,0,,False,42.3142,-122.8792,False
+Medford|OR,PM2.5,0,0,,False,42.3142,-122.8792,False
+Medicine Bow National Forest|WY,OZONE,0,0,,False,41.36,-106.24,False
+Melbourne|FL,PM2.5,0,0,,False,28.115,-80.6319,False
+Meridian|MS,OZONE,0,0,,False,32.3643,-88.7037,False
+Mesa Verde National Park|CO,OZONE,0,0,,False,37.199,-108.471,False
+Mesa|WA,PM2.5,0,0,,False,46.5754,-119.0021,False
+Mesquite|NV,OZONE,0,0,,False,36.8159,-114.0503,False
+Mesquite|NV,PM2.5,0,0,,False,36.8159,-114.0503,False
+Metropolitan Baltimore|MD,OZONE,0,0,,False,39.301,-76.611,False
+Metropolitan Washington|MD,OZONE,0,0,,False,38.9545,-76.9681,False
+Mexico City|MX,OZONE,0,0,,False,19.4285,-99.1277,False
+Mexico City|MX,PM2.5,0,0,,False,19.4285,-99.1277,False
+Miami|OK,OZONE,0,0,,False,36.9222,-94.8389,False
+Miami|OK,PM2.5,0,0,,False,36.9222,-94.8389,False
+Mid-Coast|ME,OZONE,0,0,,False,44.377,-68.2609,False
+Mid-Coast|ME,PM2.5,0,0,,False,44.377,-68.2609,False
+Midland-Odessa|TX,OZONE,0,0,,False,31.9974,-102.0789,False
+Midland-Odessa|TX,PM2.5,0,0,,False,31.9974,-102.0789,False
+Miles City|MT,OZONE,0,0,,False,46.4114,-105.8127,False
+Miles City|MT,PM2.5,0,0,,False,46.4114,-105.8127,False
+Mille Lacs|MN,PM2.5,0,0,,False,46.21,-93.76,False
+Milton - Blue Hill Observatory|MA,PM2.5,0,0,,False,42.2122,-71.1158,False
+Milwaukee and South Ozaukee Counties|WI,OZONE,0,0,,False,43.107,-87.9207,False
+Milwaukee and South Ozaukee Counties|WI,PM2.5,0,0,,False,43.107,-87.9207,False
+Mississippi Gulf Coast|MS,PM2.5,0,0,,False,30.37,-89.1,False
+Missoula|MT,OZONE,0,0,,False,46.8423,-114.0205,False
+Missoula|MT,PM2.5,0,0,,False,46.8423,-114.0205,False
+Mitchell County|NC,OZONE,0,0,,False,36.0131,-82.1639,False
+Mobile|AL,PM2.5,0,0,,False,30.695,-88.039,False
+Mojave|CA,OZONE,0,0,,False,35.0465,-118.1628,False
+Mojave|CA,PM2.5,0,0,,False,35.0465,-118.1628,False
+Monmouth|NJ,PM2.5,0,0,,False,40.1881,-74.0061,False
+Mono Lake|CA,PM2.5,0,0,,False,38.0697,-118.9477,False
+Monroe|LA,PM2.5,0,0,,False,32.5097,-92.0461,False
+Montgomery|AL,OZONE,0,0,,False,32.3505,-86.2923,False
+Montgomery|AL,PM2.5,0,0,,False,32.3505,-86.2923,False
+Moore County|NC,OZONE,0,0,,False,35.311,-79.4818,False
+Moore County|NC,PM2.5,0,0,,False,35.311,-79.4818,False
+Morgantown|WV,OZONE,0,0,,False,39.6489,-79.9211,False
+Morro Bay|CA,PM2.5,0,0,,False,35.36,-120.83,False
+Moses Lake|WA,PM2.5,0,0,,False,47.1303,-119.2726,False
+Moundsville|WV,PM2.5,0,0,,False,39.9158,-80.7342,False
+Mount Vernon|WA,OZONE,0,0,,False,48.41,-122.3375,False
+Mount Vernon|WA,PM2.5,0,0,,False,48.41,-122.3375,False
+Mountain View|HI,PM2.5,0,0,,False,19.57,-155.0777,False
+Moxa Arch|WY,OZONE,0,0,,False,41.7506,-109.7897,False
+Mt Shasta|CA,PM2.5,0,0,,False,41.31,-122.32,False
+Mt. Rainier|WA,OZONE,0,0,,False,46.7841,-121.7403,False
+Mt. Rainier|WA,PM2.5,0,0,,False,46.7841,-121.7403,False
+Multorpor|OR,PM2.5,0,0,,False,45.2884,-121.7828,False
+Mumbai|,PM2.5,0,0,,False,19.0728,72.8826,False
+Muncie|IN,OZONE,0,0,,False,40.3497,-84.9492,False
+Muncie|IN,PM2.5,0,0,,False,40.3497,-84.9492,False
+Muscatine|IA,PM2.5,0,0,,False,41.4239,-91.0561,False
+Myrtle Beach-Conway|SC,OZONE,0,0,,False,33.8005,-78.9941,False
+Myton|UT,OZONE,0,0,,False,40.1944,-110.0618,False
+N'Djamena|,PM2.5,0,0,,False,12.102,15.0481,False
+NW Coast|OR,PM2.5,0,0,,False,45.4547,-123.82,False
+Naalehu|HI,PM2.5,0,0,,False,19.06,-155.58,False
+Nairobi|,PM2.5,0,0,,False,-1.234,36.81,False
+Naples|FL,PM2.5,0,0,,False,26.142,-81.7948,False
+Nash County|NC,OZONE,0,0,,False,35.9676,-77.9862,False
+Nash County|NC,PM2.5,0,0,,False,35.9676,-77.9862,False
+Nashua|NH,PM2.5,0,0,,False,42.7019,-71.445,False
+Nassau County|FL,OZONE,0,0,,False,30.5927,-81.822,False
+Nassau County|FL,PM2.5,0,0,,False,30.5927,-81.822,False
+Natomas|CA,OZONE,0,0,,False,38.6507,-121.5067,False
+Natomas|CA,PM2.5,0,0,,False,38.6507,-121.5067,False
+Natural Bridge|VA,OZONE,0,0,,False,37.63,-79.54,False
+Nespelem|WA,PM2.5,0,0,,False,48.1653,-118.9842,False
+New Delhi|,PM2.5,0,0,,False,28.6358,77.2245,False
+New Jersey|NJ,OZONE,0,0,,False,40.248,-74.49,False
+New Jersey|NJ,PM2.5,0,0,,False,40.248,-74.49,False
+Newburyport|MA,OZONE,0,0,,False,42.7894,-70.8092,False
+Newburyport|MA,PM2.5,0,0,,False,42.7894,-70.8092,False
+Newcastle|WY,OZONE,0,0,,False,43.88,-104.19,False
+Newport|WA,PM2.5,0,0,,False,48.18,-117.043,False
+Nez Perce Reservation|ID,OZONE,0,0,,False,46.335,-116.5359,False
+Nez Perce Reservation|ID,PM2.5,0,0,,False,46.335,-116.5359,False
+Niland|CA,PM2.5,0,0,,False,33.2136,-115.5444,False
+Nipomo CDF|CA,OZONE,0,0,,False,35.041,-120.6031,False
+Nipomo Mesa2|CA,OZONE,0,0,,False,35.04,-120.5599,False
+North Adams|MA,OZONE,0,0,,False,42.7022,-73.1104,False
+North Highlands|CA,PM2.5,0,0,,False,38.7121,-121.3811,False
+North Mono County|CA,PM2.5,0,0,,False,38.402,-119.453,False
+North Ozaukee and Sheboygan Counties|WI,OZONE,0,0,,False,43.6604,-87.7729,False
+North Ozaukee and Sheboygan Counties|WI,PM2.5,0,0,,False,43.6604,-87.7729,False
+North Pole|AK,PM2.5,0,0,,False,64.7511,-147.3519,False
+North Ridges|NC,PM2.5,0,0,,False,36.1111,-81.8114,False
+North Santiam Canyon|OR,PM2.5,0,0,,False,44.75,-122.37,False
+North and West Suburbs (Chicago)|IL,OZONE,0,0,,False,42.06,-87.8636,False
+North and West Suburbs (Chicago)|IL,PM2.5,0,0,,False,42.06,-87.8636,False
+Northampton County|NC,OZONE,0,0,,False,36.4181,-77.3973,False
+Northern Kentucky|KY,OZONE,0,0,,False,38.97,-84.66,False
+Northern Kentucky|KY,PM2.5,0,0,,False,38.97,-84.66,False
+Northern|ME,OZONE,0,0,,False,46.6823,-68.0162,False
+Northern|ME,PM2.5,0,0,,False,46.6823,-68.0162,False
+Nur-Sultan|,PM2.5,0,0,,False,51.1253,71.4672,False
+Oak Harbor|WA,OZONE,0,0,,False,48.293,-122.6594,False
+Oak Harbor|WA,PM2.5,0,0,,False,48.293,-122.6594,False
+Oakridge|OR,PM2.5,0,0,,False,43.7444,-122.4806,False
+Ocala|FL,PM2.5,0,0,,False,29.1871,-82.1404,False
+Ocean County and Colliers Mills|NJ,PM2.5,0,0,,False,40.0653,-74.4456,False
+Ocean View|HI,PM2.5,0,0,,False,19.1176,-155.7781,False
+Ogden|UT,OZONE,0,0,,False,41.2259,-111.9722,False
+Ogden|UT,PM2.5,0,0,,False,41.2259,-111.9722,False
+Okaloosa County|FL,OZONE,0,0,,False,30.577,-86.661,False
+Olancha|CA,PM2.5,0,0,,False,36.2755,-118.012,False
+Omak|WA,PM2.5,0,0,,False,48.3999,-119.519,False
+Onslow County|NC,OZONE,0,0,,False,34.7303,-77.4274,False
+Onslow County|NC,PM2.5,0,0,,False,34.7303,-77.4274,False
+Ontario|OR,PM2.5,0,0,,False,44.02,-116.96,False
+Orange County|NC,OZONE,0,0,,False,36.0612,-79.1206,False
+Orange County|NC,PM2.5,0,0,,False,36.0612,-79.1206,False
+Orlando|FL,PM2.5,0,0,,False,28.505,-81.374,False
+Osceola County|FL,PM2.5,0,0,,False,28.102,-81.0755,False
+Ouachita National Forest|AR,OZONE,0,0,,False,34.62,-93.72,False
+Ouagadougou|,PM2.5,0,0,,False,12.305,-1.497,False
+Ouray|UT,OZONE,0,0,,False,40.0891,-109.6774,False
+Outagamie and Brown Counties|WI,OZONE,0,0,,False,44.4486,-88.0988,False
+Outagamie and Brown Counties|WI,PM2.5,0,0,,False,44.4486,-88.0988,False
+Owens Lake|CA,PM2.5,0,0,,False,36.4365,-117.9601,False
+Owensboro|KY,OZONE,0,0,,False,37.7719,-87.1112,False
+Owensboro|KY,PM2.5,0,0,,False,37.7719,-87.1112,False
+Ozark National Forest|AR,OZONE,0,0,,False,35.83,-93.22,False
+Paducah|KY,OZONE,0,0,,False,37.06,-88.57,False
+Paducah|KY,PM2.5,0,0,,False,37.06,-88.57,False
+Pahala|HI,PM2.5,0,0,,False,19.2038,-155.48,False
+Pamlico County|NC,OZONE,0,0,,False,35.1471,-76.7285,False
+Pamlico County|NC,PM2.5,0,0,,False,35.1471,-76.7285,False
+Paradise Road|CA,OZONE,0,0,,False,34.5416,-119.7914,False
+Paradise|CA,OZONE,0,0,,False,39.7564,-121.6044,False
+Paradise|CA,PM2.5,0,0,,False,39.7564,-121.6044,False
+Parkersburg|WV,OZONE,0,0,,False,39.325,-81.5522,False
+Parkersburg|WV,PM2.5,0,0,,False,39.325,-81.5522,False
+Pasquotank County|NC,OZONE,0,0,,False,36.2952,-76.2838,False
+Pasquotank County|NC,PM2.5,0,0,,False,36.2952,-76.2838,False
+Paul (seasonal)|ID,PM2.5,0,0,,False,42.6076,-113.7853,False
+Pearl City|HI,PM2.5,0,0,,False,21.3928,-157.9691,False
+Pechanga Indian Reservation|CA,OZONE,0,0,,False,33.447,-117.088,False
+Pechanga Indian Reservation|CA,PM2.5,0,0,,False,33.447,-117.088,False
+Pender County|NC,OZONE,0,0,,False,34.5247,-77.9054,False
+Pender County|NC,PM2.5,0,0,,False,34.5247,-77.9054,False
+Pendleton|OR,PM2.5,0,0,,False,45.6522,-118.823,False
+Pensacola|FL,PM2.5,0,0,,False,30.59,-87.33,False
+Peoria|IL,OZONE,0,0,,False,40.687,-89.607,False
+Peoria|IL,PM2.5,0,0,,False,40.687,-89.607,False
+Perquimans County|NC,OZONE,0,0,,False,36.2048,-76.4387,False
+Perquimans County|NC,PM2.5,0,0,,False,36.2048,-76.4387,False
+Perry County|IN,OZONE,0,0,,False,38.1152,-86.6033,False
+Perry County|IN,PM2.5,0,0,,False,38.1152,-86.6033,False
+Peshawar|,PM2.5,0,0,,False,34.0059,71.5378,False
+Petrified Forest National Park|AZ,OZONE,0,0,,False,34.8224,-109.8918,False
+Phora Durbar Kathmandu|,OZONE,0,0,,False,27.7125,85.3157,False
+Phora Durbar Kathmandu|,PM2.5,0,0,,False,27.7125,85.3157,False
+Pierre|SD,PM2.5,0,0,,False,44.37,-100.29,False
+Pikeville|KY,OZONE,0,0,,False,37.48,-82.54,False
+Pikeville|KY,PM2.5,0,0,,False,37.48,-82.54,False
+Pinal Air Park|AZ,PM2.5,0,0,,False,32.5083,-111.308,False
+Pinal County Housing|AZ,OZONE,0,0,,False,32.891,-111.5705,False
+Pinal County Housing|AZ,PM2.5,0,0,,False,32.891,-111.5705,False
+Pinedale|WY,OZONE,0,0,,False,42.87,-109.87,False
+Pinedale|WY,PM2.5,0,0,,False,42.87,-109.87,False
+Pinnacles National Monument|CA,PM2.5,0,0,,False,36.485,-121.1556,False
+Pisgah|IA,OZONE,0,0,,False,41.832,-95.926,False
+Pittsburg|NH,OZONE,0,0,,False,45.0476,-71.3808,False
+Pittsburg|NH,PM2.5,0,0,,False,45.0476,-71.3808,False
+Placerville|CA,PM2.5,0,0,,False,38.7296,-120.7992,False
+Point Arena|CA,OZONE,0,0,,False,38.9088,-123.6931,False
+Polk County|NC,OZONE,0,0,,False,35.2796,-82.1701,False
+Polk County|NC,PM2.5,0,0,,False,35.2796,-82.1701,False
+Pomeroy|WA,PM2.5,0,0,,False,46.47,-117.61,False
+Potlatch (seasonal)|ID,PM2.5,0,0,,False,46.921,-116.8963,False
+Price|UT,OZONE,0,0,,False,39.5964,-110.7704,False
+Price|UT,PM2.5,0,0,,False,39.5964,-110.7704,False
+Prince Edward Co.|VA,OZONE,0,0,,False,37.23,-78.44,False
+Prineville|OR,PM2.5,0,0,,False,44.2998,-120.8448,False
+Pristina|,PM2.5,0,0,,False,42.656,21.14,False
+Provo|UT,OZONE,0,0,,False,40.2334,-111.6582,False
+Provo|UT,PM2.5,0,0,,False,40.2334,-111.6582,False
+Pueblo|CO,OZONE,0,0,,False,38.3,-104.72,False
+Pueblo|CO,PM2.5,0,0,,False,38.3,-104.72,False
+Pullman|WA,PM2.5,0,0,,False,46.7245,-117.1801,False
+Queen Valley|AZ,PM2.5,0,0,,False,33.29,-111.29,False
+Quincy|CA,PM2.5,0,0,,False,39.9369,-120.9478,False
+Quincy|WA,PM2.5,0,0,,False,47.24,-119.85,False
+Ramapo|NJ,PM2.5,0,0,,False,41.0522,-74.0258,False
+Rangoon|,PM2.5,0,0,,False,16.8256,96.1445,False
+Rapid City|SD,OZONE,0,0,,False,44.0873,-103.2737,False
+Rapid City|SD,PM2.5,0,0,,False,44.0873,-103.2737,False
+Red Bluff|CA,OZONE,0,0,,False,40.1786,-122.2347,False
+Red Bluff|CA,PM2.5,0,0,,False,40.1786,-122.2347,False
+Red Hills|CA,PM2.5,0,0,,False,35.65,-120.38,False
+Red Lake|MN,OZONE,0,0,,False,47.8781,-95.0291,False
+Reno-Sparks|NV,OZONE,0,0,,False,39.5,-119.7833,False
+Reno-Sparks|NV,PM2.5,0,0,,False,39.5,-119.7833,False
+Rexburg (seasonal)|ID,PM2.5,0,0,,False,43.8095,-111.8005,False
+Richmond County|NC,OZONE,0,0,,False,35.0061,-79.7474,False
+Richmond County|NC,PM2.5,0,0,,False,35.0061,-79.7474,False
+Rio Vista|CA,OZONE,0,0,,False,38.2183,-121.77,False
+Ritzville|WA,PM2.5,0,0,,False,47.12,-118.3819,False
+Riverton|WY,OZONE,0,0,,False,43.025,-108.3801,False
+Riverton|WY,PM2.5,0,0,,False,43.025,-108.3801,False
+Robeson County|NC,OZONE,0,0,,False,34.6402,-79.1036,False
+Robeson County|NC,PM2.5,0,0,,False,34.6402,-79.1036,False
+Rock Island-Moline|IL,OZONE,0,0,,False,41.5148,-90.5173,False
+Rock Island-Moline|IL,PM2.5,0,0,,False,41.5148,-90.5173,False
+Rock Springs|WY,PM2.5,0,0,,False,41.5926,-109.2201,False
+Rockford|IL,OZONE,0,0,,False,42.287,-89.077,False
+Rockford|IL,PM2.5,0,0,,False,42.287,-89.077,False
+Rome|GA,PM2.5,0,0,,False,34.2605,-85.3232,False
+Roosevelt|UT,OZONE,0,0,,False,40.2943,-110.009,False
+Roosevelt|UT,PM2.5,0,0,,False,40.2943,-110.009,False
+Rosalia|WA,PM2.5,0,0,,False,47.2314,-117.3686,False
+Roseburg|OR,PM2.5,0,0,,False,43.2266,-123.3648,False
+Rutherford County|NC,OZONE,0,0,,False,35.4024,-81.92,False
+Rutherford County|NC,PM2.5,0,0,,False,35.4024,-81.92,False
+S San Gabriel Vly|CA,PM2.5,0,0,,False,34.0102,-118.0686,False
+Saginaw|MI,OZONE,0,0,,False,43.4196,-83.9495,False
+Saint Louis|MO,OZONE,0,0,,False,38.75,-90.383,False
+Saint Louis|MO,PM2.5,0,0,,False,38.75,-90.383,False
+Salem|OR,OZONE,0,0,,False,44.9431,-123.0059,False
+Salem|OR,PM2.5,0,0,,False,44.9431,-123.0059,False
+Salt Lake City|UT,OZONE,0,0,,False,40.777,-111.93,False
+Salt Lake City|UT,PM2.5,0,0,,False,40.777,-111.93,False
+Salt River Pima-Maricopa Indian Community|AZ,OZONE,0,0,,False,33.508,-111.8378,False
+Sampson County|NC,OZONE,0,0,,False,34.9918,-78.3713,False
+Sampson County|NC,PM2.5,0,0,,False,34.9918,-78.3713,False
+San Antonio|TX,OZONE,0,0,,False,29.417,-98.484,False
+San Antonio|TX,PM2.5,0,0,,False,29.417,-98.484,False
+San Jose|,PM2.5,0,0,,False,9.9427,-84.1241,False
+San Lorenzo Valley|CA,OZONE,0,0,,False,37.0881,-122.0844,False
+San Luis Obispo|CA,OZONE,0,0,,False,35.27,-120.66,False
+San Luis Valley|CO,PM2.5,0,0,,False,37.4694,-105.879,False
+San Tan Valley|AZ,OZONE,0,0,,False,33.2191,-111.5611,False
+San Tan Valley|AZ,PM2.5,0,0,,False,33.2191,-111.5611,False
+Sand Island|HI,OZONE,0,0,,False,21.3039,-157.8711,False
+Sand Island|HI,PM2.5,0,0,,False,21.3039,-157.8711,False
+Santa Barbara|CA,OZONE,0,0,,False,34.4286,-119.71,False
+Santa Barbara|CA,PM2.5,0,0,,False,34.4286,-119.71,False
+Santa Fe|NM,OZONE,0,0,,False,35.6198,-106.0797,False
+Santa Fe|NM,PM2.5,0,0,,False,35.6198,-106.0797,False
+Santa Maria|CA,OZONE,0,0,,False,34.9492,-120.4367,False
+Santa Maria|CA,PM2.5,0,0,,False,34.9492,-120.4367,False
+Santa Rosa Rancheria|CA,OZONE,0,0,,False,36.2333,-119.7651,False
+Santa Ynez|CA,OZONE,0,0,,False,34.6083,-120.0747,False
+Santa Ynez|CA,PM2.5,0,0,,False,34.6083,-120.0747,False
+Santee Sioux Reservation|NE,OZONE,0,0,,False,42.83,-97.85,False
+Sao Paulo|,PM2.5,0,0,,False,-23.6294,-46.6975,False
+Sarajevo|,PM2.5,0,0,,False,43.8567,18.3982,False
+Sarasota|FL,PM2.5,0,0,,False,27.3259,-82.5499,False
+Sauvie Island|OR,OZONE,0,0,,False,45.7,-122.81,False
+Sauvie Island|OR,PM2.5,0,0,,False,45.7,-122.81,False
+Savannah|GA,OZONE,0,0,,False,32.0683,-81.0496,False
+Savannah|GA,PM2.5,0,0,,False,32.0683,-81.0496,False
+Scotland County|NC,OZONE,0,0,,False,34.8409,-79.4799,False
+Scotland County|NC,PM2.5,0,0,,False,34.8409,-79.4799,False
+Scotts Valley|CA,OZONE,0,0,,False,37.0457,-122.0248,False
+Scottsbluff|NE,PM2.5,0,0,,False,41.8756,-103.6581,False
+Seeley Lake|MT,PM2.5,0,0,,False,47.1756,-113.4762,False
+Seminole County|FL,PM2.5,0,0,,False,28.803,-81.27,False
+Sequoia and Kings Canyon National Parks|CA,PM2.5,0,0,,False,36.4894,-118.8269,False
+Shady Cove|OR,PM2.5,0,0,,False,42.6232,-122.8102,False
+Shanghai|,PM2.5,0,0,,False,31.2107,121.4482,False
+Shenandoah National Park|VA,OZONE,0,0,,False,38.5231,-78.4347,False
+Shenandoah National Park|VA,PM2.5,0,0,,False,38.5231,-78.4347,False
+Shenyang|,PM2.5,0,0,,False,41.7835,123.4244,False
+Sheridan|WY,OZONE,0,0,,False,44.8,-106.96,False
+Sheridan|WY,PM2.5,0,0,,False,44.8,-106.96,False
+Sidney|MT,OZONE,0,0,,False,47.8034,-104.4856,False
+Sidney|MT,PM2.5,0,0,,False,47.8034,-104.4856,False
+Sioux City|IA,OZONE,0,0,,False,42.555,-96.463,False
+Sioux Falls|SD,OZONE,0,0,,False,43.5479,-96.7007,False
+Sioux Falls|SD,PM2.5,0,0,,False,43.5479,-96.7007,False
+Sisters|OR,PM2.5,0,0,,False,44.2921,-121.5555,False
+Soda Springs (seasonal)|ID,PM2.5,0,0,,False,42.6517,-111.6147,False
+South Bend|IN,OZONE,0,0,,False,41.694,-86.237,False
+South Bend|IN,PM2.5,0,0,,False,41.694,-86.237,False
+South Lake Tahoe|CA,OZONE,0,0,,False,38.9099,-120.0151,False
+South Lake Tahoe|CA,PM2.5,0,0,,False,38.9099,-120.0151,False
+South Ridges|NC,PM2.5,0,0,,False,35.5847,-83.0623,False
+South and West Suburbs (Chicago)|IL,PM2.5,0,0,,False,41.7608,-87.8932,False
+Southern Maryland|MD,PM2.5,0,0,,False,38.3815,-76.7801,False
+Southern Ute Indian Reservation|CO,PM2.5,0,0,,False,37.298,-108.135,False
+Southwest Coast|ME,OZONE,0,0,,False,43.561,-70.2073,False
+Southwest Coast|ME,PM2.5,0,0,,False,43.561,-70.2073,False
+Speedwell|TN,OZONE,0,0,,False,36.46,-83.87,False
+Spokane Tribe of Spokane Reservation|WA,PM2.5,0,0,,False,47.8853,-117.9887,False
+Spokane|WA,OZONE,0,0,,False,47.65,-117.4167,False
+Spokane|WA,PM2.5,0,0,,False,47.65,-117.4167,False
+Springfield|IL,OZONE,0,0,,False,39.844,-89.605,False
+Springfield|IL,PM2.5,0,0,,False,39.844,-89.605,False
+Springfield|MO,OZONE,0,0,,False,37.2619,-93.2981,False
+Springfield|MO,PM2.5,0,0,,False,37.2619,-93.2981,False
+St. Joseph|MO,OZONE,0,0,,False,39.9544,-94.849,False
+St. Joseph|MO,PM2.5,0,0,,False,39.9544,-94.849,False
+St. Louis (Metro-east)|IL,OZONE,0,0,,False,38.727,-89.959,False
+St. Louis (Metro-east)|IL,PM2.5,0,0,,False,38.727,-89.959,False
+St. Petersburg|FL,PM2.5,0,0,,False,27.791,-82.74,False
+Stafford|CT,PM2.5,0,0,,False,41.9756,-72.3867,False
+Stanfield|AZ,OZONE,0,0,,False,32.8811,-111.962,False
+Stanfield|AZ,PM2.5,0,0,,False,32.8811,-111.962,False
+Stanly County|NC,OZONE,0,0,,False,35.3116,-80.2511,False
+Stanly County|NC,PM2.5,0,0,,False,35.3116,-80.2511,False
+Stow|MA,OZONE,0,0,,False,42.4136,-71.4858,False
+Stow|MA,PM2.5,0,0,,False,42.4136,-71.4858,False
+Strafford County - Rochester|NH,OZONE,0,0,,False,43.2256,-71.1395,False
+Strafford County - Rochester|NH,PM2.5,0,0,,False,43.2256,-71.1395,False
+Summerville|GA,OZONE,0,0,,False,34.4744,-85.4089,False
+Sun City and Surprise|AZ,OZONE,0,0,,False,33.6369,-112.3394,False
+Sunnyside|WA,PM2.5,0,0,,False,46.3203,-119.9981,False
+Surry County|NC,OZONE,0,0,,False,36.4147,-80.6878,False
+Surry County|NC,PM2.5,0,0,,False,36.4147,-80.6878,False
+Sweet Home|OR,PM2.5,0,0,,False,44.3958,-122.7305,False
+Tacoma-Puyallup|WA,OZONE,0,0,,False,47.1864,-122.4517,False
+Tahoe City area|CA,OZONE,0,0,,False,39.166,-120.1488,False
+Tahoe City area|CA,PM2.5,0,0,,False,39.166,-120.1488,False
+Taholah|WA,PM2.5,0,0,,False,47.3398,-124.2918,False
+Tallahassee|FL,PM2.5,0,0,,False,30.4517,-84.2685,False
+Tampa|FL,OZONE,0,0,,False,27.959,-82.482,False
+TantusTest|AK,OZONE,0,0,,False,0.0,0.0,False
+TantusTest|AK,PM2.5,0,0,,False,0.0,0.0,False
+Taos|NM,PM2.5,0,0,,False,36.3833,-105.5833,False
+Tashkent|,OZONE,0,0,,False,41.3672,69.2725,False
+Tashkent|,PM2.5,0,0,,False,41.3672,69.2725,False
+Telluride|CO,PM2.5,0,0,,False,37.938,-107.8132,False
+Terre Haute|IN,OZONE,0,0,,False,39.486,-87.401,False
+Terre Haute|IN,PM2.5,0,0,,False,39.486,-87.401,False
+TestA|CA,OZONE,0,0,,False,0.0,0.0,False
+The Dalles|OR,PM2.5,0,0,,False,45.6024,-121.2034,False
+Theodore Roosevelt National Park|ND,OZONE,0,0,,False,46.9496,-103.5143,False
+Theodore Roosevelt National Park|ND,PM2.5,0,0,,False,46.9496,-103.5143,False
+Thompson Falls|MT,PM2.5,0,0,,False,47.5944,-115.3237,False
+Tijuana|MX,PM2.5,0,0,,False,32.52,-116.95,False
+Tillamook|OR,PM2.5,0,0,,False,45.45,-123.84,False
+Timpanogos Cave National Monument|UT,PM2.5,0,0,,False,40.4419,-111.7134,False
+Toledo|OH,OZONE,0,0,,False,41.6441,-83.5466,False
+Toledo|OH,PM2.5,0,0,,False,41.6441,-83.5466,False
+Toledo|OR,PM2.5,0,0,,False,44.62,-123.94,False
+Tooele|UT,OZONE,0,0,,False,40.5309,-112.2983,False
+Tooele|UT,PM2.5,0,0,,False,40.5309,-112.2983,False
+Topeka|KS,OZONE,0,0,,False,39.0243,-95.7113,False
+Topeka|KS,PM2.5,0,0,,False,39.0243,-95.7113,False
+Transylvania County|NC,OZONE,0,0,,False,35.2019,-82.7986,False
+Transylvania County|NC,PM2.5,0,0,,False,35.2019,-82.7986,False
+Traverse City|MI,OZONE,0,0,,False,44.7544,-85.6029,False
+Traverse City|MI,PM2.5,0,0,,False,44.7544,-85.6029,False
+Trona|CA,PM2.5,0,0,,False,35.7744,-117.3722,False
+Truckee|CA,PM2.5,0,0,,False,39.3386,-120.1703,False
+Truro|MA,PM2.5,0,0,,False,41.98,-70.02,False
+Tuolumne County|CA,OZONE,0,0,,False,37.962,-120.2392,False
+Tupelo|MS,OZONE,0,0,,False,34.2576,-88.7034,False
+Tuscaloosa|AL,OZONE,0,0,,False,33.2144,-87.5602,False
+Tuscaloosa|AL,PM2.5,0,0,,False,33.2144,-87.5602,False
+Twentynine Palms|CA,PM2.5,0,0,,False,34.3167,-116.0944,False
+Twisp|WA,PM2.5,0,0,,False,48.3645,-120.1211,False
+Tyler-Longview-Marshall|TX,OZONE,0,0,,False,32.35,-95.3,False
+Tyler-Longview-Marshall|TX,PM2.5,0,0,,False,32.35,-95.3,False
+Tyrrell County|NC,OZONE,0,0,,False,35.8181,-76.2076,False
+Tyrrell County|NC,PM2.5,0,0,,False,35.8181,-76.2076,False
+Ukiah|CA,OZONE,0,0,,False,39.1502,-123.2078,False
+Ukiah|CA,PM2.5,0,0,,False,39.1502,-123.2078,False
+Ulaanbaatar|,PM2.5,0,0,,False,47.9284,106.9295,False
+Upper Green River Basin|WY,OZONE,0,0,,False,42.7,-109.9,False
+Upper Green River Basin|WY,PM2.5,0,0,,False,42.7,-109.9,False
+Uxbridge|MA,PM2.5,0,0,,False,42.0997,-71.62,False
+Vance County|NC,OZONE,0,0,,False,36.3649,-78.4079,False
+Vance County|NC,PM2.5,0,0,,False,36.3649,-78.4079,False
+Vancouver|WA,OZONE,0,0,,False,45.6336,-122.6028,False
+Vancouver|WA,PM2.5,0,0,,False,45.6336,-122.6028,False
+Vermillion|SD,OZONE,0,0,,False,42.78,-96.93,False
+Vermillion|SD,PM2.5,0,0,,False,42.78,-96.93,False
+Vernal|UT,OZONE,0,0,,False,40.4555,-109.5288,False
+Vernal|UT,PM2.5,0,0,,False,40.4555,-109.5288,False
+Victoria|TX,OZONE,0,0,,False,28.824,-96.983,False
+Victoria|TX,PM2.5,0,0,,False,28.824,-96.983,False
+Vientiane|,PM2.5,0,0,,False,17.9,102.64,False
+Viking Lake State Park|IA,OZONE,0,0,,False,40.971,-95.044,False
+Viking Lake State Park|IA,PM2.5,0,0,,False,40.971,-95.044,False
+Vilas and Forest Counties|WI,OZONE,0,0,,False,45.8085,-89.2313,False
+Vilas and Forest Counties|WI,PM2.5,0,0,,False,45.8085,-89.2313,False
+Vincennes|IN,OZONE,0,0,,False,38.8583,-87.477,False
+Vincennes|IN,PM2.5,0,0,,False,38.8583,-87.477,False
+Virginia|MN,OZONE,0,0,,False,47.5212,-92.5393,False
+Voyageurs National Park|MN,OZONE,0,0,,False,48.4128,-92.8292,False
+Waco-Killeen|TX,OZONE,0,0,,False,31.5558,-97.1309,False
+Waco-Killeen|TX,PM2.5,0,0,,False,31.5558,-97.1309,False
+Waikoloa|HI,PM2.5,0,0,,False,19.9431,-155.7906,False
+Walla Walla|WA,PM2.5,0,0,,False,46.0558,-118.3514,False
+Walworth and Rock Counties|WI,OZONE,0,0,,False,42.5902,-88.7753,False
+Wamsutter|WY,OZONE,0,0,,False,41.68,-108.02,False
+Ward|AL,OZONE,0,0,,False,32.3625,-88.2779,False
+Ward|AL,PM2.5,0,0,,False,32.3625,-88.2779,False
+Warner Robins|GA,PM2.5,0,0,,False,32.6056,-83.5978,False
+Warren County|NC,OZONE,0,0,,False,36.3966,-78.1065,False
+Warren County|NC,PM2.5,0,0,,False,36.3966,-78.1065,False
+Washington County|NC,OZONE,0,0,,False,35.8231,-76.5768,False
+Washington County|NC,PM2.5,0,0,,False,35.8231,-76.5768,False
+Watauga County|NC,OZONE,0,0,,False,36.2309,-81.6961,False
+Watauga County|NC,PM2.5,0,0,,False,36.2309,-81.6961,False
+Waterloo|IA,OZONE,0,0,,False,42.496,-92.4,False
+Waterloo|IA,PM2.5,0,0,,False,42.496,-92.4,False
+Watertown|SD,OZONE,0,0,,False,44.8997,-97.1288,False
+Watertown|SD,PM2.5,0,0,,False,44.8997,-97.1288,False
+Waukesha and Jefferson Counties|WI,OZONE,0,0,,False,43.0118,-88.5217,False
+Waukesha and Jefferson Counties|WI,PM2.5,0,0,,False,43.0118,-88.5217,False
+Wayne County|NC,OZONE,0,0,,False,35.3639,-78.0039,False
+Wayne County|NC,PM2.5,0,0,,False,35.3639,-78.0039,False
+Weaverville|CA,PM2.5,0,0,,False,40.734,-122.941,False
+Weirton|WV,OZONE,0,0,,False,40.4273,-80.5925,False
+Weirton|WV,PM2.5,0,0,,False,40.4273,-80.5925,False
+Weiser (seasonal)|ID,PM2.5,0,0,,False,44.2617,-116.9792,False
+Wenatchee|WA,PM2.5,0,0,,False,47.4122,-120.3183,False
+West Palm Beach|FL,OZONE,0,0,,False,26.715,-80.062,False
+West Palm Beach|FL,PM2.5,0,0,,False,26.715,-80.062,False
+Western Interior|ME,OZONE,0,0,,False,44.2306,-69.785,False
+Western Interior|ME,PM2.5,0,0,,False,44.2306,-69.785,False
+Western Mountains|ME,OZONE,0,0,,False,44.8758,-70.4686,False
+Western Mountains|ME,PM2.5,0,0,,False,44.8758,-70.4686,False
+Western Nevada County|CA,OZONE,0,0,,False,39.2192,-121.0611,False
+Western Nevada County|CA,PM2.5,0,0,,False,39.2192,-121.0611,False
+Western Upper Peninsula|MI,OZONE,0,0,,False,46.54,-87.4,False
+Western Upper Peninsula|MI,PM2.5,0,0,,False,46.54,-87.4,False
+Westmorland|CA,PM2.5,0,0,,False,33.0325,-115.6225,False
+Wheeling|WV,OZONE,0,0,,False,40.1147,-80.7008,False
+Whiterocks|UT,OZONE,0,0,,False,40.468,-109.9307,False
+Wichita|KS,OZONE,0,0,,False,37.7011,-97.3139,False
+Wichita|KS,PM2.5,0,0,,False,37.7011,-97.3139,False
+Wilkes County|NC,OZONE,0,0,,False,36.2061,-81.1632,False
+Wilkes County|NC,PM2.5,0,0,,False,36.2061,-81.1632,False
+Willits|CA,OZONE,0,0,,False,39.4117,-123.3527,False
+Willits|CA,PM2.5,0,0,,False,39.4117,-123.3527,False
+Willow Creek|CA,PM2.5,0,0,,False,40.9468,-123.6366,False
+Willows|CA,OZONE,0,0,,False,39.5239,-122.194,False
+Willows|CA,PM2.5,0,0,,False,39.5239,-122.194,False
+Wilson County|NC,OZONE,0,0,,False,35.7055,-77.9181,False
+Wilson County|NC,PM2.5,0,0,,False,35.7055,-77.9181,False
+Wind Cave|SD,OZONE,0,0,,False,43.5578,-103.4839,False
+Wind Cave|SD,PM2.5,0,0,,False,43.5578,-103.4839,False
+Winthrop|WA,PM2.5,0,0,,False,48.4772,-120.1906,False
+Wythe Co.|VA,OZONE,0,0,,False,36.95,-81.08,False
+Yacolt|WA,PM2.5,0,0,,False,45.8656,-122.4069,False
+Yadkin County|NC,OZONE,0,0,,False,36.1605,-80.6652,False
+Yadkin County|NC,PM2.5,0,0,,False,36.1605,-80.6652,False
+Yakima|WA,PM2.5,0,0,,False,46.5949,-120.5122,False
+Yellowstone National Park|MT,OZONE,0,0,,False,44.5597,-110.4006,False
+Yellowstone National Park|MT,PM2.5,0,0,,False,44.5597,-110.4006,False
+Yerevan|,PM2.5,0,0,,False,40.16,44.48,False
+"York, Chester, and Lancaster|SC",PM2.5,0,0,,False,34.9392,-81.0283,False
+Yosemite National Park|CA,PM2.5,0,0,,False,37.7133,-119.7061,False
+Yreka|CA,OZONE,0,0,,False,41.7268,-122.6336,False
+Yreka|CA,PM2.5,0,0,,False,41.7268,-122.6336,False
+Yucca Vly|CA,OZONE,0,0,,False,34.1209,-116.4223,False
+Yucca Vly|CA,PM2.5,0,0,,False,34.1209,-116.4223,False
+Zion National Park|UT,OZONE,0,0,,False,37.1983,-113.1506,False

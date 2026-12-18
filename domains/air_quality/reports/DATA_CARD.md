@@ -1,0 +1,15 @@
+# Data card: AirNow reporting-area panel (air-quality track)
+
+| | |
+|---|---|
+| Source | U.S. EPA AirNow file products, `https://files.airnowtech.org/airnow/YYYY/YYYYMMDD/reportingarea.dat` (public, no key) |
+| Coverage downloaded | 1,843 daily folders, 2021-12-01 to 2026-12-17. No day was missing (`data/raw/airnow_download_log.csv`). |
+| Vintage | Each folder holds the **last state of the file on that day**, written around 04:00–05:00 UTC the next day. The next-day forecast (`F`, day index 1) in folder t is therefore the as-issued forecast for t+1 as it stood at the end of day t. Where agencies include a "Last Update" stamp (Arizona, 2.7% of rows), every forecast was issued on day t at a median of 08:40 local time (`outputs/official_issue_time_summary.csv`). |
+| Observation | `Y` rows hold the reporting-area daily AQI per pollutant for the previous day, as published by AirNow. These values are preliminary, not AQS-validated. |
+| Units | U.S. AQI (dimensionless, 0–500). The event is AQI > 100 ("Unhealthy for Sensitive Groups" or worse). The PM2.5 AQI breakpoints changed in May 2024 (Good/Moderate moved to 9.0 µg/m³). The AQI 100 breakpoint (35.4 µg/m³) did not change, so the event definition is stable. |
+| Panel | 65 area–pollutant pairs selected on 2022–2024 data only: 25 ozone pairs (top development exceedance counts, at least 40 km apart) and 40 PM2.5 pairs (at least 5 development exceedances). Selection statistics for all 360 candidates are in `data/processed/panel_selection.csv`. |
+| Rows | 116,381 area-days on a complete daily grid. The evaluation population is the days with a numeric official forecast and an observation (≈79%). |
+| Features (all known on decision day t = d−1) | `fc1` (official forecast for d), `fc0_t` (official same-day forecast for t), `fc1_lag1`, `obs_lag2…obs_lag8` (AQI for d−2…d−8), `obs_max7` and `obs_mean7` (7 days ending d−2), `fc1_prev_err` (AQI minus official forecast at d−2), the action-day flag, seasonality and fold-local area encodings. |
+| Frozen snapshot | `data/processed/airnow_panel.csv.gz` (2.4 MB), `panel_selection.csv` and the download log, with SHA-256 hashes in `data/data_manifest.yml`. The raw daily files (~3 GB) are **not** committed. `scripts/01_download_airnow.py` re-fetches them, and `02_build_panel.py` rebuilds the panel. The gzip header holds a timestamp, so a rebuilt file matches the manifest in content, not byte for byte. |
+| Known issues | (1) AirNow observations can be revised after publication, and the end-of-day `Y` value is the one used. (2) Reporting-area AQI is the maximum over the area's monitors, and the monitor set can change. (3) About 21% of panel days have no numeric forecast, mostly ozone areas outside their forecasting season. (4) The panel over-represents Southern California ozone and Idaho/Northeast smoke regions by design (D4 in the experiment log). |
+| Not used | Weather forecasts: the Open-Meteo previous-runs API has only temperature before 2024, and requests were rate-limited (D7). Also not used: NAQFC gridded guidance, CAMS and AQS-validated data (see the experiment log, "Rejected"). |

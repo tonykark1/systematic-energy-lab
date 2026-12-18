@@ -1,0 +1,13 @@
+# Frozen snapshot manifest (air-quality track). Verify with verify_data_manifest(root, manifest=...)
+snapshot_date: 2026-12-18
+source: https://files.airnowtech.org/airnow/YYYY/YYYYMMDD/reportingarea.dat (2021-12-01..2026-12-17)
+files:
+  - path: data/processed/airnow_panel.csv.gz
+    sha256: 2c9345845d17d2e1828863f13a8b0d41bdb5c93685cc6bd4cf4a78bb3e230b45
+    bytes: 2405845
+  - path: data/processed/panel_selection.csv
+    sha256: acb6dbb58fe84ad886c41024a955c1c764b243db08622ddfe35969a46f726e5f
+    bytes: 104933
+  - path: data/raw/airnow_download_log.csv
+    sha256: 5bca55959f1d71d9e50caeb1d41e298d0645ea1cee98e7a3698e745d9bf3a2fb
+    bytes: 25802

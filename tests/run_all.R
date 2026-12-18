@@ -14,7 +14,7 @@ if (installed) {
 } else {
   preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
                        "models.R", "walk_forward.R", "portfolio.R", "risk.R",
-                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R")
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R", "binary_events.R")
   for (f in file.path("R", preferred_order)) source(f)
 }
 
@@ -310,6 +310,53 @@ if (installed) {
     }
   })
 }
+
+test_that("binary scores match hand calculations and are order invariant", {
+  p <- c(0.9, 0.2, 0.6, 0.1); y <- c(1, 0, 1, 0)
+  expect_equal(mean(brier_score(p, y)), mean(c(0.01, 0.04, 0.16, 0.01)))
+  expect_equal(log_score_binary(0.5, 1), log(2))
+  expect_equal(roc_auc(p, y), 1)
+  expect_equal(roc_auc(c(0.5, 0.5), c(1, 0)), 0.5)
+  expect_equal(average_precision(p, y), 1)
+  o <- c(3, 1, 4, 2)
+  expect_equal(average_precision(p[o], y[o]), average_precision(p, y))
+  rt <- reliability_table(c(0.01, 0.01, 0.6, 0.6), c(0, 0, 1, 0))
+  expect_equal(rt$observed_rate, c(0, 0.5))
+})
+
+test_that("ridge logistic recovers a planted coefficient and handles separation", {
+  set.seed(11); x <- matrix(rnorm(4000), ncol = 1); colnames(x) <- "x"
+  y <- rbinom(4000, 1, plogis(-1 + 1.5 * x[, 1]))
+  m <- fit_logistic_ridge(x, y, ridge = 1e-6)
+  expect_true(abs(m$beta[2] / m$scale - 1.5) < 0.15)
+  # badly scaled, skewed design where undamped Newton diverges: must match glm
+  set.seed(12); z <- cbind(a = rexp(3000, 1 / 40), b = 0); z[, "b"] <- pmax(z[, "a"] - 100, 0)
+  yy <- rbinom(3000, 1, plogis(-8 + 0.08 * z[, "a"]))
+  pg <- fitted(glm(yy ~ z, family = binomial))
+  pr <- predict(fit_logistic_ridge(z, yy, ridge = 1e-8), z)
+  expect_true(max(abs(pr - pg)) < 1e-4)
+  sep <- fit_logistic_ridge(matrix(c(-2, -1, 1, 2), ncol = 1), c(0, 0, 1, 1), ridge = 1)
+  pr <- predict(sep, matrix(c(-2, 2), ncol = 1))
+  expect_true(all(is.finite(pr)) && pr[1] < 0.5 && pr[2] > 0.5)
+})
+
+test_that("GPD fit recovers exponential tail and tail probabilities are monotone", {
+  set.seed(5); g <- gpd_fit(rexp(5000, rate = 1 / 10))
+  expect_true(abs(g$sigma - 10) < 1 && abs(g$xi) < 0.06)
+  q <- matrix(c(10, 20, 30), nrow = 1); taus <- c(0.1, 0.5, 0.9)
+  p <- sapply(c(25, 35, 60), function(th) prob_exceed_gpd(q, taus, th, list(sigma = 10, xi = 0)))
+  expect_true(all(diff(p) < 0))
+  expect_equal(p[2], 0.1 * exp(-0.5))
+})
+
+test_that("cost-loss expense and relative value are 1 for perfect and 0 for climatology", {
+  ev <- c(1, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+  perfect <- cost_loss_expense(ev, ev, cost = 0.1)
+  expect_equal(relative_economic_value(perfect, ev, 0.1), 1)
+  always <- cost_loss_expense(rep(1, 10), ev, cost = 0.1)
+  expect_equal(relative_economic_value(always, ev, 0.1), 0)
+  expect_equal(newsvendor_action(c(0.05, 0.2), 0.1, 1), c(0L, 1L))
+})
 
 if (length(failures)) {
   cat("\nFailures:\n", paste0("- ", failures, collapse = "\n"), "\n", sep = "")

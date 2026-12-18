@@ -14,7 +14,7 @@ if (installed) {
 } else {
   preferred_order <- c("utils.R", "point_in_time.R", "features.R", "preprocess.R",
                        "models.R", "walk_forward.R", "portfolio.R", "risk.R",
-                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R")
+                       "monitoring.R", "data_integrity.R", "pipeline.R", "execution.R", "probabilistic.R", "forecast_tests.R", "epi_forecast.R")
   for (f in file.path("R", preferred_order)) source(f)
 }
 
@@ -310,6 +310,95 @@ if (installed) {
     }
   })
 }
+
+# ---- epi_forecast.R (flu domain track); synthetic fixtures only ----
+test_that("WIS equals the closed form for a single interval plus median", {
+  taus <- c(0.25, 0.5, 0.75); Q <- matrix(c(8, 10, 12), 1)
+  # y = 15: IS_0.5 = 4 + (2/0.5)*3 = 16; WIS = (0.5*5 + 0.25*16)/1.5
+  expect_equal(wis_quantiles(15, Q, taus)$wis, (0.5 * 5 + 0.25 * 16) / 1.5)
+  w <- wis_quantiles(c(9, 15), rbind(c(8, 10, 12), c(8, 10, 12)), taus)
+  expect_equal(w$wis, w$dispersion + w$underprediction + w$overprediction)
+})
+
+test_that("WIS equals the summed pinball loss over a symmetric quantile set", {
+  set.seed(3); taus <- c(0.01, 0.025, seq(0.05, 0.95, 0.05), 0.975, 0.99)
+  Q <- t(apply(matrix(rnorm(23 * 50, 0, 3), 50), 1, sort)); y <- rnorm(50)
+  pin <- rowMeans(sapply(seq_along(taus), function(j) {
+    u <- y - Q[, j]; ifelse(u >= 0, taus[j] * u, (taus[j] - 1) * u) }))
+  # (alpha/2) * IS_alpha = pinball at both ends; 0.5|y - m| = pinball at the median
+  K <- 11
+  pm <- sapply(seq_along(taus), function(j) { u <- y - Q[, j]; ifelse(u >= 0, taus[j] * u, (taus[j] - 1) * u) })
+  expect_equal(wis_quantiles(y, Q, taus)$wis, rowSums(pm) / (K + 0.5))
+})
+
+test_that("interval coverage, PIT and quantile sorting behave", {
+  taus <- c(0.05, 0.25, 0.5, 0.75, 0.95); Q <- rbind(1:5, 1:5)
+  expect_equal(interval_coverage(c(3, 6), Q, taus, 0.9), c(1, 0))
+  expect_equal(quantile_pit(3, matrix(1:5, 1), taus), 0.5)
+  expect_true(all(diff(sort_quantile_rows(matrix(c(3, 1, 2), 1))[1, ]) >= 0))
+})
+
+test_that("clustered DM test detects a constant loss gain and averages within clusters", {
+  set.seed(5); cl <- rep(1:40, each = 10); d <- -1 + rnorm(400, 0, 0.5) + rep(rnorm(40, 0, 0.5), each = 10)
+  r <- clustered_dm_test(d, cl)
+  expect_true(r$n_clusters == 40 && r$p_less < 0.01 && r$mean_diff < 0)
+  expect_true(clustered_dm_test(rnorm(400), cl)$p_value > 0.001)
+})
+
+test_that("newsvendor quantity is the critical-ratio quantile and cost is pinball-linked", {
+  taus <- c(0.1, 0.5, 0.9); Q <- matrix(c(10, 20, 30), 1)
+  expect_equal(newsvendor_quantity(Q, taus, 0.7), 25)
+  expect_equal(newsvendor_quantity(Q, taus, 0.99), 30)
+  # c*R + p*(y-R)+ = p*pinball_tau(y,R) + c*y with tau = 1 - c/p (the critical ratio)
+  c <- 1; p <- 4; tau <- 1 - c / p
+  for (y in c(20, 27)) expect_equal(newsvendor_cost(25, y, c, p), p * pinball_loss(y, 25, tau) + c * y)
+})
+
+test_that("CQR correction attains nominal split-conformal coverage on exchangeable data", {
+  set.seed(11); n <- 4000; taus <- c(0.05, 0.25, 0.5, 0.75, 0.95)
+  Q <- matrix(rep(qnorm(taus, 0, 0.5), each = n), n)          # too narrow: true sd = 1
+  y <- rnorm(n); cal <- 1:2000; tst <- 2001:4000
+  corr <- cqr_correction(cqr_scores(y[cal], Q[cal, ], taus), c(0.1, 0.5))
+  Qn <- apply_cqr_correction(Q[tst, ], taus, corr)
+  expect_true(abs(mean(interval_coverage(y[tst], Qn, taus, 0.9)) - 0.9) < 0.02)
+  expect_true(abs(mean(interval_coverage(y[tst], Qn, taus, 0.5)) - 0.5) < 0.03)
+})
+
+test_that("quantile-linear recalibration removes a multiplicative bias", {
+  set.seed(2); n <- 3000; taus <- c(0.1, 0.5, 0.9); m <- runif(n, 1, 5)
+  y <- 1.5 * m + rnorm(n, 0, 0.3); Q <- outer(m, qnorm(taus, 0, 0.2), "+")
+  Qn <- quantile_linear_recalibrate(Q[1:2000, ], y[1:2000], Q[2001:3000, ], taus)
+  expect_true(abs(mean(y[2001:3000] <= Qn[, 2]) - 0.5) < 0.05)
+  expect_true(abs(mean(interval_coverage(y[2001:3000], Qn, taus, 0.8)) - 0.8) < 0.05)
+})
+
+test_that("adaptive CQR: regimes respect information timing and adapt toward nominal", {
+  set.seed(7); steps <- rep(1:60, each = 20); n <- length(steps)
+  lo <- rep(-0.5, n); hi <- rep(0.5, n); y <- rnorm(n)         # base interval far too narrow
+  prov <- y + rnorm(n, 0, 0.2)
+  c_cor <- adaptive_cqr_feedback(lo, hi, steps, y, prov, prov_step = steps + 1, settled_step = steps + 4,
+                                 alpha = 0.1, gamma = 0.05, regime = "corrected")
+  covd <- abs(y) <= 0.5 + c_cor
+  expect_true(abs(mean(covd[steps > 20]) - 0.9) < 0.05)
+  # no information at the first step: correction falls back to 0 (empty pool)
+  expect_true(all(c_cor[steps == 1] == 0))
+  # leakage guard: the correction at step t is unchanged by outcomes of steps >= t
+  y2 <- y; y2[steps >= 30] <- 100
+  c2 <- adaptive_cqr_feedback(lo, hi, steps, y2, prov_step = steps + 1, alpha = 0.1, gamma = 0.05, regime = "oracle")
+  c1 <- adaptive_cqr_feedback(lo, hi, steps, y, prov_step = steps + 1, alpha = 0.1, gamma = 0.05, regime = "oracle")
+  expect_equal(c1[steps <= 30], c2[steps <= 30])
+  # delayed regime ignores provisional labels entirely
+  c3 <- adaptive_cqr_feedback(lo, hi, steps, y, prov + 50, prov_step = steps + 1, settled_step = steps + 4,
+                              alpha = 0.1, gamma = 0.05, regime = "delayed")
+  c4 <- adaptive_cqr_feedback(lo, hi, steps, y, prov, prov_step = steps + 1, settled_step = steps + 4,
+                              alpha = 0.1, gamma = 0.05, regime = "delayed")
+  expect_equal(c3, c4)
+})
+
+test_that("sha256_file reproduces a known digest", {
+  f <- tempfile(); writeBin(charToRaw("abc"), f)
+  expect_equal(sha256_file(f), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+})
 
 if (length(failures)) {
   cat("\nFailures:\n", paste0("- ", failures, collapse = "\n"), "\n", sep = "")

@@ -1,0 +1,23 @@
+{
+  "frozen": true,
+  "frozen_at": "2026-12-18 (before any 2025-26 scoring)",
+  "snapshot_manifest_sha256": "5371b3fc3154d66b3e0ea90577c45f979eabf1ea755cfe805e111c3be36dc39b",
+  "holdout_season": "2025-26",
+  "fresh_season": "2026-27",
+  "candidates": {
+    "QLC": "QLC_all",
+    "QRAX": "QRAX_obs_ili",
+    "CQR": "CQR_all",
+    "ACQR": "ACQR_g01_corrected"
+  },
+  "primary_family": "CQR",
+  "primary_variant": "CQR_all",
+  "benchmarks": ["ENS", "BASE"],
+  "extra_reference": "ACIRES_h0_corrected (horizon 0 only)",
+  "primary_metric": "mean WIS on counts over all 53 locations, horizons 0-3, settled (latest) NHSN values",
+  "tests": "clustered-by-week Diebold-Mariano (Newey-West, lag 4) per horizon; Holm and BH over all candidate x horizon tests; MCS (block bootstrap, alpha 0.10) on weekly mean WIS",
+  "success_rule": "a candidate improves on ENS if relative WIS < 1 and Holm-adjusted p < 0.05 at >= 2 horizons, with 90% coverage not below ENS minus 0.02",
+  "decision": "per-state reserve sized at the (1 - c/p) quantile, c/p in {1/2, 1/4, 1/10, 1/20, 1/50}; horizons 1 and 2; cost relative to ENS; clustered DM on cost",
+  "settle_lag_weeks": 5,
+  "warmup_rounds": 5
+}

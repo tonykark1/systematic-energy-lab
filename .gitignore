@@ -26,3 +26,6 @@ __pycache__/
 *.exe
 /data/raw/real_v3/*
 !/data/raw/real_v3/file_hashes_md5.csv
+domains/flu/data/_hub_cache/
+domains/flu/outputs/fc/
+domains/flu/outputs/panel.rds

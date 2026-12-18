@@ -1,0 +1,18 @@
+# Frozen flu snapshot. Rebuild: python3 domains/flu/scripts/01_download_snapshot.py
+hub_repository: https://github.com/cdcepi/FluSight-forecast-hub.git
+hub_commit: 46de8cae0a5014b568ac05fd09e571a25aaa5542
+delphi_endpoint: https://api.delphi.cmu.edu/epidata/fluview/ (lag=1,2; epiweeks 202330-202652)
+built_utc: 2026-12-18T11:20Z
+files:
+  - path: domains/flu/data/processed/forecasts.csv.gz
+    rows: 936192
+    sha256: 3ac67c66d9a40ec309e17b09b08d2c5c3fc59daa5a3666087509ab539fd1d4fa
+  - path: domains/flu/data/processed/vintages.csv.gz
+    rows: 571287
+    sha256: 8f14cbeb7edc0541d0dfe68d993b66bcb767d2466ab2c8676f85e14652b29ede
+  - path: domains/flu/data/processed/target_latest.csv.gz
+    rows: 9805
+    sha256: aa826014d7527f67b832a40f44961c833aab4d521901372f77ea4ad134896eae
+  - path: domains/flu/data/processed/ilinet_lagged.csv.gz
+    rows: 16665
+    sha256: 4adcbc7348925d6d7fceb83716a18ad62113bf4e1a1d75ac00bdfab7ff5f11cf

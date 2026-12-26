@@ -10,8 +10,11 @@ print(cov)
 pct <- covr::percent_coverage(cov)
 colour <- if (pct >= 80) "brightgreen" else if (pct >= 70) "green" else if (pct >= 60) "yellow" else "orange"
 dir.create(".github/badges", recursive = TRUE, showWarnings = FALSE)
+# Binary mode keeps LF line endings on Windows, so the file matches the one CI writes on Linux.
+badge <- file(".github/badges/coverage.json", open = "wb")
 writeLines(sprintf('{"schemaVersion": 1, "label": "coverage", "message": "%.0f%%", "color": "%s"}',
-                   pct, colour), ".github/badges/coverage.json")
+                   pct, colour), badge)
+close(badge)
 summary_file <- Sys.getenv("GITHUB_STEP_SUMMARY")
 if (nzchar(summary_file)) {
   cat(sprintf("### Test coverage\n\n%.1f%% of package lines (R and C++) run by tests/run_all.R\n", pct),
